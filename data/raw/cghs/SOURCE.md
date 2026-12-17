@@ -1,14 +1,16 @@
-# CGHS Ahmedabad snapshot
+# CGHS Ahmedabad snapshot — OFFICIAL
 
-- File: `ahmedabad-2026-12-09.csv` (42 rows transcribed)
-- Fetched: 2026-12-17 from https://www.pacllatestnews.com/cghs-empanelled-hospitals-in-ahmedabad/
-- That page states: last checked 9 December 2026, source CGHS empanelled
-  hospitals list on cghs.mohfw.gov.in (status: empanelled), 42 entries.
-  All 42 facility cards were present in the fetched page text.
-  
-- Official portal (cghs.mohfw.gov.in → Empanelled Hospitals and Labs) is
-  the source of truth; this is a dated mirror snapshot, not an official pull.
-  Other mirrors disagree on count (33 as on 2 Aug 2026; 83 incl. wellness
-  centres Nov 2026), so re-pull from the official portal before relying on it.
-- Specialties are truncated in the source ("+N more"); kept verbatim.
-- Phones are facility contact numbers as published on the panel list.
+- File: `ahmedabad-official-2026-12-17.csv` (42 rows, all Empanelled,
+  Ahmedabad, Gujarat; 26 NABH, 2 NABL, 14 unaccredited)
+- Source: official Central Government Health Scheme portal,
+  cghs.mohfw.gov.in, CSV downloaded via live browser 2026-12-17
+  (`Central_Government_Health_Scheme.csv`). Import:
+  `python3 scripts/import_cghs_official.py <downloaded.csv>`.
+- Replaces the 2026-12-09 pacllatestnews mirror snapshot (same 42
+  facilities, name-for-name; mirror file removed from repo HEAD).
+  Official adds HFR ID, accreditation, validity from/to, full
+  specialties (concatenated in source, segmented at import), and
+  lat/lng from the official Map link for all 42.
+- Privacy: official `HCO Nodal Contact` column (personal mobiles)
+  dropped at import, never committed; CGHS phones are therefore empty
+  in the processed dataset.

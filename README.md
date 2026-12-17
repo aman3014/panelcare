@@ -8,8 +8,8 @@ employment-linked medical schemes, Ahmedabad/Gandhinagar core, expanding nationa
 | Scheme | Who | Source of truth | Status |
 |---|---|---|---|
 | CHSS (ISRO) | ISRO staff/families | Papa's 358-row list (304 Ahmedabad, 54 Gandhinagar per v5 City column); no live public directory, only old station PDFs | Imported 2026-12-17 → `data/processed/chss-ahmedabad.csv`; raw seed kept out of repo |
-| CGHS | Central govt employees/pensioners | Official live directory, cghs.mohfw.gov.in (HEM 2.0), city-wise | Ahmedabad snapshot 2026-12-09 (42) via mirror — see `data/raw/cghs/SOURCE.md` |
-| ECHS | Ex-servicemen | echs.gov.in lists | Ahmedabad snapshot 2026-12-17 (20) via mirror — see `data/raw/echs/SOURCE.md` |
+| CGHS | Central govt employees/pensioners | Official live directory, cghs.mohfw.gov.in (HEM 2.0), city-wise | Ahmedabad official CSV 2026-12-17 (42) via live browser — see `data/raw/cghs/SOURCE.md` |
+| ECHS | Ex-servicemen | echs.gov.in lists | Ahmedabad snapshot 2026-12-17 (20) via mirror; official list blank/down 2026-12-17 — see `data/raw/echs/SOURCE.md` |
 | GMDC | GMDC employees | No public directory found; internal tie-ups | Parked until a source appears |
 
 ## Idea
@@ -32,8 +32,10 @@ a simple filter.
 
 1. ~~Import Papa's 358 CHSS rows~~ done 2026-12-17 (v5 geocodes included,
    match_level per row; 252/358 rows have no facility name in the seed).
-2. ~~Pull CGHS + ECHS Ahmedabad~~ done via dated mirrors; official-portal
-   pull still TODO (mirrors disagree on CGHS count).
+2. ~~Pull CGHS + ECHS Ahmedabad~~ CGHS official CSV pulled 2026-12-17
+   (42, same facilities as mirror, +HFR ID/accreditation/coords; nodal
+   mobiles dropped). ECHS official list blank/down 2026-12-17, mirror
+   (20) retained.
 3. ~~Dedupe across schemes~~ done: 420 rows → 406 facilities; 9 CGHS∩ECHS,
    1 CGHS∩CHSS + 1 ECHS∩CHSS exact, plus fuzzy CHSS matches — see
    `data/processed/overlap-report.json`. Rebuild: `python3 scripts/build_dataset.py <chss-xlsx>`.
@@ -51,7 +53,9 @@ Gandhinagar 50 (mirror of NHA HEM, checked 2026-11-13), ESIC Gujarat 12+13
 2022/2017, Bengaluru URSC/RRI, Mumbai BARC, Hyderabad NFC; sanitized in
 `data/raw/chss-public/`, personal mobiles stripped). 32 CHSS seed names
 recovered by address match (>=0.85); 220 still name-missing.
-Official CGHS/ECHS/ESIC/PM-JAY portals unreachable from build VM
-(documented in `data/raw/*-official/SOURCE.md` + each SOURCE.md) — retry
-from Indian network/browser. Rebuild union: restore base then
+Official CGHS pulled via live browser 2026-12-17 (42 Ahmedabad,
+replacing mirror; counts unchanged at 1,126). ECHS official list
+blank/down that day (mirror retained); PM-JAY official HEM shows
+Ahmedabad 209 (61 gov + 148 private) vs mirror 184 — paginated HEM
+scrape deferred, see `data/raw/pmjay/SOURCE.md`. Rebuild union: restore base then
 `python3 scripts/build_union.py`. See `data/processed/union-report.json`.

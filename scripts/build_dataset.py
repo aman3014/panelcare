@@ -5,8 +5,8 @@ Pass its path:  python3 scripts/build_dataset.py /path/to/Addresses_geocoded_v5.
 Without it, builds CGHS+ECHS only and says so.
 
 Privacy: one personal mobile was embedded in a CHSS address string; all
-10-digit mobiles are stripped from CHSS addresses. CGHS phones are facility
-contact numbers published on the panel list and are kept.
+10-digit mobiles are stripped from CHSS addresses. CGHS official CSV's
+HCO Nodal Contact mobiles are dropped at import (personal), never kept.
 """
 import csv, json, re, sys
 from pathlib import Path
@@ -32,7 +32,8 @@ def guess_type(name, address=""):
 
 
 def base(name, address, city, scheme, source_ref, raw_ref, phone=None,
-         specialties=None, valid_to=None):
+         specialties=None, valid_to=None, valid_from=None, lat=None, lng=None,
+         extra=None):
     pin_m = PIN.search(address or "")
     pin = pin_m.group(1) if pin_m else None
     return {
@@ -41,11 +42,15 @@ def base(name, address, city, scheme, source_ref, raw_ref, phone=None,
         "type": guess_type(name, address),
         "specialties": specialties or [],
         "address": {"raw": address, "area": None, "city": city, "pin": pin},
-        "geo": {"lat": None, "lng": None, "match_level": "none", "source": None},
+        "geo": {"lat": float(lat) if lat else None,
+                "lng": float(lng) if lng else None,
+                "match_level": "exact" if lat else "none",
+                "source": "official CGHS Map link" if lat else None},
         "phones": [f"+91{phone}"] if phone else [],
-        "schemes": {scheme: {"empanelled": True, "valid_from": None,
+        "schemes": {scheme: {"empanelled": True, "valid_from": valid_from,
                              "valid_to": valid_to, "source_ref": source_ref}},
         "provenance": [{"source": source_ref, "fetched": FETCHED, "raw_ref": raw_ref}],
+        **(extra or {}),
     }
 
 
@@ -56,11 +61,17 @@ def load_csv_scheme(scheme, rel, source_ref):
             specs = [s.strip() for s in (row.get("specialties_as_listed") or "").split(";")
                      if s.strip() and "truncated" not in s]
             valid = row.get("empanelled_till") or None
-            if valid:  # DD-MM-YYYY -> ISO
+            if valid and len(valid.split("-")[0]) == 2:  # DD-MM-YYYY -> ISO
                 d, m, y = valid.split("-"); valid = f"{y}-{m}-{d}"
+            extra = {}
+            if row.get("hfr_id"):
+                extra = {"cghs_hfr_id": row["hfr_id"],
+                         "accreditation": row.get("accreditation")}
             out.append(base(row["name"].strip(), row["address"].strip(), "Ahmedabad",
                             scheme, source_ref, rel, row.get("phone") or None,
-                            specs, valid))
+                            specs, valid, valid_from=row.get("empanelled_from") or None,
+                            lat=row.get("lat") or None, lng=row.get("lng") or None,
+                            extra=extra))
     return out
 
 
@@ -120,8 +131,8 @@ def merge(facilities):
 
 
 def main():
-    cghs = load_csv_scheme("cghs", "data/raw/cghs/ahmedabad-2026-12-09.csv",
-                           "cghs.mohfw.gov.in via pacllatestnews mirror, checked 2026-12-09, fetched 2026-12-17")
+    cghs = load_csv_scheme("cghs", "data/raw/cghs/ahmedabad-official-2026-12-17.csv",
+                           "official cghs.mohfw.gov.in CSV download via live browser, 2026-12-17")
     echs = load_csv_scheme("echs", "data/raw/echs/ahmedabad-2026-12-17.csv",
                            "hexahealth.com ECHS Ahmedabad mirror, fetched 2026-12-17 (verify echs.gov.in)")
     chss = load_chss(sys.argv[1]) if len(sys.argv) > 1 else []

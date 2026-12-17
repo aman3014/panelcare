@@ -7,3 +7,6 @@
   19 Ahmedabad facilities empanelled till 31 Dec 2026. Verify against
   echs.gov.in before relying on empanelment.
 - No phones/specialties/validity in the fetched page text — none invented.
+- Update 2026-12-17 (live browser): official ECHS empanelled list was
+  blank/down when checked, so this mirror snapshot (20) remains the
+  dataset source until the official list is reachable.

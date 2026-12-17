@@ -60,3 +60,9 @@ response is a plain HTML table, then pull region by region at a polite
 rate. Strip any personal mobiles if present; facility phones are fine.
 No personal phone numbers from echs.gov.in pages were saved in this
 attempt.
+
+## Update 2026-12-17 (live browser)
+
+Official ECHS empanelled-hospital list checked via live browser:
+blank/down, 0 rows pulled. Mirror snapshot in `../echs/` (20
+Ahmedabad) remains in the dataset.

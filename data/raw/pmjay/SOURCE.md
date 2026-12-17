@@ -48,3 +48,11 @@ pmjayhospitals.com lists 226 (incl. "Only CGHS" rows), happyinsurance.in
 apniyojana table 261. Differences likely mix empanelment type (PMJAY vs
 Only CGHS/CAPF), CHC/PHC inclusion and snapshot date. Verify against
 hem.nha.gov.in/search before relying on empanelment.
+
+## Update 2026-12-17 (live browser): official HEM count
+
+Official NHA HEM (hem.nha.gov.in) checked via live browser:
+Ahmedabad 209 empanelled (61 Government + 148 Private), vs this
+mirror's 184 (61 Government + 123 Private) — government count agrees,
+mirror is missing ~25 private hospitals. Paginated HEM scrape NOT
+done yet (deferred); mirror rows remain in the dataset until then.

@@ -51,3 +51,12 @@ cghs.mohfw.gov.in → Empanelled Hospitals and Labs, capture the search
 form's action/API endpoint from the page source, then pull city by city
 at a polite rate. Strip nodal-officer/personal mobiles if the official
 output includes them; facility phones are fine to keep.
+
+## Update 2026-12-17 (live browser): SUCCESS
+
+Official portal reached via live browser in India; Ahmedabad CSV
+downloaded (42 entries, all Empanelled). Imported to
+`../cghs/ahmedabad-official-2026-12-17.csv`, replacing the mirror in
+the dataset (same 42 facilities). Header-only
+`facilities-2026-12-17.csv` in this folder is the earlier blocked
+probe artefact, superseded.
