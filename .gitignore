@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+# Papa's raw list contains personal contact data — keep out of git until decided
+data/raw/chss/
