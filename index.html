@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panelcare — empanelled doctors & hospitals</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#17202a;--mut:#5b6b7a;--acc:#0b6e4f;--line:#e2e8ee}
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--acc);color:#fff;padding:22px 16px 16px}header h1{margin:0;font-size:28px}header p{margin:4px 0 0;opacity:.92}
+main{max-width:880px;margin:0 auto;padding:14px 12px 40px}
+#q{width:100%;padding:14px 16px;font-size:18px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;font-size:15px}
+.pill.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+select,button.act{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:15px;cursor:pointer}
+#count{color:var(--mut);margin:8px 2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+.card h2{margin:0 0 4px;font-size:18px}.meta{color:var(--mut);font-size:14px}
+.badge{display:inline-block;background:#e6f3ee;color:var(--acc);border-radius:6px;padding:1px 7px;font-size:12px;font-weight:700;margin-right:5px;text-transform:uppercase}
+.addr{margin:6px 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.sp{color:var(--mut);font-size:14px;margin:4px 0}
+.links a{color:var(--acc);font-weight:600;text-decoration:none;margin-right:16px}
+#more{width:100%;padding:13px;margin-top:10px}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:20px}
+</style></head><body>
+<header><h1>Panelcare</h1><p>Empanelled doctors &amp; hospitals — CHSS · CGHS · ECHS · PM-JAY · ESIC</p></header>
+<main>
+<input id="q" type="search" placeholder="Search name, specialty, area… e.g. cardiology Ahmedabad" autofocus>
+<div class="row" id="schemes"></div>
+<div class="row">
+<select id="city"><option value="">All cities</option></select>
+<select id="type"><option value="">All types</option><option>hospital</option><option>clinic</option><option>lab</option><option>pharmacy</option></select>
+<button class="act" id="near">📍 Near me</button>
+</div>
+<div id="count">Loading…</div><div id="list"></div>
+<button class="act" id="more" hidden>Show more</button>
+</main>
+<footer>Data from public empanelled lists, Dec 2026. Confirm empanelment with the facility before treatment.</footer>
+<script>
+let DATA=[],scheme="",shown=60,me=null;
+const $=id=>document.getElementById(id);
+const SCH={chss:"CHSS",cghs:"CGHS",echs:"ECHS",pmjay:"PM-JAY",esic:"ESIC"};
+function dist(a,b,c,d){const R=6371,p=Math.PI/180,x=(c-a)*p,y=(d-b)*p;
+ const h=Math.sin(x/2)**2+Math.cos(a*p)*Math.cos(c*p)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+function esc(s){return (s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function results(){
+ const terms=$("q").value.toLowerCase().split(/\s+/).filter(Boolean);
+ let r=DATA.filter(f=>(!scheme||f.s.includes(scheme))&&(!$("city").value||f.city===$("city").value)
+  &&(!$("type").value||f.t===$("type").value)
+  &&terms.every(t=>f._h.includes(t)));
+ if(me)r.sort((a,b)=>(a._d??1e9)-(b._d??1e9));
+ return r;
+}
+function render(){
+ const r=results();
+ $("count").textContent=r.length.toLocaleString()+" facilities"+(me?" · nearest first":"");
+ $("list").innerHTML=r.slice(0,shown).map(f=>{
+  const maps="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(
+    (f.lat?f.lat+","+f.lng:f.n+" "+(f.addr||"")+" "+(f.city||"")));
+  return `<article class="card"><h2>${esc(f.n)}</h2>
+  <div>${f.s.map(s=>`<span class="badge">${SCH[s]||s}</span>`).join("")}
+  <span class="meta">${esc(f.t)}${f.area?" · "+esc(f.area):""}${f.city?" · "+esc(f.city):""}${f._d!=null?" · "+f._d.toFixed(1)+" km":""}</span></div>
+  ${f.sp.length?`<div class="sp">${esc(f.sp.slice(0,6).join(" · "))}</div>`:""}
+  <div class="addr">${esc(f.addr)}</div>
+  ${f.tm?`<div class="meta">🕐 ${esc(typeof f.tm==="string"?f.tm:JSON.stringify(f.tm))}</div>`:""}
+  <div class="links">${f.ph.length?`<a href="tel:${esc(f.ph[0])}">📞 ${esc(f.ph[0])}</a>`:""}<a target="_blank" rel="noopener" href="${maps}">Directions ↗</a></div></article>`;
+ }).join("")||"<p>No matches — try fewer words.</p>";
+ $("more").hidden=r.length<=shown;
+}
+async function init(){
+ DATA=window.PANELCARE_DATA||await (await fetch("data.json")).json();
+ DATA.forEach(f=>f._h=(f.n+" "+f.sp.join(" ")+" "+(f.area||"")+" "+(f.city||"")+" "+f.addr).toLowerCase());
+ const sc={};DATA.forEach(f=>f.s.forEach(s=>sc[s]=(sc[s]||0)+1));
+ $("schemes").innerHTML=`<button class="pill on" data-s="">All (${DATA.length})</button>`+
+  Object.keys(SCH).filter(s=>sc[s]).map(s=>`<button class="pill" data-s="${s}">${SCH[s]} (${sc[s]})</button>`).join("");
+ document.querySelectorAll("#schemes .pill").forEach(b=>b.onclick=()=>{
+  scheme=b.dataset.s;shown=60;
+  document.querySelectorAll("#schemes .pill").forEach(x=>x.classList.toggle("on",x===b));render()});
+ [...new Set(DATA.map(f=>f.city).filter(Boolean))].sort()
+  .forEach(c=>$("city").insertAdjacentHTML("beforeend",`<option>${esc(c)}</option>`));
+ ["q","city","type"].forEach(id=>$(id).addEventListener("input",()=>{shown=60;render()}));
+ $("more").onclick=()=>{shown+=60;render()};
+ $("near").onclick=()=>navigator.geolocation.getCurrentPosition(p=>{
+  me=[p.coords.latitude,p.coords.longitude];
+  DATA.forEach(f=>f._d=(f.lat&&f.lng)?dist(me[0],me[1],f.lat,f.lng):null);
+  $("near").textContent="📍 Nearest first";render()},
+  ()=>{$("near").textContent="📍 Location unavailable"});
+ render();
+}
+init();
+</script></body></html>
