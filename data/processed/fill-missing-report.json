@@ -1,0 +1,401 @@
+{
+ "date": "2026-12-17",
+ "pass1": {
+  "rows_scrubbed": 23,
+  "mobiles_removed": 47,
+  "names_identified": 1,
+  "spec_inferred_rows": 147,
+  "spec_still_missing": 102,
+  "dup_merged": 30,
+  "branch_groups_kept": 28,
+  "rows_after_dedupe": 1237,
+  "coords_copied_same_name": 8,
+  "coords_missing_start": 461,
+  "geocoded_exact": 109,
+  "geocode_no_match": 194,
+  "geocoded_street": 68,
+  "geocoded_area": 82,
+  "coords_missing_end": 194,
+  "spec_missing_end": 101,
+  "canon_missing_end": 224,
+  "name_missing_end": 5
+ },
+ "pass2": {
+  "spec_still_missing": 101,
+  "branch_groups_kept": 23,
+  "dup_merged": 7,
+  "rows_after_dedupe": 1230,
+  "coords_missing_start": 194,
+  "geocode_no_match": 194,
+  "geocode2_no_match": 42,
+  "geocoded2_street": 66,
+  "geocoded2_area": 79,
+  "geocoded2_exact": 7,
+  "coords_missing_end": 42,
+  "spec_missing_end": 101,
+  "canon_missing_end": 223,
+  "name_missing_end": 5
+ },
+ "final": {
+  "rows": 1230,
+  "web_facilities": 1225,
+  "with_coords_web": 1183,
+  "coords_missing": 42,
+  "name_missing": 5,
+  "spec_missing": 101,
+  "canon_missing": 223,
+  "dup_merged_total": 37,
+  "mobiles_removed": 47,
+  "spec_inferred_rows": 147
+ },
+ "examples": {
+  "spec": [
+   [
+    "3rd Eye Hospital",
+    [
+     "Ophthalmology"
+    ]
+   ],
+   [
+    "Aashna Orthopaedic Hospital",
+    [
+     "Orthopaedics"
+    ]
+   ],
+   [
+    "Abha Burns-Plastic Surgery Hospital 13",
+    [
+     "Plastic Surgery"
+    ]
+   ],
+   [
+    "Abhishek Hosp.& Heart Centre Vaibhav Complex",
+    [
+     "Cardiology"
+    ]
+   ],
+   [
+    "Ahmedabad Bariatrics",
+    [
+     "Bariatrics"
+    ]
+   ],
+   [
+    "Akhandanand Ayurved Hospital",
+    [
+     "Ayurveda"
+    ]
+   ],
+   [
+    "Akhandanand Ayurvedic Hospital",
+    [
+     "Ayurveda"
+    ]
+   ],
+   [
+    "Akshay Heart & Medical Hospital",
+    [
+     "Cardiology"
+    ]
+   ],
+   [
+    "Amena Khatun General Hospital",
+    [
+     "General Medicine"
+    ]
+   ],
+   [
+    "Anand Children Hospital Ramnagar Chowk Sabarmati",
+    [
+     "Paediatrics"
+    ]
+   ],
+   [
+    "Apex Heart Institute",
+    [
+     "Cardiology"
+    ]
+   ],
+   [
+    "Apollo Cbcc Cancer Care",
+    [
+     "Oncology"
+    ]
+   ],
+   [
+    "Apollo Cvhf Heart In",
+    [
+     "Cardiology"
+    ]
+   ],
+   [
+    "APOLLO PRIME EYE HOSPITALS",
+    [
+     "Ophthalmology"
+    ]
+   ],
+   [
+    "Asopalav Eye Hospital Retina Foundation",
+    [
+     "Ophthalmology"
+    ]
+   ]
+  ],
+  "dup": [
+   [
+    "Aashka Hospitals Pri",
+    "B/W Sargasan-Reliance Cross Ro, Sargasan, Gandhinagar-382421"
+   ],
+   [
+    "Apollo Hosp Int Ltd",
+    "1A,Bhatt Gidc, Airport Road,Narayani Farms, Gandhinagar-382428-382428"
+   ],
+   [
+    "CARE AND CURE MULTI SPECIALITY HOSPITAL",
+    "B/S Nilam Kunj Society, Near Gokulnathji Haveli, Bhairav Nath, Maninag"
+   ],
+   [
+    "Dr (Mrs) A J Savalia",
+    "Savalia Hospital, Moti Chambers Manharnagar, Krishna Vidhyalaya, Bapun"
+   ],
+   [
+    "Dr Amit Jhala",
+    "Hospital, 203 Complex, Vishwakunj Char Rasta, Narayan Nagar Road, Ahme"
+   ],
+   [
+    "Dr Ashwin P. Patel.",
+    "402, Narayan Complex, Opp. Havmor Restaurent, Nr. Navrangpura Bus Stan"
+   ],
+   [
+    "Dr Bharat P Amin",
+    "1St Floor Jaydeep Tower, Nr Shreyas Rly Crossing, Dharnidhar Derasar R"
+   ],
+   [
+    "Dr Deepak R Bhatia",
+    "Aashna Orthopaedic Hospital, 3Rd Flr,Aarohi Arcade, Bopal Ahmedabad-38"
+   ],
+   [
+    "Dr G R Bhagat",
+    "Pathik, B/H Paldi Bus Stand, Gajarawala Flats Lane, Paldi, Ahmedabad-3"
+   ],
+   [
+    "Dr Jivraj Mehta Sma He Foun.",
+    "Dr. Jivraj Mehta Rd, Nr. Ayojannagr, Ahmedabad-380007"
+   ],
+   [
+    "Dr Pranav Kharod",
+    "105 1St Floor, Doctor House, Nr Parimal Garden, Ellisbridge, Ahmedabad"
+   ],
+   [
+    "Dr Rakesh Parikh",
+    "Ambawadi, Ahmedabad"
+   ],
+   [
+    "Dr Sharad R Shah",
+    "2/7, Tagore Park, Nehrunagar X Rd., Satellite Road, Ahmedabad"
+   ],
+   [
+    "Dr. Ashok C. Patel",
+    "Mamta Children Hospital, 0/1,Maruti Tower,1 Flr,Opp, Siddhi Vinayak Cm"
+   ],
+   [
+    "Dr. M. V. Dudhia",
+    "B-15 Nobles, Nr Kalaniketan, Opp Nehru Bridge, Ahmedabad-380009"
+   ],
+   [
+    "Dr. Manoj M. Shah",
+    "1 st Floor, SK House Opp. Pukharaj Hospital Ramnagar, Sabarmati Ahmeda"
+   ],
+   [
+    "Dr. P S Iyengar",
+    "2nd Floor,Vrundavan Enclave, 132\u201f Ring Road, Nr. AEC, Naranpura, Ahmed"
+   ],
+   [
+    "Dr. Sharad H Dave",
+    "111,Mahakant,1st floor, Opp. V.S. Hospital, Ellisbridge, Ahmedabad - 0"
+   ],
+   [
+    "Dr. Subodh J. Shah",
+    "Panjara Pole, Near Polytechnic Atira Road, Ahmedabad-15 Chirayu Orthop"
+   ],
+   [
+    "Dr Vipul Thakkar",
+    "\"Shivam\" Plot No 1179/1, Sector -3/D, B/h Hi-Tech Hospital Gandhinagar"
+   ],
+   [
+    "Dr Vipul Thakkar",
+    "Shivam Plot No 1179/1, Sector 3/D,, Gandhinagar-382010"
+   ],
+   [
+    "Dr Vipul Thakkar",
+    "\u201cShivam\u201d, Plot No 1179/1, Sector 3-D, Gandhinagar."
+   ],
+   [
+    "Dr. Yogesh Parikh",
+    "3, 1st Floor, Harekrishna \u2013 C, Nr. Sterling City, Bopal, Ahmedabad"
+   ],
+   [
+    "Green Cross Vol Blood Bank",
+    "123 Anilkunj, Nr.Shefali Shopping Centre, Paldi-380007"
+   ],
+   [
+    "HCG Hospitals A Unit of Healthcare Global Enterprises Limited",
+    "NO.1,MAHARASHTRA SOCIETY, MITHKHALI SIX ROADS, ELLISBRIDGE, Ahmedabad,"
+   ]
+  ],
+  "geo": [
+   [
+    "(1) Apollo Hospitals International Ltd.",
+    "exact",
+    "Apollo Hospitals International Limited, Gandhinagar-Ahmedabad Highway, Bhat, Koteshwar, Gandhinagar Taluka, Gandhinagar, Gujarat, 382428, India"
+   ],
+   [
+    "Aastha (Chirag) Medical Store",
+    "street",
+    "Ramdevnagar road, Ramdev nagar, Vejalpur Taluka, Ahmedabad, Gujarat, 380015, India"
+   ],
+   [
+    "Accu-view Diagnostics Pvt. Ltd. / Usmanpura Imaging Centre",
+    "area",
+    "Usmanpura, Navrangpura, SabarmatiTaluka, Ahmedabad, Gujarat, 380013, India"
+   ],
+   [
+    "Akhandanand Ayurved Hospital",
+    "area",
+    "Ahmedabad, Gujarat, 380001, India"
+   ],
+   [
+    "Akshar Pharmacy (Shri Mitul Katariya / Dr. Siddharth Shah - Akshar Hospital)",
+    "street",
+    "Nikol-Nava Naroda Road, Nava Naroda, Hanspura, Asarva Taluka, Ahmedabad, Gujarat, 380049, India"
+   ],
+   [
+    "Apex Heart Institute",
+    "exact",
+    "Apex Heart Institute, Thaltej Underpass, Bodakdev, Ghatlodiya Taluka, Ahmedabad, Gujarat, 380054, India"
+   ],
+   [
+    "Apollo Pharmacy",
+    "exact",
+    "Apollo Pharmacy, 120 Feet Ring Road, Usmanpura, Navrangpura, SabarmatiTaluka, Ahmedabad, Gujarat, 380014, India"
+   ],
+   [
+    "APOLLO PRIME EYE HOSPITALS",
+    "area",
+    "Ahmedabad, Gujarat, 380001, India"
+   ],
+   [
+    "B M Inst.",
+    "street",
+    "Ashram Road, Usmanpura, Navrangpura, SabarmatiTaluka, Ahmedabad, Gujarat, 380014, India"
+   ],
+   [
+    "Bankimchandra D Mank",
+    "area",
+    "Ahmedabad, Gujarat, 380001, India"
+   ]
+  ],
+  "geo_miss": [
+   [
+    "1. Care Institute of Medical Sciences (CIMS) Hospital",
+    "Ahmedabad",
+    "Science Cit Nr Shukan Mall Off Science City Sola Ahmedabad 2. CIMS Cancer Centre"
+   ],
+   [
+    "Aavkar Pathology Laboratory",
+    "Ahmedabad",
+    "4-5, Aavkar Complex, Opp Gurukul, Near Sankalp Restaurant, Drive-in Road"
+   ],
+   [
+    "Ahmedabad Bariatrics",
+    "Ahmedabad",
+    "S No 235/2,, Opp Rajpath Club, S G Highway,Ahmedabad-380054"
+   ],
+   [
+    "Akhandanand Ayurvedic Hospital",
+    "Ahmedabad",
+    "Opp. Victoria Garden, Ahmedabad"
+   ],
+   [
+    "Amar Anirudh Shah Ho",
+    "Ahmedabad",
+    "Dr. Amar Anirudh Shah Hospital, 65 Pritamnagar Soc.Guj College, Cricket Grnd,Ell"
+   ],
+   [
+    "Antarixnagar Dispensary Ad-hoc Medical Officer",
+    "Ahmedabad",
+    "Antarixnagar Housing Colony Time \u2013 2000 Ramdevnagar, Satellite Ahmedabad \u2013 380 0"
+   ],
+   [
+    "Apollo Cbcc Cancer Care",
+    "Ahmedabad",
+    "Akshara 12, Shanti Sadan Co.Op, Nr. Parimal Garden Ellisbridge, Ahmedabad-380006"
+   ],
+   [
+    "Apollo City Center",
+    "Ahmedabad",
+    "1, Tulsibaug Society, Opp. Doctor House, Ellis-Bridge, Ahmedabad"
+   ],
+   [
+    "B. M. Institute of Medical Health",
+    "Ahmedabad",
+    "Ashram Road, Ahmedabad \u2013 380 009. Hospital\u2019s Name"
+   ],
+   [
+    "Bhagyoday Path Lab",
+    "Ahmedabad",
+    "1st Floor, 1 Rajlaxmi Complex, Opp Samjuba Hospital, Bapunagar, Ahmedabad"
+   ],
+   [
+    "Dr Arth Patel - Setu Child Development Centre",
+    "Gandhinagar",
+    "209/210-Central by Sangath, B/H 4d Mall, Visat-Gandhinagar Highway, Motera"
+   ],
+   [
+    "Dr Radheshyam",
+    "Ahmedabad",
+    "Shukan Complex, Sona Cross Road, New C.G. Road, Chandkheda, Ahmedabad Le Bonheur"
+   ],
+   [
+    "Dr. (Mrs) A M Shah",
+    "Ahmedabad",
+    "Sarvmangal Dispensary Near Kuvavali Pole Shahpur Ahmedabad \u2013 380 001."
+   ],
+   [
+    "Dr. (Mrs) Alpa J Shah",
+    "Ahmedabad",
+    "Jay Maternity And Nursing Home, 1-B, Greenpark Bungalows, Ambli-Bopal Road, Ahme"
+   ],
+   [
+    "Dr. (Mrs) Seema Talati",
+    "Ahmedabad",
+    "Shreema Maternity And Nursing, 19 Sudarshan Bunglows, Vishweshwar Cross Rd,Vastr"
+   ],
+   [
+    "Dr. (Mrs.) Panna M. Shah",
+    "Ahmedabad",
+    "Skin Care Clinic, 502 / Sahjanand Trade Centre, Opp. Kothawala Flat, Pritamnagar"
+   ],
+   [
+    "Dr. (Mrs.) Shweta",
+    "Ahmedabad",
+    "Near MJ L Ahmedabad \u2013 380 006. Ajay Dental Clinic"
+   ],
+   [
+    "Dr. A M Parikh",
+    "Ahmedabad",
+    "303, 3Rd Floor,, Sangita Complex, Opp Dr House, Parimal Crossing, C G Road-38000"
+   ],
+   [
+    "Dr. Alka Desai",
+    "Ahmedabad",
+    "Shreema Maternity And Sonograp, 19 Sudharshan Bunglows, Nr Takshila Flats, Vastr"
+   ],
+   [
+    "Dr. Amir A Sanghavi",
+    "Ahmedabad",
+    "Satellite Orthopaedic Hospital and Research Centre Pvt. Ltd., 302, Vraj Complex,"
+   ]
+  ]
+ }
+}

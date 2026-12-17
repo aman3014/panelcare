@@ -86,3 +86,19 @@ detail card, near-me sorting, call + directions links), served via
 GitHub Pages (main branch, `/docs`) at https://aman3014.github.io/panelcare/
 Regenerate its data with `python3 scripts/build_web.py`. The same
 `docs/data.json` can power an Android build.
+
+Fill-missing + dedupe 2026-12-17 (`scripts/fill_missing.py`, Nominatim
+rate-limited + cached in `data/processed/geocode-cache.json`):
+37 duplicate rows merged (same normalised name + similar address /
+same phone / near coords; e.g. Dr Vipul Thakkar 5 listings -> 2 genuine
+branches, Sector 3/D and Koba, both pinned; Dr Rajesh Patel Radhe
+Clinic Sector 2/C now pinned). Genuine branches kept with area labels.
+Coordinates: 480 missing -> 42 missing (web: 1,183/1,225 pinned;
+exact/street/area match_level kept, approx. pins labelled in UI).
+Specialisation inferred for 147 rows from name/type; 101 rows still
+have none, 223 no canonical specialisation. 47 embedded personal
+mobiles scrubbed from 23 rows (verified 0 remain). 1 of 6 nameless
+rows identified (C-5 Sector 21 Gandhinagar = P. Manubhai Medical
+Stores); 5 remain ambiguous. Union now **1,230 facilities**
+(1,225 named in web data). Details:
+`data/processed/fill-missing-report.json`.

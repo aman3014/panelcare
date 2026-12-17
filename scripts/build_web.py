@@ -12,7 +12,7 @@ for r in rows:
         "n":name,"t":r.get("type"),"s":sorted(r.get("schemes",{}).keys()),
         "sp":r.get("specialties") or [],"addr":(a.get("raw") or "").strip(),
         "area":a.get("area"),"city":a.get("city"),"pin":a.get("pin"),
-        "lat":g.get("lat"),"lng":g.get("lng"),"ph":r.get("phones") or [],
+        "lat":g.get("lat"),"lng":g.get("lng"),"ml":g.get("match_level"),"ph":r.get("phones") or [],
         "tm":r.get("timings"),
     })
 out.sort(key=lambda x:(x["city"] or "", x["n"].lower()))

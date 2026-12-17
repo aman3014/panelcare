@@ -251,7 +251,7 @@ function results(){
 function mapsUrl(f){const q=f.lat?f.lat+","+f.lng:f.n+" "+(f.addr||"")+" "+(f.city||"");
  return "https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(q)}
 function badges(f){return f.s.map(s=>`<span class="badge b-${s}">${SCH[s]||esc(s)}</span>`).join("")}
-function metaLine(f){return [TYPE[f.t]||f.t,f.area,f.city].filter(Boolean).map(esc).join(" · ")
+function metaLine(f){return [TYPE[f.t]||f.t,f.area,f.city,(f.ml==="area"||f.ml==="street"||f.ml==="sector"||f.ml==="city")?"approx. pin":null].filter(Boolean).map(esc).join(" · ")
  +(f._d!=null?` · <span class="dist">${f._d<1?Math.round(f._d*1000)+" m":f._d.toFixed(1)+" km"}</span>`:"")
  +(f.lat?"":" · no map pin")}
 
