@@ -512,6 +512,47 @@ for f in merged:
     f["addr"] = addr
     if not f.get("ms"): f.pop("ms", None)
 
+# ---- restrictions must never index as positive specialties ----
+EXCL_MAP = [(r"dental|dentist", "Dentistry"), (r"pediatric|paediatric|child", "Paediatrics"),
+            (r"oncolog|cancer", "Oncology (Cancer)"), (r"ophthalm|eye", "Ophthalmology"),
+            (r"orthop", "Orthopaedics"), (r"cardio|heart", "Cardiology"), (r"gyn|obstet", "Gynaecology & Obstetrics"),
+            (r"urolog", "Urology"), (r"nephrolog|kidney", "Nephrology (Kidney)")]
+ONLY_MAP = [(r"urolog", "Urology"), (r"general surgery", "General Surgery"), (r"orthop", "Orthopaedics"),
+            (r"obs|gyn", "Gynaecology & Obstetrics"), (r"radiolog", "Radiology & Imaging"),
+            (r"dialysis", "Nephrology (Kidney)"), (r"cardio", "Cardiology"), (r"oncolog|cancer", "Oncology (Cancer)")]
+for f in merged:
+    for rs in f.get("rs") or []:
+        low = rs.lower()
+        m = re.search(r"except\s+(.+)", low)
+        if m:
+            banned = {sp for pat, sp in EXCL_MAP if re.search(pat, m.group(1))}
+            # Ophthalmology in data may be "Ophthalmology (Eye)" in UI canon
+            f["sp"] = [x for x in f["sp"] if x not in banned and not (x.startswith("Ophthalmology") and "Ophthalmology" in banned)]
+        m = re.search(r"only for (?:treatment related to )?(.+)", low)
+        if m and "consultation" not in low and "appointment" not in low:
+            allowed = {sp for pat, sp in ONLY_MAP if re.search(pat, m.group(1))}
+            if allowed:
+                f["sp"] = [x for x in f["sp"] if x in allowed] or sorted(allowed)
+    if not f["sp"]:
+        f["sp"] = ["Multispeciality / General" if f["t"] == "hospital" else "General / Multispeciality"]
+    # garbage area labels
+    if f["area"] and re.fullmatch(r"(ahmedabad|gandhinagar)\s*[\u2013-]*", f["area"], re.I):
+        f["area"] = "Ellisbridge" if "ellisbridge" in f["addr"].lower() else None
+    # stale source lists: warn, never present as current
+    if f.get("yr") and f["yr"] <= 2021 and not f.get("warn"):
+        f["warn"] = f"From {f['yr']} CHSS list — may be stale, verify empanelment"
+# branch disambiguation: identical/near-identical names get a landmark label
+_base = lambda n: re.sub(r"\s*[\u2014-]\s*(ahmedabad|gandhinagar|vastrapur|ellisbridge)\s*[\u2013-]?\s*$", "", n, flags=re.I).strip()
+_name_counts = collections.Counter(_base(f["n"]).lower() for f in merged)
+for f in merged:
+    if _name_counts[_base(f["n"]).lower()] > 1:
+        segs = [x.strip() for x in f["addr"].split(",")]
+        seg = next((x for x in segs if re.search(r"complex|plaza|arcade|square|tower|house|springfield|brook|mall|centre|center", x, re.I) and len(x) > 8), None) \
+            or next((x for x in segs if len(x) > 12 and not re.search(r"^(shop|plot|second|first|ground|floor)", x, re.I)), f["area"] or "")
+        seg = re.sub(r"^[^A-Za-z]+", "", seg)
+        seg = re.sub(r"^(shop no\.?|plot no\.?|\d+[a-z/-]*\s+)", "", seg, flags=re.I)[:42].strip(" ,")
+        if seg and seg.lower() not in f["n"].lower():
+            f["n"] = f"{_base(f['n'])} \u2014 {seg}"
 merged.sort(key=lambda x: (x["city"] or "", x["n"].lower()))
 dest = root / "docs/data.json"
 dest.write_text(json.dumps(merged, ensure_ascii=False, separators=(",", ":")))

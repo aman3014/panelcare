@@ -17,11 +17,11 @@
  "with_timings": 427,
  "with_restriction": 15,
  "multispeciality": 24,
- "warned": 12,
+ "warned": 53,
  "no_specialties": 0,
  "no_phone": 352,
  "no_postal_pin": 182,
- "no_area": 42,
+ "no_area": 44,
  "approx_or_unverified_pins": 233,
  "enrichment_filled": {
   "spec_donor": 498,
