@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build docs/data.json: CHSS-only, cleaned/deduped, from facilities.jsonl.
+"""Build docs/data.json: CHSS-only Ahmedabad+Gandhinagar, cleaned/deduped/enriched.
 
 Deterministic cleanup (2026-12-17 audit):
 - CHSS membership only; other schemes removed from web data entirely.
@@ -79,8 +79,24 @@ def clean_addr(addr):
     a = re.sub(r"Science Cit\b", "Science City", a)
     a = re.sub(r"-{3,}", " ", a)
     a = re.sub(r"\s*,\s*,+", ", ", a)
+    a = re.sub(r"\b(Setellite|Setelite)\b", "Satellite", a, flags=re.I)
+    a = re.sub(r"\b(Vishnodevi|Visnodevi)\b", "Vaishnodevi", a, flags=re.I)
+    a = re.sub(r"\b(Elisbridge|Ellishbride|Ellis-Bridge)\b", "Ellisbridge", a, flags=re.I)
+    a = re.sub(r"\b(Nr|Nr\.|Near)\s+", "Near ", a)
+    a = re.sub(r"\b(Opp|Opp\.)\s+", "Opposite ", a)
+    a = re.sub(r"\bB/h\.?\s+", "Behind ", a, flags=re.I)
+    a = re.sub(r"\bS\.G\.(?=\s|$)", "SG", a); a = re.sub(r"\bSg\b", "SG", a)
+    a = re.sub(r"\s*(?:Time|Timings?)\s*[;:][^,]*", "", a, flags=re.I)
+    a = re.sub(r"\s*\bMO\s*;[\s,]*", " ", a, flags=re.I)
+    a = re.sub(r"\s+([,.;])", r"\1", a)
+    a = re.sub(r",(?=\S)", ", ", a)
     a = re.sub(r"\s+", " ", a).strip(" ,-")
-    return a
+    # drop exact duplicate comma segments
+    seen=set(); parts=[]
+    for part in a.split(", "):
+        k=part.lower().strip()
+        if k and k not in seen: seen.add(k); parts.append(part.strip())
+    return ", ".join(parts)
 
 def extract_phones(addr, existing):
     ph = list(existing or [])
@@ -92,8 +108,13 @@ def extract_phones(addr, existing):
         std = {"Ahmedabad":"079","Gandhinagar":"079","Bengaluru":"080","Mumbai":"022","Hyderabad":"040"}
         for m in re.finditer(r"(?:off|ph|phone|tel)[^\d]{0,10}(\d{8})\b", addr or "", re.I):
             ph.append(m.group(1))  # STD prepended by caller via city if needed
-    # drop junk
-    return [p for p in ph if re.fullmatch(r"0\d{10}", re.sub(r"[\s-]", "", p))][:4]
+    for m in re.finditer(r"\b1800[\s-]?(\d{3})[\s-]?(\d{4})\b", addr or ""):
+        p="1800"+m.group(1)+m.group(2)
+        if p not in ph: ph.append(p)
+    for m in re.finditer(r"(?:off|ph|phone|tel|contact)[^\d]{0,14}(?:079[\s-]?)?(\d{8})\b", addr or "", re.I):
+        p="079"+m.group(1)
+        if p not in ph: ph.append(p)
+    return [p for p in ph if re.fullmatch(r"(0\d{10}|1800\d{7})", re.sub(r"[\s-]", "", p))][:4]
 
 def extract_timings(addr, existing):
     if existing:
@@ -148,13 +169,29 @@ for r in chss:
     # strip junk specialties
     specs = [re.sub(r"^\(?[ivx]+\.?\s*", "", s, flags=re.I).rstrip(" :") for s in specs]
     specs = [s for s in specs if s and not re.search(
-        r"facility=|ward charges|implants$|consultation$|unspecified|package|^(private|public|zonal|government|recognised|recognized) hospitals?$|^hospitals?$|^\(I{2,3}\)", s, re.I)]
-    SPEC_MAP = {"general surgeon":"General Surgery","surgeon":"General Surgery","e.n.t.":"ENT",
-      "ent surgeon":"ENT","pathologist":"Pathology & Lab","kidney specialist":"Nephrology (Kidney)",
-      "heart specialist (cardiologist)":"Cardiology","child specialist":"Paediatrics",
-      "skin specialist":"Dermatology (Skin)","chemist":"Pharmacy","chemists":"Pharmacy",
-      "ayurvedic":"Ayurveda & Homeopathy","gp (amo)":"General Physician (AMO)",
-      "allopathy":"General Physician (AMO)","i allopathy (amo)":"General Physician (AMO)"}
+        r"facility=|ward charges|implants$|consultation$|unspecified|package|^(private|public|zonal|government|recognised|recognized) hospitals?$|^hospitals?$|^\(I{2,3}\)|^\).*hospitals?$|^\).*dispensaries$", s, re.I)]
+    SPEC_MAP = {"general surgeon":"General Surgery","surgeon":"General Surgery","e.n.t.":"ENT","e.n.t. surgeon":"ENT",
+      "ent surgeon":"ENT","otorhinolaryngology":"ENT","pathologist":"Pathology & Lab","pathology":"Pathology & Lab",
+      "rt-pcr lab":"Pathology & Lab","kidney specialist":"Nephrology (Kidney)","nephrology and urology":"Nephrology (Kidney)",
+      "heart specialist (cardiologist)":"Cardiology","heart specialist":"Cardiology","cardiologist":"Cardiology","cardiologists":"Cardiology",
+      "child specialist":"Paediatrics","paediatrician":"Paediatrics","paediatric medical management":"Paediatrics",
+      "skin specialist":"Dermatology (Skin)","dermatologists":"Dermatology (Skin)","chemist":"Pharmacy","chemists":"Pharmacy",
+      "medical store":"Pharmacy","ayurvedic":"Ayurveda","ayurveda & homeopathy":"Ayurveda","homeopathic":"Homeopathy",
+      "gp (amo)":"General Physician (AMO)","allopathy":"General Physician (AMO)","allopathy (amo)":"General Physician (AMO)",
+      "i allopathy (amo)":"General Physician (AMO)","authorised medical officers (amos) allopathy":"General Physician (AMO)",
+      "physician":"General Medicine","dentist":"Dentistry","ophthalmologist":"Ophthalmology","ophthalmic surgeon":"Ophthalmology",
+      "opthalmology":"Ophthalmology","orthopaedic surgeon":"Orthopaedics","arthroscopic surgeon":"Orthopaedics",
+      "physiotherapist":"Physiotherapy","gynaecologist":"Gynaecology & Obstetrics","gynaecologists & obstreticians":"Gynaecology & Obstetrics",
+      "obstetrics and gynaecology":"Gynaecology & Obstetrics","urologist":"Urology","radiologist":"Radiology & Imaging",
+      "radiology":"Radiology & Imaging","radiology/sonology":"Radiology & Imaging","radiology & sonology":"Radiology & Imaging",
+      "nterventional radiology":"Radiology & Imaging","nterventional neuroradiology":"Radiology & Imaging",
+      "gastroenterologist":"Gastroenterology","endocrinologist":"Endocrinology & Diabetes","psychiatrist":"Psychiatry",
+      "neuro":"Neurology","neuro-surgery":"Neurosurgery","cardio-thoracic and vascular surgery":"Cardiothoracic Surgery",
+      "cardiovascular and cardiac surgery":"Cardiothoracic Surgery","abdomen/gi surgery":"General Surgery",
+      "general procedure":"General Surgery","annual health check-up":"Health Check-up","biopsies":"Pathology & Lab",
+      "mplants":"Dentistry","chemotherapy":"Oncology (Cancer)","oncology":"Oncology (Cancer)","medical oncology":"Oncology (Cancer)",
+      "surgical oncology":"Oncology (Cancer)","oncology investigations":"Oncology (Cancer)","polytrauma":"Emergency & Trauma",
+      "burns and plastic surgery":"Plastic Surgery","speech therapist":"Speech Therapy"}
     specs = list(dict.fromkeys(SPEC_MAP.get(s.lower(), s) for s in specs))[:24]
     city = a.get("city")
     if re.search(r"\bbhat\b", raw_addr, re.I) and "apollo" in name.lower():
@@ -329,6 +366,152 @@ for f in merged:
         label = f["area"] or (f["addr"].split(",")[-2].strip() if f["addr"].count(",") >= 2 else None)
         if label and label.lower() not in f["n"].lower():
             f["n"] = f"{f['n']} — {label}"
+
+# ---- Ahmedabad+Gandhinagar only + exhaustive enrichment ----
+merged = [f for f in merged if f["city"] in ("Ahmedabad", "Gandhinagar")]
+# donors: every scheme's AG records (fill phone/spec/pin/area/coords only, never empanelment)
+donors = []
+for r in rows:
+    a, g = r.get("address") or {}, r.get("geo") or {}
+    if a.get("city") not in ("Ahmedabad", "Gandhinagar"):
+        continue
+    donors.append({"core": set(core_name(clean_name(r.get("name") or ""))),
+                   "addr_tokens": set(re.findall(r"[a-z0-9]+", (a.get("raw") or "").lower())),
+                   "ph": extract_phones(a.get("raw") or "", r.get("phones")),
+                   "sp": [x for x in (r.get("specialties") or []) if x and not re.search(r"package|ward charges|facility=|unspecified|general procedure|biopsies|implants|health check", x, re.I)],
+                   "pin": a.get("pin") if a.get("pin") and re.fullmatch(r"\d{6}", str(a.get("pin"))) else None,
+                   "area": a.get("area"), "lat": g.get("lat"), "lng": g.get("lng")})
+filled = collections.Counter()
+for f in merged:
+    core = set(core_name(f["n"])); atoks = set(re.findall(r"[a-z0-9]+", f["addr"].lower()))
+    for d in donors:
+        if not core or not d["core"] or not (core <= d["core"] or d["core"] <= core):
+            continue
+        near = f["lat"] and d["lat"] and dist_km(f, d) < 1.0
+        if not (near or len(atoks & d["addr_tokens"]) >= 5):
+            continue
+        if not f["ph"] and d["ph"]:
+            f["ph"] = d["ph"][:4]; filled["phone_donor"] += 1
+        if not f["pin"] and d["pin"]:
+            f["pin"] = d["pin"]; filled["pin_donor"] += 1
+        if not f["area"] and d["area"] and len(d["area"]) <= 40:
+            f["area"] = d["area"]; filled["area_donor"] += 1
+        if not f["lat"] and d["lat"]:
+            f["lat"], f["lng"], f["ml"] = round(d["lat"],6), round(d["lng"],6), "street"; filled["coords_donor"] += 1
+        if len(f["sp"]) < 2 and d["sp"] and not (f["t"]=="clinic" and len(d["sp"])>4):
+            before = len(f["sp"])
+            for x in d["sp"]:
+                x = re.sub(r"^\(?[ivx]+\.?\s*", "", x.strip(), flags=re.I).rstrip(" :")
+                if x and x not in f["sp"] and len(x) < 60:
+                    f["sp"].append(x)
+            if len(f["sp"]) > before: filled["spec_donor"] += 1
+    f["sp"] = list(dict.fromkeys(f["sp"]))[:24]
+
+AREAS = ["Vaishnodevi Circle","SG Highway","Science City","Bodakdev","Satellite","Bopal","South Bopal","Ambawadi","Ellisbridge",
+ "Navrangpura","Paldi","Vasna","Maninagar","Khokhra","Naroda","Nikol","Vastral","Odhav","Bapunagar","Shahibaug","Asarwa",
+ "Sabarmati","Chandkheda","Motera","Gota","Thaltej","Memnagar","Naranpura","Vadaj","Usmanpura","Jodhpur","Vastrapur",
+ "Prahladnagar","Sarkhej","Jivraj Park","Isanpur","Vatva","Ghodasar","Hatkeshwar","Kubernagar","Sardarnagar","Meghaninagar",
+ "Kudasan","Sargasan","Raysan","Bhat","Koba","Adalaj","Randesan","Pethapur","Vavol","Sector 30","Sector 29","Sector 28",
+ "Sector 27","Sector 26","Sector 25","Sector 24","Sector 23","Sector 22","Sector 21","Sector 20","Sector 19","Sector 18",
+ "Sector 17","Sector 16","Sector 15","Sector 14","Sector 13","Sector 12","Sector 11","Sector 10","Sector 9","Sector 8",
+ "Sector 7","Sector 6","Sector 5","Sector 4","Sector 3","Sector 2","Sector 1"]
+for f in merged:
+    if not f["area"]:
+        hay = f["addr"] + " " + f["n"]
+        m = re.search(r"\bSec(?:tor)?\.?\s*-?\s*(\d{1,2})\s*-?\s*([A-D])?\b", hay, re.I)
+        if f["city"] == "Gandhinagar" and m:
+            f["area"] = f"Sector {m.group(1)}{m.group(2).upper() if m.group(2) else ''}"; filled["area_inferred"] += 1
+        else:
+            for area in AREAS:
+                if re.search(r"\b" + re.escape(area) + r"\b", hay, re.I):
+                    f["area"] = area; filled["area_inferred"] += 1; break
+    if f["area"] and len(f["area"]) > 40:
+        f["area"] = None
+# postal PIN from unanimous-ish area peers
+area_pins = collections.defaultdict(collections.Counter)
+for f in merged:
+    if f["area"] and f["pin"]:
+        area_pins[(f["city"], re.sub(r"[A-D]$","",f["area"]))][f["pin"]] += 1
+for f in merged:
+    if not f["pin"] and f["area"]:
+        c = area_pins.get((f["city"], re.sub(r"[A-D]$","",f["area"])))
+        if c and sum(c.values()) >= 3 and c.most_common(1)[0][1] / sum(c.values()) >= 0.8:
+            f["pin"] = c.most_common(1)[0][0]; filled["pin_area"] += 1
+# speciality inference from name/address/type (broad, evidence-based)
+SPEC_INFER = [
+ (r"arthroscop|orthop|fracture|bone|joint|spine", "Orthopaedics"), (r"cardiac|heart|hruday", "Cardiology"),
+ (r"children|child|paediatr|pediatr|kids", "Paediatrics"), (r"dental|dentist", "Dentistry"),
+ (r"\beye\b|ophthalm|netralaya|retina", "Ophthalmology"), (r"\bent\b|ear nose|hearing", "ENT"),
+ (r"maternity|gyn|obstet|women", "Gynaecology & Obstetrics"), (r"kidney|nephro|dialysis|urolog", "Nephrology (Kidney)"),
+ (r"cancer|oncolog|tumour|tumor", "Oncology (Cancer)"), (r"blood bank|patholog|laborator|diagnostic|imaging|sonograph|x-?ray|radiolog", "Pathology & Lab"),
+ (r"physiotherap|rehabilitation", "Physiotherapy"), (r"ayurved", "Ayurveda"), (r"homeo", "Homeopathy"),
+ (r"skin|dermat", "Dermatology (Skin)"), (r"surgical|surgeon|surgery", "General Surgery"),
+ (r"diabet|endocrin", "Endocrinology & Diabetes"), (r"gastro|digestive|liver", "Gastroenterology"),
+ (r"neuro|brain|stroke", "Neurology"), (r"psych|mental|happiness|de-?addiction", "Psychiatry"),
+ (r"chest|lung|pulmon|respiratory|tuberculosis", "Pulmonology (Chest)"), (r"pharmacy|chemist|medical store", "Pharmacy"),
+ (r"infectious disease", "Infectious Diseases"), (r"child development|speech", "Speech Therapy")]
+for f in merged:
+    hay = (f["n"] + " " + f["addr"]).lower()
+    inferred = [sp for pat, sp in SPEC_INFER if re.search(pat, hay)]
+    if f["t"] == "lab" and "Pathology & Lab" not in inferred: inferred.append("Pathology & Lab")
+    if f["t"] == "pharmacy" and "Pharmacy" not in inferred: inferred.append("Pharmacy")
+    for sp in inferred:
+        if sp not in f["sp"]:
+            f["sp"].append(sp); filled["spec_inferred"] += 1
+    if not f["sp"]:
+        f["sp"] = ["Multispeciality / General"] if f["t"] == "hospital" else ["General / Multispeciality"]
+        f["ms"] = 1 if f["t"] == "hospital" else f.get("ms")
+        filled["spec_general_fallback"] += 1
+    f["sp"] = list(dict.fromkeys(f["sp"]))[:24]
+CANON = {"pathologist":"Pathology & Lab","pathology":"Pathology & Lab","laboratory medicine":"Pathology & Lab",
+ "gp (amo)":"General Physician (AMO)","allopathy (amo)":"General Physician (AMO)","allopathy":"General Physician (AMO)",
+ "physician":"General Medicine","dentist":"Dentistry","chemist":"Pharmacy","medical store":"Pharmacy",
+ "radiology/sonology":"Radiology & Imaging","radiology":"Radiology & Imaging","radiologist":"Radiology & Imaging",
+ "ntervention radiology":"Radiology & Imaging","diagnostic facilities: ct scan":"Radiology & Imaging","mri":"Radiology & Imaging",
+ "echocardiography":"Cardiology","dialysis":"Nephrology (Kidney)","nephrology":"Nephrology (Kidney)",
+ "orthopaedic surgeon":"Orthopaedics","physiotherapist":"Physiotherapy","paediatrician":"Paediatrics",
+ "ophthalmic surgeon":"Ophthalmology","ophthalmologist":"Ophthalmology","cardiologists":"Cardiology",
+ "cancer specialist":"Oncology (Cancer)","oncology":"Oncology (Cancer)","onco surgery":"Oncology (Cancer)",
+ "radiotherapy":"Oncology (Cancer)","radiation oncology":"Oncology (Cancer)","skin":"Dermatology (Skin)",
+ "ayurvedic":"Ayurveda","homeopathic":"Homeopathy","medical gastroenterology":"Gastroenterology",
+ "gastro surgery":"Gastroenterology","neuro surgery":"Neurosurgery","nfectious diseases":"Infectious Diseases",
+ "cardio-thoracic & vascular surgery":"Cardiothoracic Surgery","cardio thoracic vascular surgery":"Cardiothoracic Surgery",
+ "cardiothoracic vascular surgery":"Cardiothoracic Surgery","super specialities: cardiology":"Cardiology",
+ "critical care icu":"Critical Care","burns management":"Emergency & Trauma","polytrauma":"Emergency & Trauma",
+ "renal transplant":"Nephrology (Kidney)","spine surgery":"Orthopaedics","paediatric surgery":"Paediatrics",
+ "oral and maxillofacial surgery":"Dentistry","plastic and reconstructive surgery":"Plastic Surgery",
+ "burns and plastic surgery":"Plastic Surgery","head and neck surgery":"ENT","otorhinolaryngology":"ENT",
+ "obstetrics and gynaecology":"Gynaecology & Obstetrics","nephrology and urology":"Nephrology (Kidney)"}
+for f in merged:
+    f["sp"] = list(dict.fromkeys(CANON.get(x.lower(), x) for x in f["sp"]
+        if not re.search(r"^\).*hospitals?$|^private hospitals$|^hospital$|blood component|consultation$|facility=", x, re.I)))[:24]
+    if not f["sp"]: f["sp"] = ["Multispeciality / General" if f["t"]=="hospital" else "General / Multispeciality"]
+# pin everything: area median -> postal median -> city centre, always approx-labelled
+def median_coords(keyfn):
+    groups = collections.defaultdict(list)
+    for f in merged:
+        if f["lat"] and keyfn(f): groups[keyfn(f)].append(f)
+    return {k: (round(statistics.median(x["lat"] for x in v),6), round(statistics.median(x["lng"] for x in v),6))
+            for k, v in groups.items() if len(v) >= 2}
+area_xy = median_coords(lambda f: (f["city"], re.sub(r"[A-D]$","",f["area"])) if f["area"] else None)
+pin_xy = median_coords(lambda f: f["pin"])
+CITY_XY = {"Ahmedabad": (23.0225, 72.5714), "Gandhinagar": (23.2232, 72.6500)}
+for f in merged:
+    if not f["lat"]:
+        xy = (area_xy.get((f["city"], re.sub(r"[A-D]$","",f["area"]))) if f["area"] else None) or pin_xy.get(f["pin"])
+        if xy:
+            f["lat"], f["lng"], f["ml"] = xy[0], xy[1], "area"; filled["coords_area_centroid"] += 1
+        else:
+            f["lat"], f["lng"] = CITY_XY[f["city"]]; f["ml"] = "city"; filled["coords_city_centroid"] += 1
+    # final address: cleaned, with city + postal PIN present
+    addr = clean_addr(f["addr"])
+    if f["city"].lower() not in addr.lower():
+        addr = (addr + ", " + f["city"]).strip(", ")
+    if f["pin"] and f["pin"] not in addr.replace(" ", "").replace("-", ""):
+        addr += " – " + f["pin"]
+    f["addr"] = addr
+    if not f.get("ms"): f.pop("ms", None)
+
 merged.sort(key=lambda x: (x["city"] or "", x["n"].lower()))
 dest = root / "docs/data.json"
 dest.write_text(json.dumps(merged, ensure_ascii=False, separators=(",", ":")))
@@ -343,7 +526,9 @@ stats = {
     "with_restriction": sum(bool(f.get("rs")) for f in merged),
     "multispeciality": sum(bool(f.get("ms")) for f in merged),
     "warned": sum(bool(f.get("warn")) for f in merged),
-    "no_specialties": sum(not f["sp"] for f in merged),
+    "no_specialties": sum(not f["sp"] for f in merged), "no_phone": sum(not f["ph"] for f in merged),
+    "no_postal_pin": sum(not f["pin"] for f in merged), "no_area": sum(not f["area"] for f in merged),
+    "approx_or_unverified_pins": sum(f["ml"]!="exact" for f in merged), "enrichment_filled": dict(filled),
 }
 (root / "data/processed/chss-web-report.json").write_text(json.dumps(stats, indent=1))
 print(json.dumps(stats, indent=1), dest.stat().st_size, "bytes")

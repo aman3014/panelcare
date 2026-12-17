@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Panelcare — CHSS doctors & hospitals</title>
-<meta name="description" content="CHSS empanelled doctors and hospitals — Ahmedabad, Gandhinagar and other CHSS stations. Confirm empanelment before treatment.">
+<meta name="description" content="CHSS empanelled doctors and hospitals — Ahmedabad and Gandhinagar. Confirm empanelment before treatment.">
 <link rel="stylesheet" href="vendor/leaflet.css">
 <link rel="stylesheet" href="vendor/MarkerCluster.css">
 <link rel="stylesheet" href="vendor/MarkerCluster.Default.css">
@@ -143,7 +143,7 @@ button,select,input{font:inherit}
 
 <header class="top" id="topPanel">
  <div class="brand"><div class="logo">Panel<span>care</span></div>
-  <p>CHSS doctors &amp; hospitals · confirm before treatment</p></div>
+  <p>CHSS · Ahmedabad &amp; Gandhinagar · confirm before treatment</p></div>
  <div class="search">
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
   <label class="sr" for="q">Search CHSS facilities</label><input id="q" enterkeyhint="search" type="search" autocomplete="off" placeholder="Search doctor, hospital, area… try “heart”">
@@ -152,7 +152,6 @@ button,select,input{font:inherit}
  <div class="spec-label">Popular specialisations</div>
  <nav class="chips" id="specChips" aria-label="Filter by specialisation"></nav>
  <div class="filters">
-  <select id="city" aria-label="City"><option value="">All cities</option></select>
   <select id="type" aria-label="Facility type"><option value="">All types</option>
    <option value="hospital">Hospitals</option><option value="clinic">Clinics / doctors</option>
    <option value="lab">Labs</option><option value="pharmacy">Pharmacy</option></select>
@@ -249,9 +248,8 @@ function termMatch(f,t){
  return false;
 }
 function baseFilter(except){
- const city=$("city").value,type=$("type").value,terms=queryTerms();
+ const type=$("type").value,terms=queryTerms();
  return DATA.filter(f=>(except==="spec"||!spec||f._spec.includes(spec)||(f.ms&&spec!=="Pharmacy"))
-  &&(except==="city"||!city||f.city===city)
   &&(except==="type"||!type||f.t===type)
   &&terms.every(t=>termMatch(f,t)));
 }
@@ -275,23 +273,16 @@ function metaLine(f){const approx=f.ml==="unverified"?"⚠ pin unverified"
 function syncURL(){
  const p=new URLSearchParams();
  if($("q").value)p.set("q",$("q").value);
- if($("city").value)p.set("city",$("city").value);
  if($("type").value)p.set("type",$("type").value);
  if(spec)p.set("spec",spec);
  if(selected)p.set("f",selected.id);
  history.replaceState(null,"",location.pathname+(p.toString()?"?"+p:""));
 }
 function facetCounts(){
- /* city counts within current spec/type/search; type within city/spec; spec within city/type */
- const byCity={},byType={},bySpec={};
- baseFilter("city").forEach(f=>byCity[f.city]=(byCity[f.city]||0)+1);
+ const byType={},bySpec={};
  baseFilter("type").forEach(f=>byType[f.t]=(byType[f.t]||0)+1);
  baseFilter("spec").forEach(f=>f._spec.forEach(s=>bySpec[s]=(bySpec[s]||0)+1));
- const city=$("city").value,type=$("type").value;
- $("city").innerHTML=`<option value="">All cities (${baseFilter("city").length})</option>`+
-  [...new Set(DATA.map(f=>f.city).filter(Boolean))].sort((a,b)=>
-   a==="Ahmedabad"?-1:b==="Ahmedabad"?1:a.localeCompare(b))
-   .map(c=>`<option value="${esc(c)}"${c===city?" selected":""}>${esc(c)} (${byCity[c]||0})</option>`).join("");
+ const type=$("type").value;
  $("type").innerHTML=`<option value="">All types</option>`+
   Object.entries(TYPE).map(([v,l])=>`<option value="${v}"${v===type?" selected":""}>${l} (${byType[v]||0})</option>`).join("");
  const sorted=Object.entries(bySpec).sort((a,b)=>b[1]-a[1]);
@@ -312,13 +303,6 @@ function fitMap(onMap){
  const padTL=[12,mob?$("topPanel").offsetHeight+22:16];
  const padBR=[12,mob?$("sheet").offsetHeight+16:16];
  const b=L.latLngBounds(onMap.map(f=>[f.lat,f.lng]));
- /* never strand user at all-India: if spread huge, stay on selected city / Ahmedabad */
- if(b.getNorth()-b.getSouth()>2.5||b.getEast()-b.getWest()>2.5){
-   const city=$("city").value||"Ahmedabad";
-   const local=onMap.filter(f=>f.city===city);
-   if(local.length){map.fitBounds(L.latLngBounds(local.map(f=>[f.lat,f.lng])).pad(0.05),
-     {maxZoom:13,paddingTopLeft:padTL,paddingBottomRight:padBR});return}
- }
  if(onMap.length===1)map.setView([onMap[0].lat,onMap[0].lng],15);
  else map.fitBounds(b.pad(0.04),{maxZoom:14,paddingTopLeft:padTL,paddingBottomRight:padBR});
 }
@@ -326,9 +310,9 @@ function render(fit=false){
  const r=results();
  if(selected&&!r.includes(selected)){selected=null;$("detail").classList.remove("open")}
  const onMap=r.filter(f=>f.lat&&f.lng);
- const city=$("city").value,type=$("type").value;
+ const type=$("type").value;
  $("count").textContent=r.length.toLocaleString()+" CHSS facilit"+(r.length===1?"y":"ies");
- $("countSub").textContent=[me?"nearest first":null,onMap.length+" on map",city||"all cities",
+ $("countSub").textContent=[me?"nearest first":null,onMap.length+" on map","Ahmedabad & Gandhinagar",
   type?TYPE[type]:null,spec||null,$("q").value?`“${$("q").value}”`:null].filter(Boolean).join(" · ");
  cluster.clearLayers();markers.clear();
  for(const f of onMap){const m=L.marker([f.lat,f.lng],{icon:pinIcon(f,f===selected),title:f.n});
@@ -395,10 +379,10 @@ $("q").addEventListener("input",()=>{
  $("clearQ").style.display=$("q").value?"block":"none";
  clearTimeout(deb);deb=setTimeout(()=>{shown=50;render(false)},280)});
 $("clearQ").onclick=()=>{$("q").value="";$("clearQ").style.display="none";shown=50;render(true);$("q").focus()};
-["city","type","sort"].forEach(id=>$(id).addEventListener("change",()=>{shown=50;render(true)}));
+["type","sort"].forEach(id=>$(id).addEventListener("change",()=>{shown=50;render(true)}));
 $("specSel").addEventListener("change",e=>{spec=e.target.value;shown=50;render(true)});
 $("clearAll").onclick=()=>{$("q").value="";$("clearQ").style.display="none";spec="";
- $("city").value="Ahmedabad";$("type").value="";$("sort").value="";shown=50;closeDetail();render(true)};
+$("type").value="";$("sort").value="";shown=50;closeDetail();render(true)};
 $("resetView").onclick=()=>{closeDetail();render(true)};
 $("toggleSheet").onclick=e=>{e.stopPropagation();const s=$("sheet");
  const exp=!s.classList.contains("expanded");
@@ -436,10 +420,6 @@ async function init(){
    +(SYN[t]&&SYN[t].some(s=>f._spec.join(" ").toLowerCase().includes(s))?2:0),0);
  });
  const p=new URLSearchParams(location.search);
- /* default: CHSS Ahmedabad (Papa) unless URL says otherwise */
- $("city").innerHTML=`<option value="">All cities</option>`+
-  [...new Set(DATA.map(f=>f.city).filter(Boolean))].map(c=>`<option>${esc(c)}</option>`).join("");
- $("city").value=p.get("city")||"Ahmedabad";
  if(p.get("q")){$("q").value=p.get("q");$("clearQ").style.display="block"}
  if(p.get("type"))$("type").value=p.get("type");
  spec=p.get("spec")||"";

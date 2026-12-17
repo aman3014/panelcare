@@ -1,26 +1,39 @@
 {
  "chss_named_in": 975,
- "web_out": 885,
+ "web_out": 711,
  "cities": {
-  "Ahmedabad": 646,
-  "Bengaluru": 89,
-  "Gandhinagar": 66,
-  "Hyderabad": 16,
-  "Mumbai": 67,
-  "Pune": 1
+  "Ahmedabad": 645,
+  "Gandhinagar": 66
  },
  "types": {
-  "hospital": 247,
-  "clinic": 529,
+  "hospital": 144,
+  "clinic": 467,
   "pharmacy": 31,
-  "lab": 78
+  "lab": 69
  },
- "pinned": 847,
- "unverified_pins": 17,
- "with_phone": 350,
+ "pinned": 711,
+ "unverified_pins": 16,
+ "with_phone": 359,
  "with_timings": 427,
- "with_restriction": 21,
- "multispeciality": 48,
+ "with_restriction": 15,
+ "multispeciality": 24,
  "warned": 12,
- "no_specialties": 132
+ "no_specialties": 0,
+ "no_phone": 352,
+ "no_postal_pin": 182,
+ "no_area": 42,
+ "approx_or_unverified_pins": 233,
+ "enrichment_filled": {
+  "spec_donor": 498,
+  "pin_donor": 7,
+  "area_donor": 38,
+  "coords_donor": 6,
+  "phone_donor": 12,
+  "area_inferred": 141,
+  "pin_area": 94,
+  "spec_inferred": 124,
+  "spec_general_fallback": 26,
+  "coords_area_centroid": 9,
+  "coords_city_centroid": 9
+ }
 }

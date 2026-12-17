@@ -1,6 +1,6 @@
 # Panelcare — CHSS directory
 
-CHSS-only searchable directory of empanelled doctors/hospitals (Ahmedabad default, other CHSS stations included). Other schemes were removed from the web app 2026-12-17 at Aman's direction; their raw snapshots remain in `data/raw/` for reference but are not shown.
+CHSS-only searchable directory of empanelled doctors/hospitals in Ahmedabad & Gandhinagar only (711 facilities, all pinned, all with specialities; 359 with phone). Other schemes were removed from the web app 2026-12-17 at Aman's direction; their raw snapshots remain in `data/raw/` for reference but are not shown.
 
 ## Schemes
 
@@ -105,4 +105,4 @@ Stores); 5 remain ambiguous. Union now **1,230 facilities**
 
 ## CHSS-only cleanup (2026-12-17)
 
-`scripts/build_web.py` now emits CHSS-only `docs/data.json` (975 named CHSS rows -> 949 after dedupe): alias merges (CIMS/Marengo, Apollo Bhat, HCG Sola/Mithakhali, Apex Heart, Bodyline, Sanjivani, Shalby SG Highway, Akhandanand, Aashka), generic/truncated names flagged with specialties dropped, CHSS restrictions extracted to a structured field, landline phones/timings extracted, type re-derived, pin outliers vs area median flagged unverified, multispeciality hospitals flagged for lay search. UI: no scheme filter, Ahmedabad default, facet counts, URL state + shareable facility links, clear-all/reset-map, debounced fuzzy/PIN search with synonyms (heart -> Cardiology + multispeciality), sort, legend, near-me fallback. Stats: `data/processed/chss-web-report.json`.
+`scripts/build_web.py` now emits CHSS-only Ahmedabad+Gandhinagar `docs/data.json` (711 facilities after dedupe/enrichment; no city filter): alias merges (CIMS/Marengo, Apollo Bhat, HCG Sola/Mithakhali, Apex Heart, Bodyline, Sanjivani, Shalby SG Highway, Akhandanand, Aashka), generic/truncated names flagged with specialties dropped, CHSS restrictions extracted to a structured field, landline phones/timings extracted, type re-derived, pin outliers vs area median flagged unverified, multispeciality hospitals flagged for lay search. UI: no scheme/city filter, facet counts, URL state + shareable facility links, clear-all/reset-map, debounced fuzzy/PIN search with synonyms (heart -> Cardiology + multispeciality), sort, legend, near-me fallback. Stats: `data/processed/chss-web-report.json`.
