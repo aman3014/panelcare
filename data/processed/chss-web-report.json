@@ -1,6 +1,19 @@
 {
  "chss_named_in": 975,
  "web_out": 711,
+ "chss_provenance_records": {
+  "SAC Ahmedabad CHSS": 337,
+  "Papa seed": 338,
+  "SAC Ansh CHSS": 236,
+  "SAC CHSS labs/stores": 10,
+  "IPR CHSS": 378,
+  "Papa seed (manual ID)": 4,
+  "RRI CHSS station": 34,
+  "URSC CHSS": 69,
+  "NFC CHSS": 16,
+  "BARC CHSS station": 71
+ },
+ "non_chss_only_in_web": 0,
  "cities": {
   "Ahmedabad": 645,
   "Gandhinagar": 66
@@ -20,15 +33,15 @@
  "warned": 53,
  "no_specialties": 0,
  "no_phone": 352,
- "no_postal_pin": 182,
+ "no_postal_pin": 183,
  "no_area": 44,
  "approx_or_unverified_pins": 233,
  "enrichment_filled": {
   "spec_donor": 498,
-  "pin_donor": 7,
   "area_donor": 38,
   "coords_donor": 6,
   "phone_donor": 12,
+  "pin_donor": 6,
   "area_inferred": 141,
   "pin_area": 94,
   "spec_inferred": 124,

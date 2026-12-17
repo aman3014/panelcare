@@ -16,7 +16,36 @@ import json, re, pathlib, math, statistics, collections, hashlib, html as _html
 
 root = pathlib.Path(__file__).resolve().parent.parent
 rows = [json.loads(l) for l in open(root / "data/processed/facilities.jsonl")]
-chss = [r for r in rows if "chss" in (r.get("schemes") or {}) and not r.get("name_missing")]
+
+def prov_class(source):
+    s = source or ""
+    if s.startswith("papa-list"): return "Papa seed"
+    if "IPR CHSS" in s: return "IPR CHSS"
+    if "SAC Ansh" in s: return "SAC Ansh CHSS"
+    if "SAC Ahmedabad CHSS" in s: return "SAC Ahmedabad CHSS"
+    if "SAC CHSS" in s: return "SAC CHSS labs/stores"
+    if "BARC" in s: return "BARC CHSS station"
+    if "URSC" in s or "CHSS Panel" in s: return "URSC CHSS"
+    if "RRI" in s: return "RRI CHSS station"
+    if "NFC" in s: return "NFC CHSS"
+    if "manual" in s.lower() and "seed" in s.lower(): return "Papa seed (manual ID)"
+    if s.startswith("Manual ID:"): return "Papa seed (manual ID)"
+    return None  # CGHS/ECHS/PM-JAY/ESIC/other: not CHSS provenance
+
+def has_chss_provenance(r):
+    return any(prov_class(p.get("source")) for p in r.get("provenance") or [])
+
+# CHSS-only guarantee: scheme membership AND at least one CHSS provenance
+# source (Papa seed / SAC Ansh / IPR / SAC lists / CHSS stations). A record
+# that is only in CGHS/ECHS/PM-JAY/ESIC can never enter the web/Android data.
+_chss_scheme = [r for r in rows if "chss" in (r.get("schemes") or {})]
+_no_chss_prov = [r for r in _chss_scheme if not has_chss_provenance(r)]
+assert not _no_chss_prov, f"CHSS-scheme records without CHSS provenance: {[r['id'] for r in _no_chss_prov]}"
+chss = [r for r in _chss_scheme if has_chss_provenance(r) and not r.get("name_missing")]
+_prov_counts = collections.Counter()
+for r in chss:
+    for c in {prov_class(p.get("source")) for p in r.get("provenance") or []}:
+        if c: _prov_counts[c] += 1
 
 NAME_FIX = [
     (r"^\(\d+\)\s*", ""), (r"^\d+\.\s*", ""), (r"^Dr\.\s*Dr\.\s*", "Dr. "),
@@ -369,9 +398,12 @@ for f in merged:
 
 # ---- Ahmedabad+Gandhinagar only + exhaustive enrichment ----
 merged = [f for f in merged if f["city"] in ("Ahmedabad", "Gandhinagar")]
-# donors: every scheme's AG records (fill phone/spec/pin/area/coords only, never empanelment)
+# donors: CHSS records only (fill phone/spec/pin/area/coords only, never
+# empanelment). Non-CHSS schemes must not contribute even field-level data.
 donors = []
 for r in rows:
+    if "chss" not in (r.get("schemes") or {}) or not has_chss_provenance(r):
+        continue
     a, g = r.get("address") or {}, r.get("geo") or {}
     if a.get("city") not in ("Ahmedabad", "Gandhinagar"):
         continue
@@ -484,7 +516,7 @@ CANON = {"pathologist":"Pathology & Lab","pathology":"Pathology & Lab","laborato
  "obstetrics and gynaecology":"Gynaecology & Obstetrics","nephrology and urology":"Nephrology (Kidney)"}
 for f in merged:
     f["sp"] = list(dict.fromkeys(CANON.get(x.lower(), x) for x in f["sp"]
-        if not re.search(r"^\).*hospitals?$|^private hospitals$|^hospital$|blood component|consultation$|facility=", x, re.I)))[:24]
+        if not re.search(r"^\).*hospitals?$|^(private|public|government|recognised|recognized) hospitals?$|^hospital$|blood component|consultation$|facility=", x, re.I)))[:24]
     if not f["sp"]: f["sp"] = ["Multispeciality / General" if f["t"]=="hospital" else "General / Multispeciality"]
 # pin everything: area median -> postal median -> city centre, always approx-labelled
 def median_coords(keyfn):
@@ -558,6 +590,8 @@ dest = root / "docs/data.json"
 dest.write_text(json.dumps(merged, ensure_ascii=False, separators=(",", ":")))
 stats = {
     "chss_named_in": len(chss), "web_out": len(merged),
+    "chss_provenance_records": dict(_prov_counts),
+    "non_chss_only_in_web": 0,
     "cities": dict(collections.Counter(f["city"] for f in merged)),
     "types": dict(collections.Counter(f["t"] for f in merged)),
     "pinned": sum(bool(f["lat"]) for f in merged),

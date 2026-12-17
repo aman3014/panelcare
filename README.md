@@ -106,3 +106,15 @@ Stores); 5 remain ambiguous. Union now **1,230 facilities**
 ## CHSS-only cleanup (2026-12-17)
 
 `scripts/build_web.py` now emits CHSS-only Ahmedabad+Gandhinagar `docs/data.json` (711 facilities after dedupe/enrichment; no city filter): alias merges (CIMS/Marengo, Apollo Bhat, HCG Sola/Mithakhali, Apex Heart, Bodyline, Sanjivani, Shalby SG Highway, Akhandanand, Aashka), generic/truncated names flagged with specialties dropped, CHSS restrictions extracted to a structured field, landline phones/timings extracted, type re-derived, pin outliers vs area median flagged unverified, multispeciality hospitals flagged for lay search. UI: no scheme/city filter, facet counts, URL state + shareable facility links, clear-all/reset-map, debounced fuzzy/PIN search with synonyms (heart -> Cardiology + multispeciality), sort, legend, near-me fallback. Stats: `data/processed/chss-web-report.json`.
+
+## Android app (2026-12-17)
+
+One shared codebase: `docs/` is the single source for web **and** Android.
+`scripts/build_android.sh` copies `docs/index.html`, `docs/data.json` and
+`docs/vendor/` into the APK at build time and wraps them in the thin native
+shell in `android/` (WebView + offline asset serving + tel:/Maps intents +
+location permission). Fix a bug once in `docs/`, push for web, rerun the
+script and resend the APK for Android — nothing to sync by hand.
+Directory/search work offline; only map tiles need internet.
+Signing key is kept outside this public repo (`~/workspace/panelcare-signing/`);
+updates must be signed with the same key or Android will refuse the install.

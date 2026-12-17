@@ -2,3 +2,8 @@ __pycache__/
 *.pyc
 # Papa's raw list contains personal contact data — keep out of git until decided
 data/raw/chss/
+
+# Android build outputs (APK is distributed by hand, not via git)
+android/build/
+android/*.apk
+*.keystore
