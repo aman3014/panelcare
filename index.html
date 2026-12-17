@@ -158,7 +158,7 @@ button,select,input{font:inherit}
    <option value="hospital">Hospitals</option><option value="clinic">Clinics / doctors</option>
    <option value="lab">Labs</option><option value="pharmacy">Pharmacy</option></select>
   <select id="specSel" aria-label="All specialisations"><option value="">All specialisations</option></select>
-  <button id="nearBtn">◎ Near me</button>
+  <button id="nearBtn">◎ Near me</button><button id="openBtn" aria-pressed="false">Open now</button>
  </div>
  <div class="filters"><select id="sort" aria-label="Sort"><option value="">Sort: best match</option><option value="name">Name A–Z</option><option value="near">Nearest (needs location)</option></select><button id="clearAll" class="ghost">Clear all</button><button id="resetView" class="ghost">Reset map</button></div>
  <p class="legend"><b>CHSS · Dec 2026 · Confirm empanelment before treatment.</b><br><span class="lg" style="background:#7a1f2b">H</span> Hospital <span class="lg" style="background:#0b6e4f">+</span> Clinic/doctor <span class="lg" style="background:#1d5fae">L</span> Lab <span class="lg" style="background:#c2610a">Rx</span> Pharmacy · CHSS only</p>
@@ -180,7 +180,7 @@ button,select,input{font:inherit}
 <script src="vendor/leaflet.markercluster.js"></script>
 <script>
 "use strict";
-let DATA=[],spec="",shown=50,me=null,selected=null,markers=new Map(),userMarker=null,deb=null;
+let DATA=[],spec="",shown=50,me=null,openOnly=false,selected=null,markers=new Map(),userMarker=null,deb=null;
 const $=id=>document.getElementById(id);
 const TYPE={hospital:"Hospital",clinic:"Clinic / doctor",lab:"Lab",pharmacy:"Pharmacy"};
 const TYPECOL={hospital:"#7a1f2b",clinic:"#0b6e4f",lab:"#1d5fae",pharmacy:"#c2610a"};
@@ -273,10 +273,22 @@ function termMatch(f,t,strict=false){
  if(t.length>=5)return f._nameTokens.some(w=>w.length>=5&&lev(t,w)<=(t.length>=6?2:1));
  return false;
 }
+function istNow(){const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kolkata",weekday:"long",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
+ const g=k=>p.find(x=>x.type===k).value;return{day:g("weekday"),mins:(+g("hour")%24)*60+ +g("minute")}}
+function openStatus(f){const{day,mins}=istNow();const off=(f.wo||"").toLowerCase();
+ if(off.includes(day.toLowerCase()))return{open:false,label:"Closed today ("+f.wo+" off)"};
+ let hrs=f.hrs;
+ if(day==="Sunday"){if(f.sun)hrs=[f.sun];else if(/sunday closed/i.test((f.note||"")+" "+(f.tm||"")))return{open:false,label:"Closed Sunday"}}
+ if(!hrs||!hrs.length)return{open:null,label:"Hours unknown"};
+ const toM=x=>{const[a,b]=x.split(":").map(Number);return a*60+b};
+ for(const[o,c]of hrs)if(mins>=toM(o)&&mins<toM(c))return{open:true,label:"Open now · closes "+c};
+ const next=hrs.find(([o])=>mins<toM(o));
+ return{open:false,label:next?"Closed · opens "+next[0]:"Closed for today"}}
 function baseFilter(except){
  const type=$("type").value,terms=queryTerms();
  return DATA.filter(f=>(except==="spec"||!spec||specCovered(f,spec))
   &&(except==="type"||!type||f.t===type)
+  &&(!openOnly||openStatus(f).open===true)
   &&terms.every((t,i)=>termMatch(f,t,terms.length>1&&i>0)));
 }
 function results(){
@@ -352,7 +364,8 @@ function render(fit=false){
    <h2>${esc(f.n)}</h2><div class="meta">${metaLine(f)}</div>
    ${f.rs?`<p class="rs">CHSS: ${esc(f.rs.join("; "))}</p>`:""}
    ${f.warn?`<p class="warn">⚠ ${esc(f.warn)}</p>`:""}
-   ${sp?`<p class="spec">${esc(sp)}</p>`:""}<p class="addr">${esc(f.addr)}</p></article>`}).join("")
+   ${sp?`<p class="spec">${esc(sp)}</p>`:""}<p class="addr">${esc(f.addr)}</p>
+   <p class="tm">${esc(openStatus(f).label)}${f.tm?" · "+esc(f.tm):""}${f.appt?" · Appointment required":""}</p></article>`}).join("")
   +(r.length>shown?`<button id="more">Show more (${(r.length-shown).toLocaleString()} more)</button>`:"")
   :`<div class="empty"><b>No matches</b>Try fewer words, check spelling, or tap Clear all.</div><button id="more" onclick="document.getElementById('clearAll').click()">Clear all filters</button>`)
   +`<p class="foot">Papa's final CHSS list (Doctor_Panel_Final), Dec 2026 · ${DATA.length.toLocaleString()} facilities.<br>
@@ -382,7 +395,7 @@ function select(f,pan){
   ${f.ml==="unverified"?`<p class="warn">⚠ Map pin unverified — trust the address, not the pin.</p>`:""}
   ${f._spec.length?`<div class="canon">${f._spec.map(s=>`<span>${esc(s)}</span>`).join("")}</div>`:""}
   <p class="full-addr">${esc(f.addr)}${f.pin?" — "+esc(f.pin):""}</p>
-  ${f.tm?`<p class="tm">🕐 ${esc(f.tm)}</p>`:""}
+  <p class="tm"><b>${esc(openStatus(f).label)}</b>${f.tm?"<br>🕐 "+esc(f.tm):""}${f.wo?"<br>Weekly off: "+esc(f.wo):""}${f.appt?"<br>Appointment required":""}${f.note?"<br>"+esc(f.note):""}${f.dq?"<br>⚠ "+esc(f.dq.join("; ")):""}${f.did?"<br>List ID: "+esc(f.did):""}</p>
   ${orig.length?`<p class="orig">Listed as: ${esc(orig.join(" · "))}</p>`:""}
   <p class="tm">Confirm CHSS empanelment before treatment.</p><div class="actions">${f.ph.length?f.ph.map(ph=>`<a class="call" href="tel:${esc(ph)}">📞 ${esc(ph)}</a>`).join(""):`<span class="call" style="flex:1;text-align:center;padding:12px 8px">No phone in list</span>`}
   <a class="dir" target="_blank" rel="noopener" href="${mapsUrl(f)}">Directions ↗</a>
@@ -408,7 +421,8 @@ $("q").addEventListener("input",()=>{
 $("clearQ").onclick=()=>{$("q").value="";$("clearQ").style.display="none";shown=50;render(true);$("q").focus()};
 ["type","sort"].forEach(id=>$(id).addEventListener("change",()=>{shown=50;render(true)}));
 $("specSel").addEventListener("change",e=>{spec=e.target.value;shown=50;render(true)});
-$("clearAll").onclick=()=>{$("q").value="";$("clearQ").style.display="none";spec="";
+$("openBtn").onclick=()=>{openOnly=!openOnly;$("openBtn").textContent=openOnly?"Open now ✓":"Open now";$("openBtn").setAttribute("aria-pressed",openOnly);shown=50;render(true)};
+$("clearAll").onclick=()=>{$("q").value="";$("clearQ").style.display="none";spec="";openOnly=false;$("openBtn").textContent="Open now";
 $("type").value="";$("sort").value="";shown=50;closeDetail();render(true)};
 $("resetView").onclick=()=>{closeDetail();render(true)};
 $("toggleSheet").onclick=e=>{e.stopPropagation();const s=$("sheet");
@@ -440,7 +454,7 @@ async function init(){
   const raw=(f.sp.join(" ")+" "+f.n).toLowerCase();
   f._spec=SPEC_RULES.filter(([,re])=>re.test(raw)).map(([s])=>s);
   if(f.t==="pharmacy"&&!f._spec.includes("Pharmacy"))f._spec.push("Pharmacy");
-  f._h=(f.n+" "+f.sp.join(" ")+" "+f._spec.join(" ")+" "+(f.area||"")+" "+(f.city||"")+" "+f.addr+" "+(f.pin||"")).toLowerCase().replace(/(\d{3})\s(\d{3})/g,"$1$2");
+  f._h=(f.n+" "+f.sp.join(" ")+" "+f._spec.join(" ")+" "+(f.area||"")+" "+(f.city||"")+" "+f.addr+" "+(f.pin||"")+" "+(f.tm||"")+" "+(f.wo||"")+" "+(f.note||"")+" "+(f.did||"")+(f.appt?" appointment":"")+(f.sun?" sunday open":"")).toLowerCase().replace(/(\d{3})\s(\d{3})/g,"$1$2");
   f._excl=excludedSpecs(f);
   f._spec=f._spec.filter(s=>!f._excl.has(s));
   f._phones=(f.ph||[]).map(x=>String(x).replace(/\D/g,""));
