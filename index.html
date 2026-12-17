@@ -1,90 +1,367 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Panelcare — empanelled doctors & hospitals</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Panelcare — empanelled doctors & hospitals near you</title>
+<meta name="description" content="Map-first directory of empanelled doctors and hospitals across CHSS, CGHS, ECHS, PM-JAY and ESIC.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
 <style>
-:root{--bg:#f6f7f9;--card:#fff;--ink:#17202a;--mut:#5b6b7a;--acc:#0b6e4f;--line:#e2e8ee}
-*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:var(--acc);color:#fff;padding:22px 16px 16px}header h1{margin:0;font-size:28px}header p{margin:4px 0 0;opacity:.92}
-main{max-width:880px;margin:0 auto;padding:14px 12px 40px}
-#q{width:100%;padding:14px 16px;font-size:18px;border:1px solid var(--line);border-radius:14px;background:#fff}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;font-size:15px}
-.pill.on{background:var(--acc);color:#fff;border-color:var(--acc)}
-select,button.act{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:15px;cursor:pointer}
-#count{color:var(--mut);margin:8px 2px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
-.card h2{margin:0 0 4px;font-size:18px}.meta{color:var(--mut);font-size:14px}
-.badge{display:inline-block;background:#e6f3ee;color:var(--acc);border-radius:6px;padding:1px 7px;font-size:12px;font-weight:700;margin-right:5px;text-transform:uppercase}
-.addr{margin:6px 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.sp{color:var(--mut);font-size:14px;margin:4px 0}
-.links a{color:var(--acc);font-weight:600;text-decoration:none;margin-right:16px}
-#more{width:100%;padding:13px;margin-top:10px}
-footer{color:var(--mut);font-size:13px;text-align:center;padding:20px}
+:root{
+ --ink:#14231d;--mut:#5d6f66;--acc:#0b6e4f;--acc2:#0a5c42;--line:rgba(20,35,29,.12);
+ --glass:rgba(255,255,255,.94);--shadow:0 10px 34px rgba(10,40,28,.22);--r:18px;
+ --chss:#0b6e4f;--cghs:#1d5fae;--echs:#7a4fa3;--pmjay:#c2610a;--esic:#b03a5b;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;color:var(--ink);overflow:hidden;background:#dfe8e2}
+button,select,input{font:inherit}
+#map{position:absolute;inset:0;z-index:0;background:#dfe8e2}
+.leaflet-container{font:inherit}
+.leaflet-control-attribution{font-size:10px!important;background:rgba(255,255,255,.75)!important}
+.leaflet-bar{border:none!important;box-shadow:0 4px 16px rgba(10,40,28,.25)!important;border-radius:12px!important;overflow:hidden}
+.leaflet-bar a{width:38px!important;height:38px!important;line-height:38px!important;color:var(--ink)!important}
+
+/* ---------- top floating search panel ---------- */
+.top{position:absolute;z-index:1000;top:calc(10px + env(safe-area-inset-top));left:10px;right:10px;
+ max-width:640px;margin:0 auto;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+ border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:12px 12px 10px}
+.brand{display:flex;align-items:baseline;gap:9px;padding:0 4px 8px}
+.brand .logo{font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--acc2)}
+.brand .logo span{color:#e07b24}
+.brand p{margin:0;color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.search{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:15px;padding:0 6px 0 14px}
+.search:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px rgba(11,110,79,.16)}
+.search svg{flex:none;color:var(--mut)}
+#q{flex:1;min-width:0;border:none;outline:none;background:none;padding:13px 0;font-size:17px;color:var(--ink)}
+#q::placeholder{color:#8aa096}
+#clearQ{flex:none;border:none;background:#eef3f0;color:var(--mut);width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;display:none}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:10px 2px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;
+ padding:7px 13px;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.chip small{font-weight:500;color:var(--mut);margin-left:3px}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.chip.on small{color:rgba(255,255,255,.85)}
+.chip[data-s="cghs"].on{background:var(--cghs);border-color:var(--cghs)}
+.chip[data-s="echs"].on{background:var(--echs);border-color:var(--echs)}
+.chip[data-s="pmjay"].on{background:var(--pmjay);border-color:var(--pmjay)}
+.chip[data-s="esic"].on{background:var(--esic);border-color:var(--esic)}
+.spec-label{display:flex;align-items:center;gap:8px;margin:8px 4px 0;color:var(--mut);font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.spec-label::after{content:"";flex:1;height:1px;background:var(--line)}
+#specChips .chip{font-size:13.5px;padding:6px 12px;background:#f2f7f4}
+#specChips .chip.on{background:#e07b24;border-color:#e07b24}
+.filters{display:flex;gap:7px;margin-top:10px}
+.filters select{flex:1;min-width:0;padding:9px 8px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:14px;color:var(--ink)}
+#nearBtn{flex:none;border:none;background:var(--acc);color:#fff;border-radius:12px;padding:9px 14px;font-weight:700;cursor:pointer;font-size:14px}
+#nearBtn:active{background:var(--acc2)}
+
+/* ---------- list sheet / panel ---------- */
+.sheet{position:absolute;z-index:900;left:0;right:0;bottom:0;height:36dvh;display:flex;flex-direction:column;
+ background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+ border-top:1px solid var(--line);border-radius:22px 22px 0 0;box-shadow:0 -8px 30px rgba(10,40,28,.20);
+ transition:height .28s ease}
+.sheet.expanded{height:74dvh}
+.sheet.min{height:64px}
+.handle{flex:none;padding:8px 16px 6px;cursor:pointer;user-select:none}
+.handle .bar{width:44px;height:5px;border-radius:3px;background:#c3d2c9;margin:0 auto 7px}
+.handle .row{display:flex;align-items:center;gap:8px}
+#count{font-weight:700;font-size:15px}
+#countSub{color:var(--mut);font-size:13px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#toggleSheet{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;cursor:pointer}
+#list{flex:1;overflow-y:auto;padding:4px 12px calc(14px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 15px;margin:9px 0;cursor:pointer}
+.card:active{border-color:var(--acc)}
+.card.sel{border-color:var(--acc);box-shadow:0 0 0 2px rgba(11,110,79,.25)}
+.card h2{margin:0 0 5px;font-size:16.5px;line-height:1.3;letter-spacing:-.01em}
+.meta{color:var(--mut);font-size:13px}
+.badge{display:inline-block;color:#fff;border-radius:6px;padding:1px 7px;font-size:11px;font-weight:800;letter-spacing:.04em;margin:0 5px 4px 0;vertical-align:1px}
+.b-chss{background:var(--chss)}.b-cghs{background:var(--cghs)}.b-echs{background:var(--echs)}
+.b-pmjay{background:var(--pmjay)}.b-esic{background:var(--esic)}
+.dist{font-weight:800;color:var(--acc2)}
+.spec{color:#43564c;font-size:13.5px;margin:5px 0 0}
+.addr{color:var(--mut);font-size:13.5px;margin:5px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#more{width:100%;padding:13px;margin:6px 0 2px;border:1.5px solid var(--line);border-radius:14px;background:#fff;font-weight:700;cursor:pointer}
+.empty{text-align:center;color:var(--mut);padding:34px 18px}
+.empty b{color:var(--ink);display:block;font-size:17px;margin-bottom:5px}
+.foot{color:var(--mut);font-size:12px;text-align:center;padding:12px 10px 4px}
+
+/* ---------- detail card ---------- */
+.detail{position:absolute;z-index:1100;left:10px;right:10px;bottom:76px;max-height:56dvh;overflow-y:auto;
+ background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:17px 18px 15px;display:none}
+.detail.open{display:block}
+.detail h2{margin:0 34px 6px 0;font-size:20px;line-height:1.25;letter-spacing:-.01em}
+.detail .close{position:absolute;top:11px;right:11px;width:34px;height:34px;border:none;border-radius:50%;
+ background:#eef3f0;color:var(--ink);font-size:17px;cursor:pointer}
+.detail .full-addr{margin:9px 0 0;font-size:14.5px}
+.detail .tm{margin:8px 0 0;color:#43564c;font-size:14px}
+.detail .canon{margin:11px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.detail .canon span{background:#fdf0e2;color:#9a5208;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:700}
+.detail .orig{color:var(--mut);font-size:13px;margin:10px 0 0}
+.actions{display:flex;gap:9px;margin-top:15px}
+.actions a{flex:1;text-align:center;text-decoration:none;font-weight:700;border-radius:13px;padding:12px 8px;font-size:15px}
+.actions .call{background:#e6f3ee;color:var(--acc2)}
+.actions .dir{background:var(--acc);color:#fff}
+
+/* ---------- markers ---------- */
+.pin{width:26px;height:26px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);
+ border:2.5px solid #fff;box-shadow:0 3px 9px rgba(10,40,28,.4);display:flex;align-items:center;justify-content:center}
+.pin i{transform:rotate(45deg);color:#fff;font:800 11px/1 system-ui;font-style:normal}
+.pin.sel{width:34px;height:34px;border-color:#14231d;z-index:1000}
+.marker-cluster{background:rgba(11,110,79,.28)!important}
+.marker-cluster div{background:var(--acc)!important;color:#fff!important;font:700 13px system-ui!important}
+.me-dot{width:18px;height:18px;border-radius:50%;background:#1d6fe0;border:3.5px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+#toast{position:absolute;z-index:1200;left:50%;transform:translateX(-50%);bottom:82px;
+ background:#14231d;color:#fff;border-radius:999px;padding:9px 17px;font-size:14px;box-shadow:var(--shadow);
+ opacity:0;pointer-events:none;transition:opacity .25s;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+#toast.show{opacity:1}
+
+@media(max-width:899px){
+ .leaflet-control-zoom{margin-top:calc(var(--topH,340px) + 24px)!important;margin-right:10px!important}
+ .leaflet-control-attribution{margin-right:10px!important;border-radius:6px}
+}
+/* ---------- desktop: list as left overlay panel ---------- */
+@media(min-width:900px){
+ .top{left:16px;right:auto;margin:0;width:560px;top:16px}
+ .sheet{left:16px;right:auto;top:calc(var(--topH,250px) + 28px);bottom:16px;width:430px;height:auto;
+  border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
+ .sheet.expanded,.sheet.min{height:auto}
+ .handle{cursor:default}.handle .bar{display:none}
+ #toggleSheet{display:none}
+ .detail{left:auto;right:16px;bottom:16px;width:400px;max-height:calc(100dvh - 40px)}
+ #toast{bottom:26px}
+ .leaflet-control-zoom{margin-top:16px!important;margin-right:16px!important}
+}
 </style></head><body>
-<header><h1>Panelcare</h1><p>Empanelled doctors &amp; hospitals — CHSS · CGHS · ECHS · PM-JAY · ESIC</p></header>
-<main>
-<input id="q" type="search" placeholder="Search name, specialty, area… e.g. cardiology Ahmedabad" autofocus>
-<div class="row" id="schemes"></div>
-<div class="row">
-<select id="city"><option value="">All cities</option></select>
-<select id="type"><option value="">All types</option><option>hospital</option><option>clinic</option><option>lab</option><option>pharmacy</option></select>
-<button class="act" id="near">📍 Near me</button>
-</div>
-<div id="count">Loading…</div><div id="list"></div>
-<button class="act" id="more" hidden>Show more</button>
-</main>
-<footer>Data from public empanelled lists, Dec 2026. Confirm empanelment with the facility before treatment.</footer>
+<div id="map" aria-label="Map of empanelled facilities"></div>
+
+<header class="top" id="topPanel">
+ <div class="brand"><div class="logo">Panel<span>care</span></div>
+  <p>Empanelled doctors &amp; hospitals on your card</p></div>
+ <div class="search">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+  <input id="q" type="search" autocomplete="off" placeholder="Search doctor, hospital, area… try “heart”">
+  <button id="clearQ" aria-label="Clear search">✕</button>
+ </div>
+ <nav class="chips" id="schemeChips" aria-label="Filter by scheme"></nav>
+ <div class="spec-label">Specialisation</div>
+ <nav class="chips" id="specChips" aria-label="Filter by specialisation"></nav>
+ <div class="filters">
+  <select id="city" aria-label="City"><option value="">All cities</option></select>
+  <select id="type" aria-label="Facility type"><option value="">All types</option>
+   <option value="hospital">Hospitals</option><option value="clinic">Clinics / doctors</option>
+   <option value="lab">Labs</option><option value="pharmacy">Pharmacy</option></select>
+  <select id="specSel" aria-label="All specialisations"><option value="">All specialisations</option></select>
+  <button id="nearBtn">◎ Near me</button>
+ </div>
+</header>
+
+<section class="sheet" id="sheet" aria-label="Results list">
+ <div class="handle" id="handle">
+  <div class="bar"></div>
+  <div class="row"><span id="count">Loading…</span><span id="countSub"></span>
+  <button id="toggleSheet">Expand</button></div>
+ </div>
+ <div id="list"></div>
+</section>
+
+<article class="detail" id="detail" aria-live="polite"></article>
+<div id="toast" role="status"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script>
-let DATA=[],scheme="",shown=60,me=null;
+"use strict";
+let DATA=[],scheme="",spec="",shown=50,me=null,selected=null,markers=new Map(),userMarker=null,fitTimer=null;
 const $=id=>document.getElementById(id);
 const SCH={chss:"CHSS",cghs:"CGHS",echs:"ECHS",pmjay:"PM-JAY",esic:"ESIC"};
-function dist(a,b,c,d){const R=6371,p=Math.PI/180,x=(c-a)*p,y=(d-b)*p;
+const SCHCOL={chss:"#0b6e4f",cghs:"#1d5fae",echs:"#7a4fa3",pmjay:"#c2610a",esic:"#b03a5b"};
+const TYPE={hospital:"Hospital",clinic:"Clinic / doctor",lab:"Lab",pharmacy:"Pharmacy",doctor:"Doctor"};
+
+/* Canonical specialisations: raw lists use 330 spellings; map to clean categories. */
+const SPEC_RULES=[
+ ["Cardiology",/cardio|\bheart\b/],["Orthopaedics",/orthop|bone|joint replacement/],
+ ["General Medicine",/general medicine|physician|internal medicine/],
+ ["General Surgery",/general surgery|general procedure|abdomen|gi surgery/],
+ ["Urology",/urolog/],["Paediatrics",/paediatr|pediatr|child specialist|neo-?natal|neonat/],
+ ["Gynaecology & Obstetrics",/gyn|obstet|maternity/],["ENT",/otorhinolaryng|\bent\b|\bear\b|\bnose\b|throat/],
+ ["Ophthalmology (Eye)",/ophthalm|\beye\b/],["Dentistry",/\bdent|oral and maxillofacial/],
+ ["Neurology & Neurosurgery",/neuro/],["Oncology (Cancer)",/oncolog|cancer|chemotherap|radiation/],
+ ["Pathology & Lab",/patholog|laborator|diagnostic|blood bank/],
+ ["Radiology & Imaging",/radiolog|sonolog|imaging|x-?ray/],
+ ["Physiotherapy",/physiotherap/],["Dermatology (Skin)",/dermat|skin/],
+ ["Gastroenterology",/gastro|hepatolog|liver/],["Pulmonology (Chest)",/pulmon|chest|respirat/],
+ ["Nephrology (Kidney)",/nephrolog|dialysis|kidney/],["Psychiatry",/psychiatr|mental/],
+ ["Emergency & Trauma",/emergency|trauma|polytrauma|burns/],
+ ["Critical Care / ICU",/critical care|intensive care|icu/],
+ ["Plastic Surgery",/plastic|reconstructive/],["Endocrinology & Diabetes",/endocrin|diabet/],
+ ["Anaesthesia",/anaesthe|anesthe/],["Ayurveda & Homeopathy",/ayurved|homeopath|homoeopath/],
+ ["General Physician (AMO)",/amo|allopathy|general practitioner|\bgp\b/],
+ ["Pharmacy",/chemist|pharmacy|medical store/],["Health Check-up",/health check/],
+];
+const SYN={heart:"cardiology",kidney:"nephrology urology",liver:"gastroenterology",lung:"pulmonology",
+ lungs:"pulmonology",eye:"ophthalmology",eyes:"ophthalmology",teeth:"dentistry dental",tooth:"dentistry",
+ bone:"orthopaedics",bones:"orthopaedics",child:"paediatrics",children:"paediatrics",baby:"paediatrics",
+ women:"gynaecology",skin:"dermatology",brain:"neurology",cancer:"oncology",stomach:"gastroenterology",
+ blood:"pathology",xray:"radiology","x-ray":"radiology",scan:"radiology",physio:"physiotherapy"};
+
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function distKm(a,b,c,d){const R=6371,p=Math.PI/180,x=(c-a)*p,y=(d-b)*p;
  const h=Math.sin(x/2)**2+Math.cos(a*p)*Math.cos(c*p)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
-function esc(s){return (s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");
+ clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600)}
+function cleanSpec(s){return s.replace(/^\s*\(?[ivx]+\.?\)?\s*/i,"").replace(/\s*:\s*$/,"").trim()}
+const JUNK=/^(private|public|zonal|recognised|recognized|government) hospitals?|facility=|unspecified|consultation$|ward charges|implants$|hospitals?$/i;
+function displaySpecs(f){const seen=new Set(),out=[];
+ for(const raw of f.sp){const s=cleanSpec(raw);const k=s.toLowerCase();
+  if(!s||seen.has(k)||JUNK.test(s))continue;seen.add(k);out.push(s)}return out}
+
+/* ---------------- map ---------------- */
+const map=L.map("map",{zoomControl:false,attributionControl:false}).setView([23.03,72.56],12);
+L.control.zoom({position:"topright"}).addTo(map);
+L.control.attribution({position:"topright",prefix:false}).addTo(map);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{
+ maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+const cluster=L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:55,chunkedLoading:true});
+map.addLayer(cluster);
+function pinIcon(f,sel){const c=SCHCOL[f.s[0]]||"#0b6e4f";
+ const letter={hospital:"H",clinic:"+",lab:"L",pharmacy:"Rx",doctor:"+"}[f.t]||"+";
+ return L.divIcon({className:"",iconSize:sel?[34,34]:[26,26],iconAnchor:sel?[17,32]:[13,24],
+  html:`<div class="pin${sel?" sel":""}" style="background:${c}"><i>${letter}</i></div>`})}
+
+/* ---------------- filtering ---------------- */
 function results(){
- const terms=$("q").value.toLowerCase().split(/\s+/).filter(Boolean);
- let r=DATA.filter(f=>(!scheme||f.s.includes(scheme))&&(!$("city").value||f.city===$("city").value)
-  &&(!$("type").value||f.t===$("type").value)
+ const terms=$("q").value.toLowerCase().split(/\s+/).filter(Boolean)
+  .flatMap(t=>[t,...(SYN[t]?SYN[t].split(" "):[])]);
+ const city=$("city").value,type=$("type").value;
+ let r=DATA.filter(f=>(!scheme||f.s.includes(scheme))&&(!spec||f._spec.includes(spec))
+  &&(!city||f.city===city)&&(!type||f.t===type)
   &&terms.every(t=>f._h.includes(t)));
- if(me)r.sort((a,b)=>(a._d??1e9)-(b._d??1e9));
+ if(me)r.sort((a,b)=>(a._d??1e9)-(b._d??1e9)||a.n.localeCompare(b.n));
+ else if(terms.length)r.sort((a,b)=>b._score(terms)-a._score(terms)||a.n.localeCompare(b.n));
+ else r.sort((a,b)=>(a.city==="Ahmedabad"?0:1)-(b.city==="Ahmedabad"?0:1)
+  ||(b.s.length-a.s.length)||((a.t==="hospital")-(b.t==="hospital"))*-1||a.n.localeCompare(b.n));
  return r;
 }
-function render(){
- const r=results();
- $("count").textContent=r.length.toLocaleString()+" facilities"+(me?" · nearest first":"");
- $("list").innerHTML=r.slice(0,shown).map(f=>{
-  const maps="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(
-    (f.lat?f.lat+","+f.lng:f.n+" "+(f.addr||"")+" "+(f.city||"")));
-  return `<article class="card"><h2>${esc(f.n)}</h2>
-  <div>${f.s.map(s=>`<span class="badge">${SCH[s]||s}</span>`).join("")}
-  <span class="meta">${esc(f.t)}${f.area?" · "+esc(f.area):""}${f.city?" · "+esc(f.city):""}${f._d!=null?" · "+f._d.toFixed(1)+" km":""}</span></div>
-  ${f.sp.length?`<div class="sp">${esc(f.sp.slice(0,6).join(" · "))}</div>`:""}
-  <div class="addr">${esc(f.addr)}</div>
-  ${f.tm?`<div class="meta">🕐 ${esc(typeof f.tm==="string"?f.tm:JSON.stringify(f.tm))}</div>`:""}
-  <div class="links">${f.ph.length?`<a href="tel:${esc(f.ph[0])}">📞 ${esc(f.ph[0])}</a>`:""}<a target="_blank" rel="noopener" href="${maps}">Directions ↗</a></div></article>`;
- }).join("")||"<p>No matches — try fewer words.</p>";
- $("more").hidden=r.length<=shown;
+function mapsUrl(f){const q=f.lat?f.lat+","+f.lng:f.n+" "+(f.addr||"")+" "+(f.city||"");
+ return "https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(q)}
+function badges(f){return f.s.map(s=>`<span class="badge b-${s}">${SCH[s]||esc(s)}</span>`).join("")}
+function metaLine(f){return [TYPE[f.t]||f.t,f.area,f.city].filter(Boolean).map(esc).join(" · ")
+ +(f._d!=null?` · <span class="dist">${f._d<1?Math.round(f._d*1000)+" m":f._d.toFixed(1)+" km"}</span>`:"")
+ +(f.lat?"":" · no map pin")}
+
+function render(fit=true){
+ const r=results(),onMap=r.filter(f=>f.lat&&f.lng);
+ $("count").textContent=r.length.toLocaleString()+" facilit"+(r.length===1?"y":"ies");
+ $("countSub").textContent=(me?"nearest first · ":"")+onMap.length.toLocaleString()+" on map"
+  +(spec?" · "+spec:"")+(scheme?" · "+SCH[scheme]:"");
+ /* markers */
+ cluster.clearLayers();markers.clear();
+ for(const f of onMap){const m=L.marker([f.lat,f.lng],{icon:pinIcon(f,f===selected),title:f.n});
+  m.on("click",()=>select(f,false));markers.set(f,m);cluster.addLayer(m)}
+ if(fit&&onMap.length){clearTimeout(fitTimer);fitTimer=setTimeout(()=>{
+   if(onMap.length===1)map.setView([onMap[0].lat,onMap[0].lng],15);
+   else map.fitBounds(L.latLngBounds(onMap.map(f=>[f.lat,f.lng])).pad(0.06),{maxZoom:14});
+  },250)}
+ /* list */
+ $("list").innerHTML=(r.length?r.slice(0,shown).map(f=>{
+  const sp=f._spec.slice(0,3).join(" · ");
+  return `<article class="card${f===selected?" sel":""}" data-i="${f._i}" tabindex="0">
+   <h2>${esc(f.n)}</h2><div>${badges(f)}<span class="meta">${metaLine(f)}</span></div>
+   ${sp?`<p class="spec">${esc(sp)}</p>`:""}<p class="addr">${esc(f.addr)}</p></article>`}).join("")
+  + (r.length>shown?`<button id="more">Show more (${(r.length-shown).toLocaleString()} more)</button>`:"")
+  :`<div class="empty"><b>No matches</b>Try fewer words, or clear a filter above.</div>`)
+  +`<p class="foot">Public empanelled lists, Dec 2026 · ${DATA.length.toLocaleString()} facilities.<br>Confirm empanelment with the facility before treatment.</p>`;
+ document.querySelectorAll(".card").forEach(c=>{
+  const open=()=>select(DATA[+c.dataset.i],true);
+  c.addEventListener("click",open);
+  c.addEventListener("keydown",e=>{if(e.key==="Enter")open()})});
+ const more=$("more");if(more)more.onclick=()=>{shown+=60;render(false)};
 }
-async function init(){
- DATA=window.PANELCARE_DATA||await (await fetch("data.json")).json();
- DATA.forEach(f=>f._h=(f.n+" "+f.sp.join(" ")+" "+(f.area||"")+" "+(f.city||"")+" "+f.addr).toLowerCase());
+function select(f,pan){
+ selected=f;
+ document.querySelectorAll(".card").forEach(c=>c.classList.toggle("sel",+c.dataset.i===f._i));
+ const m=markers.get(f);
+ if(m){m.setIcon(pinIcon(f,true));if(pan)cluster.zoomToShowLayer(m,()=>map.setView([f.lat,f.lng],Math.max(map.getZoom(),14)))}
+ else if(pan)toast("No map pin for this facility — use Directions");
+ const orig=displaySpecs(f),tm=typeof f.tm==="string"?f.tm:(f.tm?Object.values(f.tm).join(" · "):"");
+ $("detail").innerHTML=`<button class="close" aria-label="Close">✕</button>
+  <h2>${esc(f.n)}</h2><div>${badges(f)}<span class="meta">${metaLine(f)}</span></div>
+  ${f._spec.length?`<div class="canon">${f._spec.map(s=>`<span>${esc(s)}</span>`).join("")}</div>`:""}
+  <p class="full-addr">${esc(f.addr)}${f.pin?" — "+esc(f.pin):""}</p>
+  ${tm?`<p class="tm">🕐 ${esc(tm)}</p>`:""}
+  ${orig.length?`<p class="orig">Listed as: ${esc(orig.slice(0,14).join(" · "))}${orig.length>14?" …":""}</p>`:""}
+  <div class="actions">${f.ph.length?`<a class="call" href="tel:${esc(f.ph[0])}">📞 ${esc(f.ph[0])}</a>`:""}
+  <a class="dir" target="_blank" rel="noopener" href="${mapsUrl(f)}">Directions ↗</a></div>`;
+ $("detail").classList.add("open");
+ $("detail").querySelector(".close").onclick=closeDetail;
+ if(window.innerWidth<900)$("sheet").classList.add("min"),$("toggleSheet").textContent="List";
+}
+function closeDetail(){selected=null;$("detail").classList.remove("open");
+ document.querySelectorAll(".card.sel").forEach(c=>c.classList.remove("sel"));
+ markers.forEach((m,f)=>m.setIcon(pinIcon(f,false)));
+ if(window.innerWidth<900)$("sheet").classList.remove("min"),$("toggleSheet").textContent="Expand"}
+map.on("click",()=>{if(selected)closeDetail()});
+
+/* ---------------- controls ---------------- */
+function chipRow(el,items,current,onPick){
+ el.innerHTML=items.map(([v,label,n])=>
+  `<button class="chip${v===current?" on":""}" data-v="${esc(v)}">${esc(label)}<small>${n.toLocaleString()}</small></button>`).join("");
+ el.querySelectorAll(".chip").forEach(b=>b.onclick=()=>onPick(b.dataset.v===current?"":b.dataset.v));
+}
+function buildChips(){
  const sc={};DATA.forEach(f=>f.s.forEach(s=>sc[s]=(sc[s]||0)+1));
- $("schemes").innerHTML=`<button class="pill on" data-s="">All (${DATA.length})</button>`+
-  Object.keys(SCH).filter(s=>sc[s]).map(s=>`<button class="pill" data-s="${s}">${SCH[s]} (${sc[s]})</button>`).join("");
- document.querySelectorAll("#schemes .pill").forEach(b=>b.onclick=()=>{
-  scheme=b.dataset.s;shown=60;
-  document.querySelectorAll("#schemes .pill").forEach(x=>x.classList.toggle("on",x===b));render()});
- [...new Set(DATA.map(f=>f.city).filter(Boolean))].sort()
-  .forEach(c=>$("city").insertAdjacentHTML("beforeend",`<option>${esc(c)}</option>`));
- ["q","city","type"].forEach(id=>$(id).addEventListener("input",()=>{shown=60;render()}));
- $("more").onclick=()=>{shown+=60;render()};
- $("near").onclick=()=>navigator.geolocation.getCurrentPosition(p=>{
+ chipRow($("schemeChips"),[["","All schemes",DATA.length],
+  ...Object.keys(SCH).filter(s=>sc[s]).map(s=>[s,SCH[s],sc[s]])],scheme,
+  v=>{scheme=v;shown=50;buildChips();render()});
+ $("schemeChips").querySelectorAll(".chip").forEach(c=>c.dataset.s=c.dataset.v);
+ const pc={};DATA.forEach(f=>f._spec.forEach(s=>pc[s]=(pc[s]||0)+1));
+ const sorted=Object.entries(pc).sort((a,b)=>b[1]-a[1]);
+ chipRow($("specChips"),sorted.slice(0,14).map(([s,n])=>[s,s,n]),spec,
+  v=>{spec=v;$("specSel").value=v;shown=50;buildChips();render()});
+ $("specSel").innerHTML=`<option value="">All specialisations (${sorted.length})</option>`
+  +sorted.map(([s,n])=>`<option value="${esc(s)}"${s===spec?" selected":""}>${esc(s)} (${n})</option>`).join("");
+}
+function syncTopH(){document.documentElement.style.setProperty("--topH",$("topPanel").offsetHeight+"px")}
+$("q").addEventListener("input",()=>{shown=50;$("clearQ").style.display=$("q").value?"block":"none";render()});
+$("clearQ").onclick=()=>{$("q").value="";$("clearQ").style.display="none";shown=50;render();$("q").focus()};
+["city","type"].forEach(id=>$(id).addEventListener("change",()=>{shown=50;render()}));
+$("specSel").addEventListener("change",e=>{spec=e.target.value;shown=50;buildChips();render()});
+$("toggleSheet").onclick=e=>{e.stopPropagation();const s=$("sheet");
+ const exp=!s.classList.contains("expanded");
+ s.classList.toggle("expanded",exp);s.classList.remove("min");
+ e.target.textContent=exp?"Map":"Expand";setTimeout(()=>map.invalidateSize(),300)};
+$("handle").addEventListener("click",()=>{if(window.innerWidth<900)$("toggleSheet").click()});
+$("nearBtn").onclick=()=>{
+ if(!navigator.geolocation)return toast("Location not available on this device");
+ $("nearBtn").textContent="◎ Locating…";
+ navigator.geolocation.getCurrentPosition(p=>{
   me=[p.coords.latitude,p.coords.longitude];
-  DATA.forEach(f=>f._d=(f.lat&&f.lng)?dist(me[0],me[1],f.lat,f.lng):null);
-  $("near").textContent="📍 Nearest first";render()},
-  ()=>{$("near").textContent="📍 Location unavailable"});
- render();
+  DATA.forEach(f=>f._d=(f.lat&&f.lng)?distKm(me[0],me[1],f.lat,f.lng):null);
+  if(userMarker)userMarker.remove();
+  userMarker=L.marker(me,{icon:L.divIcon({className:"",html:'<div class="me-dot"></div>',iconSize:[18,18],iconAnchor:[9,9]}),zIndexOffset:2000})
+   .addTo(map).bindTooltip("You are here");
+  $("nearBtn").textContent="◎ Nearest ✓";shown=50;render(false);
+  map.setView(me,13);toast("Showing nearest first");
+ },()=>{$("nearBtn").textContent="◎ Near me";toast("Location permission denied")},
+ {enableHighAccuracy:true,timeout:10000})};
+window.addEventListener("resize",()=>{syncTopH();map.invalidateSize()});
+
+async function init(){
+ try{DATA=window.PANELCARE_DATA||await (await fetch("data.json")).json()}
+ catch(e){$("count").textContent="Could not load data";return}
+ DATA.forEach((f,i)=>{f._i=i;
+  const raw=(f.sp.join(" ")+" "+f.t).toLowerCase();
+  f._spec=SPEC_RULES.filter(([,re])=>re.test(raw)).map(([s])=>s);
+  f._h=(f.n+" "+f.sp.join(" ")+" "+f._spec.join(" ")+" "+(f.area||"")+" "+(f.city||"")+" "+f.addr).toLowerCase();
+  f._score=terms=>terms.reduce((a,t)=>a+(f.n.toLowerCase().includes(t)?3:0)
+   +(f._spec.join(" ").toLowerCase().includes(t)?2:0),0);
+ });
+ [...new Set(DATA.map(f=>f.city).filter(Boolean))].sort((a,b)=>
+  (a==="Ahmedabad"?-1:b==="Ahmedabad"?1:a.localeCompare(b)))
+  .forEach(c=>$("city").insertAdjacentHTML("beforeend",
+   `<option value="${esc(c)}">${esc(c)} (${DATA.filter(f=>f.city===c).length})</option>`));
+ buildChips();syncTopH();render();
 }
 init();
 </script></body></html>
