@@ -83,7 +83,7 @@ See `data/processed/manual-identify-report.json`,
 search + scheme/specialisation/city/type filters floating over the map,
 results as a bottom sheet on mobile / side panel on desktop, facility
 detail card, near-me sorting, call + directions links), served via
-GitHub Pages (main branch, `/docs`) at https://aman3014.github.io/panelcare/
+GitHub Pages (currently `gh-pages` branch root — verified 2026-12-17: main push did not update live site, gh-pages push did; switch Settings → Pages to main `/docs` to consolidate, then delete gh-pages) at https://aman3014.github.io/panelcare/
 Regenerate its data with `python3 scripts/build_web.py`. The same
 `docs/data.json` can power an Android build.
 
