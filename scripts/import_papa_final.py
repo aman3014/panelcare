@@ -50,17 +50,41 @@ def ftype(name, spec):
         return "hospital"
     return "clinic"
 
+def clock(v):
+    x=s(v)
+    m=re.fullmatch(r"(\d{1,2}):(\d{2})(?::\d{2})?",x)
+    if not m or x=="0:00": return None
+    h,mi=int(m.group(1)),int(m.group(2))
+    return f"{h:02d}:{mi:02d}" if h<24 and mi<60 else None
+
+def hours(r):
+    o,c,bs,be=[clock(r[i]) for i in (13,14,15,16)]
+    if o and c:
+        return [[o,bs],[be,c]] if bs and be and o<bs<be<c else [[o,c]]
+    given=s(r[22])
+    if given and "(" not in given:
+        pairs=[[a,b] for a,b in re.findall(r"(\d{1,2}:\d{2})\s*(?:to|–|-)\s*(\d{1,2}:\d{2})",given) if clock(a) and clock(b)]
+        pairs=[[clock(a),clock(b)] for a,b in pairs if clock(a)<clock(b)]
+        if pairs: return pairs
+    pairs=[]
+    for a,b in ((24,25),(26,27)):
+        x,y=clock(r[a]),clock(r[b])
+        if x and y and x<y: pairs.append([x,y])
+    return pairs
+
 def timings(r):
     parts = []
     given = s(r[22])  # Timings_As_Given
     if given:
         parts.append(given)
     else:
-        morn = f"{s(r[24])}–{s(r[25])}" if s(r[24]) and s(r[25]) else ""
-        eve = f"{s(r[26])}–{s(r[27])}" if s(r[26]) and s(r[27]) else ""
+        morn = f"{clock(r[24])}–{clock(r[25])}" if clock(r[24]) and clock(r[25]) else ""
+        eve = f"{clock(r[26])}–{clock(r[27])}" if clock(r[26]) and clock(r[27]) else ""
         t = " | ".join(x for x in (morn, eve) if x)
         if t:
             parts.append(t)
+    so,sc=clock(r[28]),clock(r[29])
+    if so and sc: parts.append(f"Sunday {so}–{sc}")
     if s(r[17]):
         parts.append(f"Weekly off: {s(r[17])}")
     if s(r[18]).lower() == "yes":
@@ -96,11 +120,28 @@ for r in rows:
     tm = timings(r)
     if tm:
         rec["tm"] = tm
+    rec["did"]=s(r[0])
+    hrs=hours(r)
+    if hrs: rec["hrs"]=hrs
+    so,sc=clock(r[28]),clock(r[29])
+    if so and sc: rec["sun"]=[so,sc]
+    if s(r[17]): rec["wo"]=s(r[17])
+    if s(r[18]).lower()=="yes": rec["appt"]=True
+    notes=[]
+    for v in (r[19],r[30]):
+        n=s(v).strip("()")
+        if n and "best guess" not in n.lower() and n.lower() not in [x.lower() for x in notes]: notes.append(n)
+    if notes: rec["note"]="; ".join(notes)
+    # user-facing data-quality flags (internal structuring notes omitted)
+    dq=[]
+    if "No timings given" in flags: dq.append("No timings in list — call to confirm")
+    if "Location approximate" in flags: dq.append("Location approximate")
+    if dq: rec["dq"]=dq
     out.append(rec)
 
 assert max(seen_ids.values()) == 1, "duplicate ids"
 # privacy guard: no personal mobiles / emails anywhere in published data
-blob = " ".join(f"{f['n']} {f['addr']} {f.get('tm','')} {' '.join(f['ph'])}" for f in out)
+blob = json.dumps([{k:v for k,v in f.items() if k not in ("lat","lng","id")} for f in out])
 assert not re.search(r"[\w.]+@[\w.]+\.\w+", blob), "email leaked"
 assert not re.search(r"(?<!\d)(?:\+?91)?[6-9]\d{9}(?!\d)", blob), "mobile leaked"
 
@@ -115,6 +156,12 @@ report = {
     "with_timings": sum(bool(f.get("tm")) for f in out),
     "approx_pins": sum(f["ml"] != "exact" for f in out),
     "unique_doctor_ids": len({s(r[0]) for r in rows}),
+    "with_structured_hours": sum(bool(f.get("hrs")) for f in out),
+    "with_sunday_hours": sum(bool(f.get("sun")) for f in out),
+    "with_weekly_off": sum(bool(f.get("wo")) for f in out),
+    "appointment_required": sum(bool(f.get("appt")) for f in out),
+    "with_notes": sum(bool(f.get("note")) for f in out),
+    "with_data_flags_shown": sum(bool(f.get("dq")) for f in out),
 }
 (root / "data/processed/papa-final-report.json").write_text(
     json.dumps(report, indent=2))

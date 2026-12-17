@@ -12,7 +12,13 @@
     "hospital": 9
   },
   "with_landline": 211,
-  "with_timings": 342,
+  "with_timings": 262,
   "approx_pins": 24,
-  "unique_doctor_ids": 341
+  "unique_doctor_ids": 341,
+  "with_structured_hours": 250,
+  "with_sunday_hours": 4,
+  "with_weekly_off": 27,
+  "appointment_required": 11,
+  "with_notes": 60,
+  "with_data_flags_shown": 110
 }
