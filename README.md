@@ -76,3 +76,11 @@ Harmony Hospital), 6 left unidentified (ambiguous unit/landmark).
 Union now **1,267 facilities**, 6 name-missing remain.
 See `data/processed/manual-identify-report.json`,
 `scripts/manual_identify_seed.py`.
+
+## Web app
+
+`docs/` is a dependency-free static search UI (scheme/city/type filters,
+full-text search, near-me sorting, call + directions links), served via
+GitHub Pages (main branch, `/docs`) at https://aman3014.github.io/panelcare/
+Regenerate its data with `python3 scripts/build_web.py`. The same
+`docs/data.json` can power an Android build.
