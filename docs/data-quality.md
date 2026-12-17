@@ -30,3 +30,20 @@
   Sal Hospital CGHS∩CHSS, Eye Care Hospital ECHS∩CHSS (2 CHSS rows),
   2 CHSS-internal duplicates. Fuzzy name-in-address: AIMS + Diva Eye
   also appear in CHSS addresses. Details: `data/processed/overlap-report.json`.
+
+## Ansh import 2026-12-17
+- SAC Ansh public list (data version 2026-2): 251 entries, all with
+  geolocation + PIN; 204 keep a clinic landline after mobile-strip.
+- Union 1,126 -> 1,146 facilities (CHSS 864 -> 888, multi-scheme
+  45 -> 48): 16 seed names recovered by address match (score>=0.70,
+  greedy 1-to-1; 204 name-missing remain, mostly Gandhinagar/IPR),
+  200 merged into existing, 15 branch rows collapsed by name+city
+  convention, 20 new (incl. Devasya x4 branches collapsed to 1 row,
+  Pushya, Palash Eye/Dental, K. D. Hospital, Sterling Cancer).
+  Details: `data/processed/ansh-import-report.json`.
+- Names are truncated in source for some rows (e.g. "Pixel Dignostics
+  (Usmanpura", "Aashka Hospitals Pri") — kept verbatim.
+- Pre-existing issue spotted: ~23 mobile numbers embedded in
+  specialties/address text from the earlier station-list union
+  (e.g. Bengaluru contact persons) are in facilities.jsonl; not from
+  Ansh. Scrub in a follow-up.

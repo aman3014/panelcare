@@ -7,7 +7,7 @@ employment-linked medical schemes, Ahmedabad/Gandhinagar core, expanding nationa
 
 | Scheme | Who | Source of truth | Status |
 |---|---|---|---|
-| CHSS (ISRO) | ISRO staff/families | Papa's 358-row list (304 Ahmedabad, 54 Gandhinagar per v5 City column); no live public directory, only old station PDFs | Imported 2026-12-17 → `data/processed/chss-ahmedabad.csv`; raw seed kept out of repo |
+| CHSS (ISRO) | ISRO staff/families | Papa's 358-row list + SAC Ansh public list (sac.gov.in/Ansh/doctors.html, data v2026-2, 251 entries) | Imported 2026-12-17 → `data/processed/chss-ahmedabad.csv`; raw seed kept out of repo |
 | CGHS | Central govt employees/pensioners | Official live directory, cghs.mohfw.gov.in (HEM 2.0), city-wise | Ahmedabad official CSV 2026-12-17 (42) via live browser — see `data/raw/cghs/SOURCE.md` |
 | ECHS | Ex-servicemen | echs.gov.in lists | Ahmedabad snapshot 2026-12-17 (20) via mirror; official list blank/down 2026-12-17 — see `data/raw/echs/SOURCE.md` |
 | GMDC | GMDC employees | No public directory found; internal tie-ups | Parked until a source appears |
@@ -54,7 +54,14 @@ Gandhinagar 50 (mirror of NHA HEM, checked 2026-11-13), ESIC Gujarat 12+13
 `data/raw/chss-public/`, personal mobiles stripped). 32 CHSS seed names
 recovered by address match (>=0.85); 220 still name-missing.
 Official CGHS pulled via live browser 2026-12-17 (42 Ahmedabad,
-replacing mirror; counts unchanged at 1,126). ECHS official list
+replacing mirror; counts unchanged at 1,126). SAC Ansh CHSS list
+found public 2026-12-17 (251 entries, no login): union now **1,146
+facilities** (CHSS 888, multi-scheme 48), 16 more seed names
+recovered (204 name-missing remain, mostly Gandhinagar/IPR), 20 new
+facilities, landline phones on 197. Rebuild:
+`python3 scripts/import_ansh_chss.py --fetch` (raw JSON with mobiles
+stays gitignored; sanitized CSV in `data/raw/chss-public/`).
+See `data/processed/ansh-import-report.json`. ECHS official list
 blank/down that day (mirror retained); PM-JAY official HEM shows
 Ahmedabad 209 (61 gov + 148 private) vs mirror 184 — paginated HEM
 scrape deferred, see `data/raw/pmjay/SOURCE.md`. Rebuild union: restore base then

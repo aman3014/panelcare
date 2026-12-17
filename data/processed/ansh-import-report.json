@@ -1,0 +1,254 @@
+{
+  "source": "SAC Ansh CHSS Doctor/Hospital/Lab List (sac.gov.in/Ansh/doctors.html), data version 2026-2, fetched 2026-12-17",
+  "ansh_rows": 251,
+  "base_facilities": 1126,
+  "seed_names_recovered": [
+    {
+      "seed_id": "chss-row-21",
+      "name": "Dr Suryakant V Patel",
+      "score": 1.0,
+      "seed_address": "Shop No. 2, Shivkunj Residency, Near Mohini Guest House, Motera, Sabarmati, Ahmedabad",
+      "ansh_address": "SHOP NO-2,SHIVKUNJ RESIDENCY,, NR. MOHINI GUEST HOUSE,, MOTERA,AHMEDABAD"
+    },
+    {
+      "seed_id": "chss-row-256",
+      "name": "Pixel Dignostics (Usmanpura",
+      "score": 1.0,
+      "seed_address": "Ground Floor , Ambica House, Satellite Co. op. Hsg. Soc. Ltd, Opp. Sundervan , Nr Star Bazaar, Satellite",
+      "ansh_address": "GROUND FLOOR, AMBICA HOUSE, OPP.SUNDERVAN,NEAR STAR BAZAAR, SATELLITE, AHMEDABAD"
+    },
+    {
+      "seed_id": "chss-row-111",
+      "name": "Dr Pranav Kharod",
+      "score": 0.874,
+      "seed_address": "105, First Fllor, Doctor House, Nr. Parimal Garden, Ellisbridge, Ahmedabad",
+      "ansh_address": "105 1ST FLOOR, DOCTOR HOUSE, NR PARIMAL GARDEN, ELLISBRIDGE, AHMEDABAD"
+    },
+    {
+      "seed_id": "chss-row-223",
+      "name": "Dr Bb Patel,Aavkar Path Lab.",
+      "score": 0.862,
+      "seed_address": "4-5, Aavkar Complex, Opp: Gurukul;, Near Sankalp Restaurant Drive-in Road, Ahmedabad",
+      "ansh_address": "4-5,AAVKAR COMPX,OPP GURUKUL, DRIVE IN ROAD,AHMEDABAD, GURUKUL"
+    },
+    {
+      "seed_id": "chss-row-283",
+      "name": "Dr Amit Jhala",
+      "score": 0.851,
+      "seed_address": "203-204 Chirayu Complex Nr. Vishwakunj Char Rasta Narayan Nagar Road, Paldi, Ahmedabad",
+      "ansh_address": "203-204 CHIRAYU COMPLEX,, VISHWKUNJ CHAR RASTA,, NARAYAN NAGAR ROAD, PALDI, ABD"
+    },
+    {
+      "seed_id": "chss-row-22",
+      "name": "Dr Suryakant V Patel",
+      "score": 0.849,
+      "seed_address": "83, Shriji Darshan Co.Op Housing Soc. Ltd, Near BAPS Swaminarayan Mandir, I.O.C. Road, Chandkheda, Ahmedabad-382424",
+      "ansh_address": "83,SHRIJI DARSHAN CO.OP.HO.SO, NR BAPS SWAMINARAYAN MANDIR,, CHANDKHEDA,AHMEDABAD"
+    },
+    {
+      "seed_id": "chss-row-280",
+      "name": "Dr Jivraj Mehta Sma He Foun.",
+      "score": 0.827,
+      "seed_address": "Arogyadham, Dr. Jivraj Mehta Marg, Vasana Ahmedabad",
+      "ansh_address": "DR. JIVRAJ MEHTA RD, NR. AYOJANNAGR, AHMEDABAD"
+    },
+    {
+      "seed_id": "chss-row-130",
+      "name": "Dr S P Patel",
+      "score": 0.819,
+      "seed_address": "I/2 Meghalay Flats, Nr. Sardar Patel Stadium, Nr. Central Bank, Naranpura, Ahmedabad.380 004",
+      "ansh_address": "I-2,MEGHALAYA FLATS,NR CNTRL, BANK,SARDAR PATEL STADIUM,, NARANPURA,AHMEDABAD"
+    },
+    {
+      "seed_id": "chss-row-11",
+      "name": "Dr Rakesh Parikh",
+      "score": 0.817,
+      "seed_address": "Tulsi Complex, Nr. Canara Bank, Azad Society Road, Ambawadi, Ahmedabad",
+      "ansh_address": "2 TULSI COMPLEX,AZAD SOCIETY, AMBAWADI, AHMEDABAD"
+    },
+    {
+      "seed_id": "chss-row-31",
+      "name": "Dr K R Reji",
+      "score": 0.805,
+      "seed_address": "Kottakkal Arya Vaidyasala Agency, Opp. Gyanjyot School, Prabhat Chawk - K K Nagar Road, Rannapark, Ghatlodia Ahmedabad 380061",
+      "ansh_address": "KOTTAKKAL ARYA VAIDYASALA, 9-ICHHABANAGAR,GYANJYOT SCHOL,, RANNAPARK,GHATLODIA"
+    },
+    {
+      "seed_id": "chss-row-151",
+      "name": "Dr Bharat P Amin",
+      "score": 0.777,
+      "seed_address": "19, Jaydeep Tower, Shreyas Crossing, Ahmedabad",
+      "ansh_address": "1ST FLOOR JAYDEEP TOWER, NR SHREYAS RLY CROSSING, DHARNIDHAR DERASAR RD VASNA"
+    },
+    {
+      "seed_id": "chss-row-99",
+      "name": "Dr M K Pandya",
+      "score": 0.776,
+      "seed_address": "Kanan Maternity & Nursing Home Bhagwan Chambers, Maninagar Char Rasta Maninagar, Ahmedabad – 380008",
+      "ansh_address": "KANAN MATERNITY And NURSING HO, BHAGWAN CHAMBERS, MANINGAR CHAR RASTA, AHMEDABAD"
+    },
+    {
+      "seed_id": "chss-row-233",
+      "name": "Dr Deepak R Bhatia",
+      "score": 0.757,
+      "seed_address": "3rd Floor Arohi Arcade, Near Aashna Orthopaedic Hospital, Govt. Tubewell Bopal, Ahmedabad-380058",
+      "ansh_address": "AASHNA ORTHOPAEDIC HOSPITAL, 3RD FLR,AAROHI ARCADE, BOPAL AHMEDABAD"
+    },
+    {
+      "seed_id": "chss-row-197",
+      "name": "Green Cross Vol Blood Bank",
+      "score": 0.745,
+      "seed_address": "123 & 201 Anikunj, Nr. Shefali Shopping Center, Paldi Char Rasta, Paldi, Ahmedabad",
+      "ansh_address": "123 ANILKUNJ, NR.SHEFALI SHOPPING CENTRE, PALDI"
+    },
+    {
+      "seed_id": "chss-row-41",
+      "name": "Dr G R Bhagat",
+      "score": 0.732,
+      "seed_address": "Pathik Nursing Home, Behind Paldi Bus Stand, Gajarawala Flat‟s lane, Paldi, Ahmedabad",
+      "ansh_address": "PATHIK,B/H PALDI BUS STAND, GAJARAWALA FLATS LANE, PALDI,AHMEDABAD"
+    },
+    {
+      "seed_id": "chss-row-98",
+      "name": "Dr (Mrs) A J Savalia",
+      "score": 0.73,
+      "seed_address": "Moti Chambers, Near Krishna Vidyalaya, Manharnagar, Bapunagar, Ahmedabad - 380024",
+      "ansh_address": "SAVALIA HOSPITAL, MOTI CHAMBERS MANHARNAGAR, KRISHNA VIDHYALAYA, BAPUNAGAR"
+    }
+  ],
+  "merged_into_existing": 200,
+  "added_new": [
+    {
+      "name": "Dr Vipul Thakkar",
+      "specialty": "Gp (Amo)",
+      "area": "Gandhinagar",
+      "city": "Gandhinagar"
+    },
+    {
+      "name": "Dr Hetal Limbasiya",
+      "specialty": "Homeopathic",
+      "area": "Satellite (Nr. Sac)",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr Pragnesh M. Vachharajani",
+      "specialty": "Gp (Amo)",
+      "area": "Ghatlodia",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Symmers Healthcare Path. Lab.",
+      "specialty": "Pathologist",
+      "area": "Bopal-Ghuma",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Green Cross Genetics Lab Pvt L",
+      "specialty": "Pathologist",
+      "area": "Paldi",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr Sharad R Shah",
+      "specialty": "Radiologist",
+      "area": "Ambawadi Polytechnic",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Apollo Hosp Int Ltd",
+      "specialty": "Hospital",
+      "area": "Sardar Nagar",
+      "city": "Gandhinagar"
+    },
+    {
+      "name": "Aashka Hospitals Pri",
+      "specialty": "Hospital",
+      "area": "Gandhinagar",
+      "city": "Gandhinagar"
+    },
+    {
+      "name": "Sterling Cancer",
+      "specialty": "Hospital",
+      "area": "Sg Highway",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Noble Gastro Associates Pvt Lt",
+      "specialty": "Hospital",
+      "area": "Navrangpura",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "K. D. Hospital",
+      "specialty": "Hospital",
+      "area": "Sg Highway",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Pushya Hospital",
+      "specialty": "Hospital",
+      "area": "Navrangpura",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Devasya Hospitals Pvt Ltd",
+      "specialty": "Hospital",
+      "area": "Wadaj-Nawa Wadaj",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Palash Dental Hospital",
+      "specialty": "Hospital",
+      "area": "Usmanpura",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Palash Eye Hospital",
+      "specialty": "Hospital",
+      "area": "Usmanpura",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr Anshi S Rathod",
+      "specialty": "Ophthalmic Surgeon",
+      "area": "Ambawadi Polytechnic",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr Ganesha M",
+      "specialty": "Dentist",
+      "area": "Bopal-Ghuma",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Amardeep Children Hospital Llp",
+      "specialty": "Child Specialist",
+      "area": "Ellisbridge",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Rotary Physio. Centre",
+      "specialty": "Physiotherapist",
+      "area": "Maninagar",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr Hiral Jasani",
+      "specialty": "Physiotherapist",
+      "area": "Bopal Ambli",
+      "city": "Ahmedabad"
+    }
+  ],
+  "branches_collapsed": 15,
+  "total_facilities": 1146,
+  "scheme_counts": {
+    "chss": 888,
+    "cghs": 42,
+    "pmjay": 231,
+    "echs": 20,
+    "esic": 25
+  },
+  "multi_scheme": 48,
+  "name_missing_remaining": 204,
+  "with_landline_phone": 197
+}

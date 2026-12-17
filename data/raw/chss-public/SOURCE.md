@@ -89,3 +89,16 @@ the only public source. Counts therefore: n/a.
    gitignored dir; `phone_clinic` is the publishable column.
 5. Name recovery for seed: manual review of the ~49 ≥0.75 matches is
    the cheap win; Gandhinagar rows need IPR/Ansh.
+
+## Update 2026-12-17: SAC Ansh list IS public
+
+`https://www.sac.gov.in/Ansh/doctors.html` loads without login and
+fetches `data/DoctorsData.json` (version `2026-2`, **251 entries**):
+name, discipline, medicine type, area, timings, phone, address, PIN,
+geolocation for every row. Imported via `scripts/import_ansh_chss.py`;
+sanitized snapshot `sac-ansh-current-2026-12-17.csv` (clinic landlines
+kept on 204/251, mobiles/(R) stripped; raw JSON with mobiles stays in
+gitignored `data/raw/chss/`). This supersedes blocker 1 above for SAC
+Ahmedabad — no employee login or Papa export needed. IPR/Gandhinagar
+rows in the seed are still mostly unmatched (only 3 Ansh rows mention
+Gandhinagar).
