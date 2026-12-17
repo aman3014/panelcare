@@ -79,8 +79,10 @@ See `data/processed/manual-identify-report.json`,
 
 ## Web app
 
-`docs/` is a dependency-free static search UI (scheme/city/type filters,
-full-text search, near-me sorting, call + directions links), served via
+`docs/` is a map-first static UI (Leaflet/OpenStreetMap, clustered pins,
+search + scheme/specialisation/city/type filters floating over the map,
+results as a bottom sheet on mobile / side panel on desktop, facility
+detail card, near-me sorting, call + directions links), served via
 GitHub Pages (main branch, `/docs`) at https://aman3014.github.io/panelcare/
 Regenerate its data with `python3 scripts/build_web.py`. The same
 `docs/data.json` can power an Android build.
