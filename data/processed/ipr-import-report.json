@@ -1,0 +1,2190 @@
+{
+  "source": "IPR CHSS List of Doctors/Hospital/Chemists/Labs (ipr.res.in/chss-info), last updated 2026-06-16, fetched 2026-12-17 via crawler text (direct VM fetch blocked: empty reply)",
+  "ipr_rows": 416,
+  "base_facilities": 1146,
+  "seed_names_recovered": [
+    {
+      "seed_id": "chss-row-94",
+      "name": "Dr. Kokila R. Amin",
+      "city": "Ahmedabad",
+      "score": 1.217,
+      "seed_address": "Kokila Amin‟s Maternity & Nursing Home, Ankur Char Rasta, Naranpura, Ahmedabad - 380013",
+      "ipr_address": "Kokila Amin's Maternity & Nursing Home, Ankur Char Rasta, Naranpura, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-187",
+      "name": "Dr. Rasik P. Patel - Mahakanta Pathology Lab",
+      "city": "Ahmedabad",
+      "score": 1.175,
+      "seed_address": "Mahakanta Pathology Lab 406,Simandh Sthapak, Opp Ladali Store, Near Naranpura Char Rasta Ahmedabad-380013",
+      "ipr_address": "Mahakanta Pathology Lab, 406, Simandh Sthapak, Opp Ladali Store, Near Naranpura Char Rasta"
+    },
+    {
+      "seed_id": "chss-row-190",
+      "name": "Dr. Anilkumar B. Dave - Abha Pathology Laboratory",
+      "city": "Ahmedabad",
+      "score": 1.175,
+      "seed_address": "Abha Pathology Laboratory 6,Devang Society, Near Vallabhwadi, Javahar Chowk, Bhairavnath Road, Maninagar Ahmedabad-380008, Sunday closed",
+      "ipr_address": "Abha Pathology Laboratory, 6, Devang Society, Near Vallabhwadi, Javahar Chowk, Bhairavnath Road, Maninagar"
+    },
+    {
+      "seed_id": "chss-row-214",
+      "name": "Sterling Accuris Lab - Mehta Laboratory",
+      "city": "Ahmedabad",
+      "score": 1.15,
+      "seed_address": "Mehta Laboratory, Besides Yogeshwar Medical Store, Below Panetar Hotel, Soni's Chawl Cross Roads, Odhav Road, Odhav, Ahmedabad-382415",
+      "ipr_address": "Mehta Laboratory, Besides Yogeshwar Medical Store, Below Panetar Hotel, Soni's Chawl Cross Roads, Odhav Road, Odhav"
+    },
+    {
+      "seed_id": "chss-row-267",
+      "name": "Dr. Harshad Shah - Radiology & Imaging Associates",
+      "city": "Ahmedabad",
+      "score": 1.15,
+      "seed_address": "Radiology & Imaging Associates, 1 Tapovan Society, Opp. Bikarnerwala, Nr. Nehrunagar, Ahmedabad - 15",
+      "ipr_address": "1 Tapovan Society, Opp. Bikarnerwala, Nr. Nehrunagar"
+    },
+    {
+      "seed_id": "chss-row-189",
+      "name": "Dr. R. D. Patel - Sivam Pathology Laboratory",
+      "city": "Ahmedabad",
+      "score": 1.125,
+      "seed_address": "Sivam Pathology Laboratory 13, Janta Chamber NR. Tower Saijpur Bogha, Ahmedabad",
+      "ipr_address": "Sivam Pathology Laboratory, 13, Janta Chamber, Nr Tower, Saijpur Bogha"
+    },
+    {
+      "seed_id": "chss-row-218",
+      "name": "Sterling Accuris Lab Motera",
+      "city": "Ahmedabad",
+      "score": 1.062,
+      "seed_address": "shop no-8,block d,dev pride,nr sbi bank,bhat motera link road,motera,Ahmedabad",
+      "ipr_address": "Shop no-8, Block D, Dev Pride, Nr SBI Bank, Bhat Motera Link Road, Motera"
+    },
+    {
+      "seed_id": "chss-row-101",
+      "name": "Dr. Monoo Gupta",
+      "city": "Ahmedabad",
+      "score": 1.05,
+      "seed_address": "1st Floor, Greenwood Avenue B/H ISRO, Ramdev Nagar Satellite, Ahmedabad-380015",
+      "ipr_address": "1st Floor, Greenwood Avenue, B/H ISRO, Ramdev Nagar, Satellite, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-106",
+      "name": "Dr. Ashwin. P Patel",
+      "city": "Ahmedabad",
+      "score": 1.05,
+      "seed_address": "402, Narayan Complex, Opp. Havmor Restaurent, Nr. Navrangpura Bus Stand, Ahmedabad - 380009",
+      "ipr_address": "402, Narayan Complex, Opp. Havmor Restaurent, Nr. Navrangpura Bus Stand, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-159",
+      "name": "Dr. Nidhish C Nanavaty",
+      "city": "Ahmedabad",
+      "score": 1.05,
+      "seed_address": "Shubhlaxmi Complex, Opp. Sanghavi High School Holiday – Thu & Sun Evening Naranpura, Ahmedabad –380013",
+      "ipr_address": "Shubhlaxmi Complex, Opp. Sanghavi High School, Naranpura"
+    },
+    {
+      "seed_id": "chss-row-161",
+      "name": "Dr. Ashok C. Patel",
+      "city": "Ahmedabad",
+      "score": 1.05,
+      "seed_address": "2, Arohi Arcade, Near IOL Petrol Pump Nr. Sarkari Tubwell, Bopal, Ahmedabad 380058",
+      "ipr_address": "2, Arohi Arcade, Near IOL Petrol Pump, Nr. Sarkari Tubwell, Bopal"
+    },
+    {
+      "seed_id": "chss-row-19",
+      "name": "Dr. Asit I Dave",
+      "city": "Ahmedabad",
+      "score": 1.05,
+      "seed_address": "1, Anang Society, Bhaduatnagar, Maninagar, Ghodasar, Ahmedabad-380050",
+      "ipr_address": "1, Anang Society, Bhaduatnagar, Maninagar, Ghodasar, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-206",
+      "name": "Sterling Accuris Lab",
+      "city": "Ahmedabad",
+      "score": 1.05,
+      "seed_address": "Ashram, Span Trade Center, 101,102, opp. kochrab, Paldi, Ahmedabad, 380006",
+      "ipr_address": "Ashram, Span Trade Center, 101,102, opp. Kochrab, Paldi"
+    },
+    {
+      "seed_id": "chss-row-208",
+      "name": "Sterling Accuris Lab",
+      "city": "Ahmedabad",
+      "score": 1.05,
+      "seed_address": "Ground Floor, Shop No. 1 & 4, Sakar Complex, Between Krishna Baug and Jawahar Chowk, Maninagar Ahmedabad,-380008.",
+      "ipr_address": "Ground Floor, Shop No. 1 & 4, Sakar Complex, Between Krishna Baug and Jawahar Chowk, Maninagar"
+    },
+    {
+      "seed_id": "chss-row-210",
+      "name": "Sterling Accuris Lab",
+      "city": "Ahmedabad",
+      "score": 1.05,
+      "seed_address": "G-03/04, Sarjan - 2, Near Punjab National Bank, New C.G. Road, Chandkheda, Ahmedabad -382424",
+      "ipr_address": "G-03/04, Sarjan-2, Near Punjab National Bank, New C.G. Road, Chandkheda"
+    },
+    {
+      "seed_id": "chss-row-211",
+      "name": "Sterling Accuris Lab",
+      "city": "Ahmedabad",
+      "score": 1.05,
+      "seed_address": "F/1, Rajlaxmi Complex, Vijay Chowk, BapuNagar, Ahmedabad, Gujarat 380024",
+      "ipr_address": "F/1, Rajlaxmi Complex, Vijay Chowk, BapuNagar"
+    },
+    {
+      "seed_id": "chss-row-212",
+      "name": "Sterling Accuris Lab",
+      "city": "Ahmedabad",
+      "score": 1.05,
+      "seed_address": "1st Floor, Aakar Complex, Sardar Patel Stadium Road,Nr. Golden Triangle, Navrangpura, Ahmedabad-380014",
+      "ipr_address": "1st Floor, Aakar Complex, Sardar Patel Stadium Road, Nr Golden Triangle, Navrangpura"
+    },
+    {
+      "seed_id": "chss-row-213",
+      "name": "Sterling Accuris Lab",
+      "city": "Ahmedabad",
+      "score": 1.05,
+      "seed_address": "Varsoda's Chall, Opp Abu Vihar Hall, Ram Nagar, Sabarmati, Ahmedabad, Gujarat 380005",
+      "ipr_address": "Varsoda's Chall, Opp Abu Vihar Hall, Ram Nagar, Sabarmati, Gujarat"
+    },
+    {
+      "seed_id": "chss-row-217",
+      "name": "Sterling Accuris Lab",
+      "city": "Ahmedabad",
+      "score": 1.05,
+      "seed_address": "220, Kens Corner, Near Kalhaar Bungalows, Gangotri Circle, Nikol, Ahmedabad - 382350",
+      "ipr_address": "220, Kens Corner, Near Kalhaar Bungalows, Gangotri Circle, Nikol"
+    },
+    {
+      "seed_id": "chss-row-220",
+      "name": "Infocus Diagnostics",
+      "city": "Ahmedabad",
+      "score": 1.05,
+      "seed_address": "4-7, Ground Floor, Devraj Mall, India Colony Road, Bapunagar, Ahmedabad-382350",
+      "ipr_address": "4-7, Ground Floor, Devraj Mall, India Colony Road, Bapunagar"
+    },
+    {
+      "seed_id": "chss-row-224",
+      "name": "Symbion VIP Diagnostics",
+      "city": "Ahmedabad",
+      "score": 1.05,
+      "seed_address": "1, Springfield Bungalows, Opp. Bhavanagari Sweet Mart, Near Vishwas Namkeen, Judges Bungalow Road, Bodakdev, Ahmedabad -380054",
+      "ipr_address": "1, Springfield Bungalows, Opp Bhavanagari Sweet Mart, Near Vishwas Namkeen, Judges Bungalow Road, Bodakdev"
+    },
+    {
+      "seed_id": "chss-row-225",
+      "name": "Symbion VIP Diagnostics",
+      "city": "Ahmedabad",
+      "score": 1.05,
+      "seed_address": "G-11 Ratnadeep-2, Opp. Prernatirth Derasar, Near Planet Health, Jodhpur, Satellite, Ahmedabad-380015",
+      "ipr_address": "G-11 Ratnadeep-2, Opp Prernatirth Derasar, Near Planet Health, Jodhpur, Satellite"
+    },
+    {
+      "seed_id": "chss-row-226",
+      "name": "Symbion VIP Diagnostics",
+      "city": "Ahmedabad",
+      "score": 1.05,
+      "seed_address": "7, Ground Floor, Swaminarayan, Near Anjali Cross Roads, Vasna, Ahmedabad-380007",
+      "ipr_address": "7, Ground Floor, Swaminarayan, Near Anjali Cross Roads, Vasna"
+    },
+    {
+      "seed_id": "chss-row-227",
+      "name": "Symbion VIP Diagnostics",
+      "city": "Ahmedabad",
+      "score": 1.05,
+      "seed_address": "G-1 Omkar Plaza, Opp. Sales India, Sterling City Gate, Bopal, Ahmedabad-380058",
+      "ipr_address": "G-1 Omkar Plaza, Opp Sales India, Sterling City Gate, Bopal"
+    },
+    {
+      "seed_id": "chss-row-229",
+      "name": "Mission Health",
+      "city": "Ahmedabad",
+      "score": 1.05,
+      "seed_address": "4th Floor, \"Vishwam\", Above Sankalp Restaurant, Dharnidhar Cross Roads, Vasna, Ahmedabad - 380007",
+      "ipr_address": "4th Floor, Vishwam, Above Sankalp Restaurant, Dharnidhar Cross Roads, Vasna"
+    },
+    {
+      "seed_id": "chss-row-230",
+      "name": "Mission Health",
+      "city": "Ahmedabad",
+      "score": 1.05,
+      "seed_address": "5th Floor, \"Harvy Himalaya\", Besides A-One School, Subhash Chowk, Memnagar, Ahmedabad - 380052",
+      "ipr_address": "5th Floor, Harvy Himalaya, Besides A-One School, Subhash Chowk, Memnagar"
+    },
+    {
+      "seed_id": "chss-row-232",
+      "name": "Mission Health",
+      "city": "Ahmedabad",
+      "score": 1.05,
+      "seed_address": "301-306, \"Orchid Centre-A\", Opp. Safal Parisar, Off S.P Ring Road, Lane bet Bopal, 444 Apple Wood, South Bopal, Ahmedabad - 380058",
+      "ipr_address": "301-306, Orchid Centre-A, Opp Safal Parisar, Off S.P Ring Road, Lane bet Bopal, 444 Apple Wood, South Bopal"
+    },
+    {
+      "seed_id": "chss-row-240",
+      "name": "PHYSIOHUB - Dr. Hardik P. Patel",
+      "city": "Ahmedabad",
+      "score": 1.05,
+      "seed_address": "4th floor, Shreeratna Complex, Opp. Krishnanagar Society, Akhbarnagar Circle, Nava Vadaj, Ahmedabad-380013",
+      "ipr_address": "4th floor, Shreeratna Complex, Opp Krishnanagar Society, Akhbarnagar Circle, Nava Vadaj"
+    },
+    {
+      "seed_id": "chss-row-241",
+      "name": "PHYSIOHUB (Second Location)",
+      "city": "Ahmedabad",
+      "score": 1.05,
+      "seed_address": "C-401, Home Town 5, B/s S.V. Square, New Ranip, Ahmedabad-382480 (second location)",
+      "ipr_address": "C-401, Home Town 5, B/s S.V. Square, New Ranip"
+    },
+    {
+      "seed_id": "chss-row-248",
+      "name": "Dr. Jeyul Kamdar",
+      "city": "Ahmedabad",
+      "score": 1.05,
+      "seed_address": "Paediatric & Neonatal Surgeon Nr. St. Xaviour school, Opp. Kamnath Mahadev, Nr. Darpan six road, Naranpura, Ahmedabad - 380013 Aniruddha Paul",
+      "ipr_address": "Nr. St. Xaviour school, Opp. Kamnath Mahadev, Nr. Darpan six road, Naranpura"
+    },
+    {
+      "seed_id": "chss-row-277",
+      "name": "Dr. Ajay Praful Munshi - Munshi's Surgical Nursing Home",
+      "city": "Ahmedabad",
+      "score": 1.05,
+      "seed_address": "4, Samasta Soc., Nr. Shantivan bus stop, Narayan nagar road, Paldi, Ahmedabad 380007",
+      "ipr_address": "4, Samasta Soc., Nr. Shantivan bus stop, Narayan nagar road, Paldi"
+    },
+    {
+      "seed_id": "chss-row-290",
+      "name": "Dr. Pravin C. Patel - Medisurge Hospital",
+      "city": "Ahmedabad",
+      "score": 1.05,
+      "seed_address": "Mithakhali Six Roads, Ahmedabad - 380006",
+      "ipr_address": "Mithakhali Six Roads"
+    },
+    {
+      "seed_id": "chss-row-297",
+      "name": "Navajivan Medical Stores",
+      "city": "Ahmedabad",
+      "score": 1.05,
+      "seed_address": "S-81, Shraddha Park Society Opp. Shantikunj Shopping Centre IOC /Road, Subhashnagar Gujarat Housing Board, Chandkheda, Ahmedabad-382424",
+      "ipr_address": "S-81, Shraddha Park Society, Opp. Shantikunj Shopping Centre, IOC Road, Subhashnagar, Gujarat Housing Board, Chandkheda"
+    },
+    {
+      "seed_id": "chss-row-305",
+      "name": "Getwell Pharmacy (Shri Amar Chaudhary)",
+      "city": "Ahmedabad",
+      "score": 1.05,
+      "seed_address": "Shop No. C-24, Shivalic Heights, Opposite Silicon Heights, Nana Chiloda Ahmedabad- 382330",
+      "ipr_address": "Shop No. C-24, Shivalic Heights, Opposite Silicon Heights, Nana Chiloda"
+    },
+    {
+      "seed_id": "chss-row-308",
+      "name": "Nilam Medical & Provision Store",
+      "city": "Ahmedabad",
+      "score": 1.05,
+      "seed_address": "B-5, Amtharam Park Society Ghanshyamnagar Shopping Centre Near Noblenagar, Naroda, Ahmedabad-382340",
+      "ipr_address": "B-5, Amtharam Park Society, Ghanshyamnagar Shopping Centre, Near Noblenagar, Naroda"
+    },
+    {
+      "seed_id": "chss-row-309",
+      "name": "Arbuda Medicals (Sudhirkumar R. Sojitra)",
+      "city": "Ahmedabad",
+      "score": 1.05,
+      "seed_address": "Marigold, Safal Parisar Road, Near Sobo Center, Bopal, Ahmedabad-380053",
+      "ipr_address": "Marigold, Safal Parisar Road, Near Sobo Center, Bopal"
+    },
+    {
+      "seed_id": "chss-row-34",
+      "name": "Dr. Ami Patel",
+      "city": "Ahmedabad",
+      "score": 1.05,
+      "seed_address": "Shattayu Ayurveda, 204, Samruddhi Complex, Near Raspan Circle, Nikol, Ahmedabad-382350",
+      "ipr_address": "Shattayu Ayurveda, 204, Samruddhi Complex, Near Raspan Circle, Nikol, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-43",
+      "name": "Dr. Shailesh N. Desai",
+      "city": "Ahmedabad",
+      "score": 1.05,
+      "seed_address": "48 / Chaitanyanagar, Navjivan Opp. Sardar Patel Stadium, Po.Navjivan,Ahmedabad 380014",
+      "ipr_address": "48 / Chaitanyanagar, Navjivan Opp. Sardar Patel Stadium, Po. Navjivan, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-51",
+      "name": "Dr. Hemendra B. Shah",
+      "city": "Ahmedabad",
+      "score": 1.05,
+      "seed_address": "10, 2nd Floor, Sahayoga Commercial Centre, Opp.Dinbai Tower, Nr. Lucky Tea Stall, Lal Darwaja, Ahmedabad - 380001",
+      "ipr_address": "10, 2nd Floor, Sahayoga Commercial Centre, Opp. Dinbai Tower, Nr. Lucky Tea Stall, Lal Darwaja, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-52",
+      "name": "Dr. R. R. Gupta",
+      "city": "Ahmedabad",
+      "score": 1.05,
+      "seed_address": "108 / Abhinav Arcade, Near Kothawala Flats Pritamnagar, Paldi, Ahmedabad - 380006",
+      "ipr_address": "108 / Abhinav Arcade, Near Kothawala Flats, Pritamnagar, Paldi, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-6",
+      "name": "Dr. Vijay Maurya",
+      "city": "Ahmedabad",
+      "score": 1.05,
+      "seed_address": "A-14, Sangath-2, Nr. Kalikadham Temple, Motera Stadium Road, Sabarmati, Ahmedabad-380005",
+      "ipr_address": "A-14, Sangath-2, Nr. Kalikadham Temple, Motera Stadium Road, Sabarmati, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-74",
+      "name": "Dr. Amit N. Nebhani",
+      "city": "Ahmedabad",
+      "score": 1.05,
+      "seed_address": "H-10, Satkar Status, Near ITI Underpass Kubernagar, Ahmedabad-382340",
+      "ipr_address": "H-10, Satkar Status, Near ITI Underpass, Kubernagar, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-95",
+      "name": "Dr. Priyakant M. Kapadia",
+      "city": "Ahmedabad",
+      "score": 1.05,
+      "seed_address": "Amip Maternity Home, 846, Ramnagar, Sabarmati, Ahmedabad 380005",
+      "ipr_address": "Amip Maternity Home, 846, Ramnagar, Sabarmati, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-315",
+      "name": "Dr. Milan N. Patel",
+      "city": "Gandhinagar",
+      "score": 1.05,
+      "seed_address": "Add: Shop no 001,002, Urban Ayurveda, Ayurved Panchkarma Clinic The urbania, Nr.Shivalaya Parisar Palm Road, Gandhinagar-382421",
+      "ipr_address": "Shop no 001,002, Urban Ayurveda Ayurved Panchkarma Clinic, The Urbania, Nr. Shivalaya Parisar, Palm Road, Gandhinagar"
+    },
+    {
+      "seed_id": "chss-row-317",
+      "name": "Dr. Sonali Jogi",
+      "city": "Gandhinagar",
+      "score": 1.05,
+      "seed_address": "Anshul Homeopathy, Shop No. 12-A, First floor Shivalay Residency Infocity-Kudasan Road, Kudasan, Gandhinagar-382421",
+      "ipr_address": "Anshul Homeopathy, Shop No. 12-A, First floor, Shivalay Residency, Infocity-Kudasan Road, Kudasan, Gandhinagar"
+    },
+    {
+      "seed_id": "chss-row-328",
+      "name": "Dr. Girdhari Lal Kaw",
+      "city": "Gandhinagar",
+      "score": 1.05,
+      "seed_address": "Shivam Surgical Nursing Home, 303, Swastik Complex, Gh-5, Sector 22, Gandhinagar – 382012",
+      "ipr_address": "Shivam Surgical Nursing Home, 303, Swastik Complex, Gh-5, Sector 22, Gandhinagar"
+    },
+    {
+      "seed_id": "chss-row-340",
+      "name": "Dr. Urvi D. Mehta",
+      "city": "Gandhinagar",
+      "score": 1.05,
+      "seed_address": "“Shreyas”, Plot No.1326/2, Sector 7D, Nr. Ch-3 Corner, Gandhinagar - 382007",
+      "ipr_address": "'Shreyas', Plot No.1326/2, Sector 7D, Nr. Ch-3 Corner, Gandhinagar"
+    },
+    {
+      "seed_id": "chss-row-350",
+      "name": "Sterling Accuris Lab",
+      "city": "Gandhinagar",
+      "score": 1.05,
+      "seed_address": "F-1,2,3/292, Srinath complex, near SBI bank, sector 22, Gandhinagar, Gujarat 382021.",
+      "ipr_address": "F-1,2,3/292, Srinath complex, near SBI bank, sector 22, Gandhinagar, Gujarat"
+    },
+    {
+      "seed_id": "chss-row-243",
+      "name": "Dr Jignesh R Patel - Radhe Physiotherapy Clinic-2",
+      "city": "Ahmedabad",
+      "score": 1.042,
+      "seed_address": "D-601, Parshw Duplex, Part-2, Shivaj Chowk, Krishnanagar, Ahmedabad",
+      "ipr_address": "D-601, Parshw Duplex, Part-2, Shivaj Chowk, Krishnanagar"
+    },
+    {
+      "seed_id": "chss-row-79",
+      "name": "Dr. Bharat B. Shah",
+      "city": "Ahmedabad",
+      "score": 1.007,
+      "seed_address": "Sangita Complex, 7th Floor, Opp. Doctor House, B/h Core Tower, Nr. Parimal Rly. Crossing, Ahmedabad – 380075",
+      "ipr_address": "Lifeline Hospital / Hi-Tech Diagnostic Centre, Sangita Complex, 7th Floor, Opp. Doctor House, B/h Core Tower, Nr. Parimal Rly. Crossing, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-10",
+      "name": "Dr. Yogesh Parikh",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "3, 1st Floor, Harekrishna – C, Nr. Sterling City, Bopal, Ahmedabad",
+      "ipr_address": "3, 1st Floor, Harekrishna – C, Nr. Sterling City, Bopal, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-104",
+      "name": "Dr. Nidhi Jain",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "Vijaya Maternity & Surgical Nursing Home 2nd floor, Chanakya Plaza, New C.G. Road, Chandkheda",
+      "ipr_address": "Vijaya Maternity & Surgical Nursing Home, 2nd floor, Chanakya Plaza, New C.G. Road, Chandkheda, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-107",
+      "name": "Mr. Mallikarjuna",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "Ellisbridge Arogya Samiti, Pritamnagar, Ahmedabad",
+      "ipr_address": "Pears Speech & Hearing Centre, Ellisbridge Arogya Samiti, Pritamnagar, Ahmedabad; 25, Palm Spring Office Complex, Nr. Parimal Garden, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-109",
+      "name": "Sahara Speech & Hearing Clinic",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "JYOTI PLAZA, UPPER LEVEL, SHOP NO. 3-4 ABOVE MURLIDHAR DAIRY SHYAMAL CROSS ROADS AHMEDABAD",
+      "ipr_address": "Jyoti Plaza, Upper Level, Shop No. 3-4, Above Murlidhar Dairy, Shyamal Cross Roads, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-110",
+      "name": "Dr. Bashir Ahmadi",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "M-4, Mahakant Building, Mezzanine floor, Opp. V.S. Hospital, Ahmedabad",
+      "ipr_address": "M-4, Mahakant Building, Mezzanine floor, Opp. V.S. Hospital, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-112",
+      "name": "Dr. K.R. Vasavada",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "Ground Floor, 5, Sarap Building, Nr. C.U.Shah College, B/h.Gujarat Vidyapith,Ahmedabad",
+      "ipr_address": "Ground Floor, 5, Sarap Building, Nr. C.U. Shah College, B/h. Gujarat Vidyapith"
+    },
+    {
+      "seed_id": "chss-row-12",
+      "name": "Dr. Rakesh Parikh (AMO)",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "Satyam Complex, Opp. Atlanta Tower, Gulbai Tekra, Ahmedabad",
+      "ipr_address": "2) Satyam complex, Opp. Atlanta Tower, Gulbai Tekra, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-122",
+      "name": "Dr. Dilip K Pethani",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "A-11 Surjit Society, Indira Colony Road, Bapunagar, Ahmedabad",
+      "ipr_address": "A-11 Surjit Society, Indira Colony Road, Bapunagar"
+    },
+    {
+      "seed_id": "chss-row-128",
+      "name": "Dr. Dipan M. Desai",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "Diva Eye Institute, 17, Parimal Society, Doctor House Lane, Behind Prerna Arcade, Parimal Garden, Ahmedabad",
+      "ipr_address": "Diva Eye Institute, 17, Parimal Society, Doctor House Lane, Behind Prerna Arcade, Parimal Garden"
+    },
+    {
+      "seed_id": "chss-row-129",
+      "name": "Dr. Arun S. Divetia",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "A/101, Doctors House, Nr.Parimal Rly. Crossing Ellisbridge, Ahmedabad",
+      "ipr_address": "A/101, Doctors House, Nr. Parimal Rly. Crossing, Ellisbridge"
+    },
+    {
+      "seed_id": "chss-row-134",
+      "name": "Dr. Bharti C. Lavingia",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "“Suyog” Building, Nr. Kamla Kamdhenu Mall, Drive in Road, Memnagar, Ahmedabad",
+      "ipr_address": "Suyog Building, Nr. Kamla Kamdhenu Mall, Drive in Road, Memnagar"
+    },
+    {
+      "seed_id": "chss-row-139",
+      "name": "Dr. H.P. Kotdawala",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "C-1 - 9, Aakar Complex, 11, Nathalal Colony, Stadium Road, Ahmedabad",
+      "ipr_address": "C-1-9, Aakar Complex, 11, Nathalal Colony, Stadium Road"
+    },
+    {
+      "seed_id": "chss-row-14",
+      "name": "Dr. Dhanendra M. Shah",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "Shitalnath Flats, Shahpur Baahai Centre, Khanpur, Ahmedabad",
+      "ipr_address": "Shitalnath Flats, Shahpur Baahai Centre, Khanpur, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-141",
+      "name": "Dr. Lalit J. Shah",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "Room No.27, 1st floor, Ellisbridge Shopping Centre, Opp.Town Hall, Ahmedabad",
+      "ipr_address": "Room No.27, 1st floor, Ellisbridge Shopping Centre, Opp. Town Hall"
+    },
+    {
+      "seed_id": "chss-row-143",
+      "name": "Dr. S.J. Dumra",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "110, 111, 112 Ellisbridge Shopping Centre, 1st floor, Opp. Town Hall, Ellisbridge, Ahmedabad",
+      "ipr_address": "110, 111, 112 Ellisbridge Shopping Centre, 1st floor, Opp. Town Hall, Elisbridge; Ambawadi Clinic"
+    },
+    {
+      "seed_id": "chss-row-146",
+      "name": "Dr. Paresh Gohel",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "107, Devraj Mall, Near Approach India Colony Road, Bapunagar, Ahmedabad",
+      "ipr_address": "Clinic 2: Aarna Medical Hospital, 107, Devraj Mall, Near Approach India Colony Road, Bapunagar"
+    },
+    {
+      "seed_id": "chss-row-15",
+      "name": "Dr. Bipin V. Doshi",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "10, U.L. Nidhi Complex, Nr. Judge's Bunglow, Bodakdev, Ahmedabad",
+      "ipr_address": "10, U.L. Nidhi Complex, Nr. Judge's Bunglow, Bodakdev, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-150",
+      "name": "Dr. Akhil Mukhim",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "235, Platinum plaza, Opp. Pushkar Flats, Judges Bunglow road, Bodakdev, Ahmedabad",
+      "ipr_address": "235, Platinum plaza, Opp. Pushkar Flats, Judges Bunglow road, Bodakdev"
+    },
+    {
+      "seed_id": "chss-row-157",
+      "name": "Dr. Mohd. Akhil U. Patni",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "1st Floor, Sagar Avenue Near Ambar Tower Sarkhej Road, Ahmedabad",
+      "ipr_address": "1st Floor, Sagar Avenue, Near Ambar Tower, Sarkhej Road"
+    },
+    {
+      "seed_id": "chss-row-16",
+      "name": "Dr. Bipin V. Doshi",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "C-402, Kasturi Complex, Opp. Atithi Restaurant, Opp. Shraddha Petrol Pump, Bodakdev, Ahmedabad",
+      "ipr_address": "C-402, Kasturi Complex, Opp. Atithi Restaurant, Opp. Shraddha petrol Pump, Bodakdev, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-163",
+      "name": "Dr. M. V. Dudhia",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "B/15, Nobels, Nr. Kalaniketan Opp. Nehru Bridge, Ashram Road, Ahmedabad",
+      "ipr_address": "B/15, Nobels, Nr. Kalaniketan, Opp. Nehru Bridge, Ashram Road"
+    },
+    {
+      "seed_id": "chss-row-171",
+      "name": "Dr. Siddharth Mahendra Shah",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "2nd floor, AEON Complex Navrangpura, Ahmedabad",
+      "ipr_address": "2nd floor, AEON Complex, Navrangpura"
+    },
+    {
+      "seed_id": "chss-row-173",
+      "name": "Dr. Dharmesh R. Vora",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "302, Vitthal Mall, Nr vishwakarma Eng College, Visat – Koba Highway Ahmedabad",
+      "ipr_address": "302, Vitthal Mall, Nr Vishwakarma Eng College, Visat-Koba Highway"
+    },
+    {
+      "seed_id": "chss-row-180",
+      "name": "NEUBERG SUPRATECH REFERENCE LABORATORIES PVT LTD",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "Ravish Complex Above Sales India, Maninagar Cross Roads, Maninagar, Ahmedabad",
+      "ipr_address": "Ravish Complex, Above Sales India, Maninagar Cross Roads, Maninagar"
+    },
+    {
+      "seed_id": "chss-row-181",
+      "name": "NEUBERG SUPRATECH REFERENCE LABORATORIES PVT LTD",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "White House, 20, Sarvodarshan Society, Opp. Anand Party Plot, Bopal Main Road, Bopal, Ahmedabad",
+      "ipr_address": "White House, 20, Sarvodarshan Society, Opp. Anand Party Plot, Bopal Main Road, Bopal"
+    },
+    {
+      "seed_id": "chss-row-184",
+      "name": "Dr. Shah's Pathology Laboratory",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "FRIGE House, 15, Kapidhwaj, Jodhpur Gam Rd Satellite, Ahmedabad",
+      "ipr_address": "FRIGE House, 15, Kapidhwaj, Jodhpur Gam Rd, Satellite"
+    },
+    {
+      "seed_id": "chss-row-186",
+      "name": "Dr. Jatin R. Parikh",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "40, 41 1st floor, Ellisbridge Shopping Centre Opp. Town Hall, Ahmedabad",
+      "ipr_address": "40, 41, 1st floor, Ellisbridge Shopping Centre, Opp. Town Hall"
+    },
+    {
+      "seed_id": "chss-row-188",
+      "name": "Dr. Manoj M. Shah",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "S.K. House, 1st Floor, Opp. Pukhraj Hospital, Ramnagar, Sabarmati, Ahmedabad",
+      "ipr_address": "S.K. House, 1st Floor, Opp. Pukhraj Hospital, Ramnagar, Sabarmati"
+    },
+    {
+      "seed_id": "chss-row-192",
+      "name": "Sanket Metropolis Health Services (India) Pvt. Ltd.",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "Shefali House, B/h. Rangkrupa, Opp. Valmik, Nr. Parimal Cross Road, Ahmedabad",
+      "ipr_address": "Shefali House, B/h Rangkrupa, Opp. Valmik, Nr Parimal Cross Road"
+    },
+    {
+      "seed_id": "chss-row-194",
+      "name": "Symmers Pathcare",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "8,9 Narayan Chambers, B/h Patang Hotel, Near Nehru Bridge, Ashram Road, Ahmedabad",
+      "ipr_address": "8,9 Narayan Chambers, B/h Patang Hotel, Near Nehru Bridge, Ashram Road"
+    },
+    {
+      "seed_id": "chss-row-195",
+      "name": "Symmers Pathcare",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "10, GF, Marutinandan Complex, Near Govt. Tube Well, Bopal, Ahmedabad",
+      "ipr_address": "10, GF, Marutinandan Complex, Near Govt. Tube Well, Bopal"
+    },
+    {
+      "seed_id": "chss-row-196",
+      "name": "Symmers Pathcare (Collection Center)",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "6, GF Parth Avenue, Near Avani Bhavan, Chandkheda, Ahmedabad",
+      "ipr_address": "6, GF, Parth Avenue, Near Avani Bhavan, Chandkheda"
+    },
+    {
+      "seed_id": "chss-row-198",
+      "name": "Green Cross",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "101-103, 1st Floor, Mahavir Towers, Ramnagar Chowk, Sabarmati, Ahmedabad",
+      "ipr_address": "101-103, 1st Floor, Mahavir Towers, Ramnagar Chowk, Sabarmati"
+    },
+    {
+      "seed_id": "chss-row-199",
+      "name": "Green Cross",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "6& 7 Kotyark Complex, Opp. L G Hospital, Maninagar, Ahmedabad",
+      "ipr_address": "6 & 7, Kotyark Complex, Opp L G Hospital, Maninagar"
+    },
+    {
+      "seed_id": "chss-row-2",
+      "name": "Dr Shailesh Bhatt – Clinic -1",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "2-S/5, Mayurpankh Society, Nr. Umiya Vijay Bus Stop, Satellite, Ahmedabad",
+      "ipr_address": "2-s/5, Mayurpankh Society, Nr. Umiya Vijay Bus Stop, Satellite, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-20",
+      "name": "Dr. Rajkumar T. Ramsinghani",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "35, Ghanshyamnagar Shopping Centre, Opp. Kotarpur Water Plant, Noblenagar, Ahmedabad",
+      "ipr_address": "35, Ghanshyamnagar Shopping Centre, Opp. Kotarpur Water Plant, Noblenagar, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-200",
+      "name": "Green Cross",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "2nd Floor, Premi Chambers, Nr. Advance Cinema, Bhadra, Ahmedabad",
+      "ipr_address": "2nd Floor, Premi Chambers, Nr Advance Cinema, Bhadra"
+    },
+    {
+      "seed_id": "chss-row-201",
+      "name": "Green Cross",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "27 & 28, \"Vishwamitra\", Nr. Golden Triangle, Sardar Patel Stadium Road, Navrangpura, Ahmedabad",
+      "ipr_address": "27 & 28, Vishwamitra, Nr Golden Triangle, Sardar Patel Stadium Road, Navrangpura"
+    },
+    {
+      "seed_id": "chss-row-202",
+      "name": "Green Cross",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "4, Agrasen Towers, Opp. B J Medical College, Civil Campus Road, Ahmedabad",
+      "ipr_address": "4, Agrasen Towers, Opp B J Medical College, Civil Campus Road"
+    },
+    {
+      "seed_id": "chss-row-203",
+      "name": "Green Cross",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "1st Floor, Jyoti Plaza, Shyamal Char Rasta, Satellite, Ahmedabad",
+      "ipr_address": "1st Floor, Jyoti Plaza, Shyamal Char Rasta, Satellite"
+    },
+    {
+      "seed_id": "chss-row-204",
+      "name": "Green Cross",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "4, Arohi Arcade, Opp. Mamta Hospital, Nr. Sarkari Tube well, Bopal, Ahmedabad",
+      "ipr_address": "4, Arohi Arcade, Opp Mamta Hospital, Nr Sarkari Tube well, Bopal"
+    },
+    {
+      "seed_id": "chss-row-207",
+      "name": "Sterling Accuris Lab",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "Shop no. 22, Ground Floor, Main Rivera Arcade, Anandnagar Road, Prahladnagar, Ahmedabad,380 015.",
+      "ipr_address": "Shop no. 22, Ground Floor, Main Rivera Arcade, Anandnagar Road, Prahladnagar"
+    },
+    {
+      "seed_id": "chss-row-209",
+      "name": "Sterling Accuris Lab",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "Ambali cross road, Near Adwait Hospital, Bopal",
+      "ipr_address": "Ambali cross road, Near Adwait Hospital, Bopal"
+    },
+    {
+      "seed_id": "chss-row-216",
+      "name": "Sterling Accuris Lab",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "Shop no. - 117 FF , Aws 3 complex , opp manav mandir , gurukul road , memnagar Ahmedabad",
+      "ipr_address": "Shop no. 117 FF, Aws 3 complex, opp Manav Mandir, Gurukul Road, Memnagar"
+    },
+    {
+      "seed_id": "chss-row-219",
+      "name": "Infocus Diagnostics",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "45/B Swastik Society, Opp. Vipul Dudhiya, Stadium-Commerce Six Roads, Navrangpura, Ahmedabad",
+      "ipr_address": "45/B Swastik Society, Opp Vipul Dudhiya, Stadium-Commerce Six Roads, Navrangpura"
+    },
+    {
+      "seed_id": "chss-row-221",
+      "name": "Infocus Diagnostics",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "Sanoma Plaza, Ground Floor, Sheth Mangaldas Road, Nr. JMC House, Ambawadi, Ahmedabad",
+      "ipr_address": "Sanoma Plaza, Ground Floor, Sheth Mangaldas Road, Nr JMC House, Ambawadi"
+    },
+    {
+      "seed_id": "chss-row-222",
+      "name": "Infocus Diagnostics",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "Rosevill Sky, A6 to 12, Nikol-Naroda Road, Opp. Pushkar Icon, Nr. Kalyan Chowk, Nava Naroda",
+      "ipr_address": "Rosevill Sky, A6 to 12, Nikol-Naroda Road, Opp Pushkar Icon, Nr Kalyan Chowk, Nava Naroda"
+    },
+    {
+      "seed_id": "chss-row-228",
+      "name": "Symbion VIP Diagnostics",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "Basement, Anand Multispecialty Hospital, White House, Opp Rajasthan Hospital, Shahibaug",
+      "ipr_address": "Basement, Anand Multispecialty Hospital, White House, Opp Rajasthan Hospital, Shahibaug"
+    },
+    {
+      "seed_id": "chss-row-234",
+      "name": "Dr. Ramesh I. Kapadia",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "Pritamnagar Akhada, Ellisbridge, Ahmedabad",
+      "ipr_address": "1st Floor, 36, Jain Society, Nr. Pritamnagar's Akhada, Ellisbridge, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-239",
+      "name": "Dr. Nayan Solanki",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "H/60, Karnavati Duplex,Opp.Shivshakti, BRTS Bus Stand,Beside Dew Skin Clinic, Between Jantanagar & Chandkheda Ahmedabad",
+      "ipr_address": "H/60, Karnavati Duplex, Opp Shivshakti, BRTS Bus Stand, Beside Dew Skin Clinic, Between Jantanagar & Chandkheda"
+    },
+    {
+      "seed_id": "chss-row-242",
+      "name": "Dr Jignesh R Patel - Radhe Physiotherapy Clinic-1",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "2nd Floor, Samruddhi Complex, Raspan – D-mart Road, Nikol, Ahmedabad",
+      "ipr_address": "2nd Floor Samruddhi Complex, Raspan-D-mart Road, Nikol"
+    },
+    {
+      "seed_id": "chss-row-255",
+      "name": "Usmanpura Imaging Centre",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "GF-5,6,7, Dream Square, Opp. Ramdevpir Temple, Nirnaynagar Under bridge, Nr Nava, Vadaj Bus Stop, Nirnayanagar",
+      "ipr_address": "GF-5,6,7, Dream Square, Opp. Ramdevpir Temple, Nirnaynagar Under bridge, Nr Nava Vadaj Bus Stop, Nirnayanagar"
+    },
+    {
+      "seed_id": "chss-row-257",
+      "name": "Usmanpura Imaging Center",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "Ground Floor, East book Square, Opp. Shreeji Dair, Opp. Kalupur Commercial Bank, Jawahar Chowk, Maninagar, Ahmedabad",
+      "ipr_address": "Ground Floor, East book Square, Opp. Shreeji Dair, Opp. Kalupur Commercial Bank, Jawahar Chowk, Maninagar"
+    },
+    {
+      "seed_id": "chss-row-258",
+      "name": "Usmanpura Imaging Center",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "FF-1, Office no. 1, Mediplus Commercial Complex, Opp. Amber Tower, Makarba, Juhapura-Sarkhej Road",
+      "ipr_address": "FF-1, Office no. 1, Mediplus Commercial Complex, Opp. Amber Tower, Makarba, Juhapura-Sarkhej Road"
+    },
+    {
+      "seed_id": "chss-row-259",
+      "name": "Usmanpura Imaging Center",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "Block -2, First Floor, Shop no. 9 to 17, Saraswatinagar Shopping Centre Opp., Vijay Sales, Sabarmati",
+      "ipr_address": "Block-2, First Floor, Shop no. 9 to 17, Saraswatinagar Shopping Centre, Opp. Vijay Sales, Sabarmati"
+    },
+    {
+      "seed_id": "chss-row-261",
+      "name": "Usmanpura Imaging Center",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "Ground Floor Shop No. 11-C to 14-C, Pushkar Business Park Nr. Chirag Diamond, Bapunagar",
+      "ipr_address": "Ground Floor Shop No. 11 C-C to 14, Pushkar Business Park, Nr. Chirag Diamond, Bapunagar"
+    },
+    {
+      "seed_id": "chss-row-262",
+      "name": "Usmanpura Imaging Center",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "Ground Floor Shop No. 13-15, Surgeon Triangle, Opp. Govind Wadi, Vishalnagar, Isanpur",
+      "ipr_address": "Ground Floor Shop No. 13-15, Surgeon Triangle, Opp. Govind Wadi, Vishalnagar, Isanpur"
+    },
+    {
+      "seed_id": "chss-row-264",
+      "name": "Pramukh Imaging Center (Dr Mohak Thakor)",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "GF, Sigma Arcade, Nr ONGC, Avani Bhavan, Visat Circle, Chandkheda, Ahmedabad",
+      "ipr_address": "GF, Sigma Arcade, Nr ONGC, Avani Bhavan, Visat Circle, Chandkheda"
+    },
+    {
+      "seed_id": "chss-row-266",
+      "name": "Dr. Sharad R. Shah",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "2/7, Tagore Park, Nehrunagar X Rd., Satellite Road, Ahmedabad",
+      "ipr_address": "2/7, Tagore Park, Nehrunagar X Rd., Satellite Road"
+    },
+    {
+      "seed_id": "chss-row-269",
+      "name": "Dr. Kaushik Babulal Shah - Manthan Imaging House",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "4, Shivnandan Complex, Opp. RadhaVallabh Mandir, Jawahar Chowk, Maninagar, Ahmedabad",
+      "ipr_address": "4, Shivnandan Complex, Opp. RadhaVallabh Mandir, Jawahar Chowk, Maninagar"
+    },
+    {
+      "seed_id": "chss-row-27",
+      "name": "Dr Sneha Chauhan",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "108, 1st Floor, Gala Mart, Safal Parisar Road, South Bopal",
+      "ipr_address": "108, 1st floor, Gala Mart, Safal Parisar road, South Bopal"
+    },
+    {
+      "seed_id": "chss-row-270",
+      "name": "Dr. Kaushik Babulal Shah",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "Ground Floor, Rameshwar Shopping Centre, Opp. Jalaram Khaman House, Isanpur, Ahmedabad",
+      "ipr_address": "Ground Floor, Rameshwar Shopping Centre, Opp. Jalaram Khaman House, Isanpur"
+    },
+    {
+      "seed_id": "chss-row-272",
+      "name": "Spandan Imaging Center",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "101, Nikunj Chhaya Building, Above HDFC Bank, Nr. Sankalp Restaurant, Krushnabag, Maninagar, Ahmedabad",
+      "ipr_address": "101, Nikunj Chhaya Building, Above HDFC Bank, Nr. Sankalp Restaurant, Krushnabag, Maninagar"
+    },
+    {
+      "seed_id": "chss-row-275",
+      "name": "Dr. Jaimish Gajjar - Treya Surgicare",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "306-310, Steller-2, Besides Bhairavnath BRTS, Maninagar, Ahmedabad",
+      "ipr_address": "306-310, Steller-2, Besides Bhairavnath BRTS, Maninagar"
+    },
+    {
+      "seed_id": "chss-row-278",
+      "name": "Dr. Munshi Nursing Home",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "50, Pritam nagar, Ellisbridge, Ahmedabad",
+      "ipr_address": "50, Pritam nagar, Ellisbridge"
+    },
+    {
+      "seed_id": "chss-row-28",
+      "name": "Dr. Jayaram R. Soni",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "603, 6th Floor, Vishwanath Realty, L.D. College Corner, Near Old Passport Office, Above Firewood Pizza Shop, Navrangpura, Ahmedabad",
+      "ipr_address": "603, 6th floor, Vishwanath Realty, L.D. College Corner, Near Old Passport Office, Above Firewood Pizza Shop, Navrangpura, A'bad"
+    },
+    {
+      "seed_id": "chss-row-284",
+      "name": "Dr. Jaivirsinh Jhala",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "201/2/3, Heritage Plaza, Opp. Gurukul temple,Ahmedabad",
+      "ipr_address": "201/2/3, Heritage Plaza, Opp. Gurukul temple"
+    },
+    {
+      "seed_id": "chss-row-286",
+      "name": "Dr. Naresh R. Patel",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "210-211, 2nd floor, Ellisbridge Shopping Centre Opp. Town Hall Ellissbridge, Ahmedabad",
+      "ipr_address": "210-211, 2nd floor, Ellisbridge Shopping Centre, Opp. Town Hall, Ellissbridge"
+    },
+    {
+      "seed_id": "chss-row-291",
+      "name": "Dr. Pravin C. Patel",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "Anandbaugh, Nr. Nagri Hospital, Ellisbridge, Ahmedabad",
+      "ipr_address": "Anandbaugh, Nr. Nagri Hospital, Ellisbridge"
+    },
+    {
+      "seed_id": "chss-row-293",
+      "name": "Ashirwad Medical Store",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "39/457, Parasnangar III, Sola Road, Naranpura, Ahmedabad",
+      "ipr_address": "39/457, Parasnangar III, Sola Road, Naranpura"
+    },
+    {
+      "seed_id": "chss-row-295",
+      "name": "Anuradha Medical Stores",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "4, Krishna Chambers, Nr. S.T. Workshop, Patia, Naroda Road, Ahmedabad",
+      "ipr_address": "4, Krishna Chambers, Nr. S.T. Workshop, Patia, Naroda Road"
+    },
+    {
+      "seed_id": "chss-row-298",
+      "name": "Raj Chemist",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "2, Surya Prakash Complex, Nr. Dev Ashish Complex Premchandnagar Road, A Ahmedabad",
+      "ipr_address": "2, Surya Prakash Complex, Nr. Dev Ashish Complex, Premchandnagar Road"
+    },
+    {
+      "seed_id": "chss-row-299",
+      "name": "Sunrise Medicines",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "7, Bhaktinagar Shopping Centre, Opp.Sunset Row Houses, Memnagar, Ahmedabad",
+      "ipr_address": "7, Bhaktinagar Shopping Centre, Opp. Sunset Row Houses, Memnagar"
+    },
+    {
+      "seed_id": "chss-row-3",
+      "name": "Dr Shailesh Bhatt – Clinic -2",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "U-22, Akshardham Complex, Premchandnagar, Judges Bunglow Road, Ahmedabad",
+      "ipr_address": "U-22, Akshardham Complex, Premchandnagar, Judges Bunglow Road, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-300",
+      "name": "Uma Medical & Provision Stores",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "G-6, Shantisadan-1, Opp Vejalpur Bus Stand Vejalpur, Ahmedabad",
+      "ipr_address": "G-6, Shantisadan-1, Opp Vejalpur Bus Stand, Vejalpur"
+    },
+    {
+      "seed_id": "chss-row-301",
+      "name": "Karnavati Medical Store",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "Q/2, Madhavbaag Society, Nirnaynagar, Ahmedabad",
+      "ipr_address": "Q/2, Madhavbaag Society, Nirnaynagar"
+    },
+    {
+      "seed_id": "chss-row-302",
+      "name": "Kailash Pharmacy",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "Devpriya Complex, Opp. Sahajanand Complex, Devpriya-Hariomnagar Road Sabarmati, Motera, Ahmedabad",
+      "ipr_address": "Devpriya Complex, Opp. Sahajanand Complex, Devpriya-Hariomnagar Road, Sabarmati, Motera"
+    },
+    {
+      "seed_id": "chss-row-304",
+      "name": "Mruga Medicines",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "8, 10 Nirav Shopping Centre, Old Rly. Crossing, Maninagar, Ahmedabad",
+      "ipr_address": "8, 10 Nirav Shopping Centre, Old Rly. Crossing, Maninagar"
+    },
+    {
+      "seed_id": "chss-row-307",
+      "name": "M/s. Kamal Pharmacy",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "A/10, Jaykrishna Society, Nr. Kalupur Bank, Ramwadi, Vatva Road, Isanpur",
+      "ipr_address": "A/10, Jaykrishna Society, Nr. Kalupur Bank, Ramwadi, Vatva Road, Isanpur"
+    },
+    {
+      "seed_id": "chss-row-35",
+      "name": "Dr. Paresh S. Patel",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "Banwarilal Charitable Trust B/13, Ratilal Park, Darpan Six Road, Naranpura, Ahmedabad",
+      "ipr_address": "Banwarilal Charitable Trust, B/13, Ratilal Park, Darpan Six Road, Naranpura, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-36",
+      "name": "Dr. Riddhi Thakore",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "B-104, Doctor House, Near Parimal Railway Crossing, Ahmedabad",
+      "ipr_address": "B-104, Doctor House, Near Parimal Railway Crossing, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-37",
+      "name": "Dr. Kalavadia Manish G.",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "101/1st Floor, Yogeshwar Ave., Opp. Swaminarayan Wadi No.1, Nr. Old Railway Crossing, Maninagar, Ahmedabad",
+      "ipr_address": "101/1st Floor, Yogeshwar Ave., Opp. Swaminarayan Wadi No.1, Nr. Old Railway Crossing, Maninagar, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-38",
+      "name": "Dr. Dhruvsingh Parihar",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "77, Vrundavan Shopping Centre, Gujarat Housing Board, Chandkheda, Ahmedabad",
+      "ipr_address": "77, Vrundavan Shopping Centre, Gujarat Housing Board, Chandkheda, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-45",
+      "name": "Dr. Shrenik M. Shah",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "7 Karnavati Society, Nr.Jain Derasar, B/h. Hotel Dhamji, Usmanpura, Ashram Road, Ahmedabad",
+      "ipr_address": "7 Karnavati Society, Nr. Jain Derasar, B/h. Hotel Dhamji, Usmanpura, Ashram Road, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-46",
+      "name": "T.K. Polio Clinic",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "1st Floor, 36, Jain Society, Nr. Pritamnagar‟s Akhada Ellisbridge, Ahmedabad – 06",
+      "ipr_address": "Pritamnagar Akhada, Ellisbridge"
+    },
+    {
+      "seed_id": "chss-row-47",
+      "name": "Dr. Sharad H. Dave",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "111,Mahakant,1st floor, Opp. V.S. Hospital, Ellisbridge, Ahmedabad - 06",
+      "ipr_address": "111, Mahakant, 1st floor, Opp. V.S. Hospital, Ellisbridge, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-48",
+      "name": "Dr. Tarun H. Dave",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "Heart Beat, 24, White House, IInd Floor, Panchwati, Ambawadi, Ahmedabad",
+      "ipr_address": "Heart Beat, 24, White House, IInd Floor, Panchwati, Ambawadi, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-5",
+      "name": "Dr. Arvind T. Panchal",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "703, Adeshwar Tower, Opp. Shahibaug Police Chowky, Shahibaug, Ahmedabad",
+      "ipr_address": "703, Adeshwar Tower, Opp. Shahibaug Police Chowky, Shahibaug, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-53",
+      "name": "Dr. C.F. Shah",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "108/A, 1st Floor, Doctor House, Near Parimal Rly. Crossing, Ellissbridge, Ahmedabad",
+      "ipr_address": "108/A, 1st Floor, Doctor House, Near Parimal Rly. Crossing, Ellissbridge, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-55",
+      "name": "Dr. Daksha Sanket Patel",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "FF-116-117 Pancham Mall, Near Jivanwadi, Nikol Road, Nikol Ahmedabad",
+      "ipr_address": "FF-116-117 Pancham Mall, Near Jivanwadi, Nikol Road, Nikol, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-56",
+      "name": "Dr. Subodh J. Shah",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "26 / Swairvihar Society , Opp. Panjara Pole Near.Polytechnic, Ahmedabad",
+      "ipr_address": "26 / Swairvihar Society, Opp. Panjara Pole, Near Polytechnic, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-63",
+      "name": "Dr. Ashok S. Shah",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "Opp. Parabadi Ni Pole, Halim Ni Khadki, Near Tripathi Hall, Shahpur, Ahmedabad",
+      "ipr_address": "Opp. Parabadi Ni Pole, Halim Ni Khadki, Near Tripathi Hall, Shahpur, Ahmedabad; 16/A Line 11, Sector-6, Satyagrah Chavni, B/h. Satellite Police Station, Jodhpur, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-65",
+      "name": "Dr. Kanaiyalal C. Zinzuwadia",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "303, Vedanta Building, 3rd Floor, Opp. Usmanpura Garden, Usmanpura",
+      "ipr_address": "303, Vedanta Building, 3rd Floor, Opp. Usmanpura Garden, Usmanpura, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-66",
+      "name": "Dr. Sanyal K. Shah",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "4/A Municipal Servants Society, Nr. Football Ground, Kankaria, Ahmedabad",
+      "ipr_address": "4/A Municipal Servants Society, Nr. Football Ground, Kankaria, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-68",
+      "name": "Dr. Somil Kumar Mathur",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "414, Span Trade Centre, Opp. Kocharb Ashram, Ashram Road, Paldi, Ahmedabad",
+      "ipr_address": "414, Span Trade Centre, Opp. Kocharb Ashram, Ashram Road, Paldi, Ahmedabad; Clinic-2 Shop No. 11 & 12, First Floor, Swagat Status-1, New C.G. Road, Chandkheda, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-70",
+      "name": "Dr. Rajesh N. Pandya / Dr. (Mrs.) Priyadarshana R. Pandya",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "'Smit' 10, Nilmani, Opp. Sarathi, Memnagar, Ahmedabad",
+      "ipr_address": "'Smit' 10, Nilmani, Opp. Sarathi, Memnagar, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-78",
+      "name": "Dr. Banhsi Saboo",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "2, Gandhi park, Nr. Nehrunagar Char Rasta, Ambawadi, Ahmedabad",
+      "ipr_address": "2, Gandhi park, Nr. Nehrunagar Char Rasta, Ambawadi, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-8",
+      "name": "Dr. Animesh N. Desai",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "Mayurpankh Flats, Opp. Saurashtra Society, Dhumketu Marg, Nr. Fatehpura Garden, Ahmedabad",
+      "ipr_address": "Mayurpankh Flats, Opp.Saurashtra Society, Dhumketu Marg, Nr. Fatehpura Garden, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-82",
+      "name": "Dr. Sandeep J. Mehta",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "Ushadeep E.N.T & Children & Nursing Home, 3rd Floor, Mansarovar Complex, OPP. UCO Bank Naranpura Cross Road,Ahmedabad",
+      "ipr_address": "Ushadeep E.N.T & Children & Nursing Home, 3rd Floor, Mansarovar Complex, Opp. UCO Bank, Naranpura Cross Road, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-83",
+      "name": "Dr. Hitesh Vinaychandra Shah",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "2nd floor, “Sankalan” Bldg. Above Bank of Baroda Maninagar Char Rasta, Ahmedabad",
+      "ipr_address": "2nd floor, Sankalan Bldg., Above Bank of Baroda, Maninagar Char Rasta, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-86",
+      "name": "Dr. Rajesh Ahuja",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "4th Floor, City Centre, Nr. SRP Gate, Patia NH 8, Ahmedabad",
+      "ipr_address": "4th Floor, City Centre, Nr. SRP Gate, Patia NH 8, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-9",
+      "name": "Dr. Animesh N. Desai",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "Markarba Gaam, Nr. Sarkhej Road, Bharwadvas, Ahmedabad",
+      "ipr_address": "Markarba Gaam, Nr. Sarkhej Road, Bharwadvas, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-90",
+      "name": "Dr. Kalpana A. Munshi",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "4, S.B.K Society, Narayannagar Road, Paldi, Ahmedabad",
+      "ipr_address": "4, S.B.K Society, Narayannagar Road, Paldi, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-92",
+      "name": "Dr. Tanumati Shah",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "Opp. Bank of India, Nr. Dhanasuthar's Pole, Relief Road, Ahmedabad",
+      "ipr_address": "Hospital, Opp. Bank of India, Nr. Dhanasuthar's Pole, Relief Road, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-93",
+      "name": "Dr. Ranjana J. Shah",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "Rudric Maternity & Nursing Home Shrimali Soni Sadan, B/h. H.L. College of Commerce, Navrangpura, Ahmedabad",
+      "ipr_address": "Rudric Maternity & Nursing Home, Shrimali Soni Sadan, B/h. H.L. College of Commerce, Navrangpura, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-96",
+      "name": "Dr. (Mrs.) Geeta Agarwal",
+      "city": "Ahmedabad",
+      "score": 1.0,
+      "seed_address": "Gita Maternity & Nursing Home, Ramnagar Chowk, Sabarmati, Ahmedabad - 5",
+      "ipr_address": "Gita Maternity & Nursing Home, Ramnagar Chowk, Sabarmati, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-263",
+      "name": "Usmanpura Imaging Center",
+      "city": "Gandhinagar",
+      "score": 1.0,
+      "seed_address": "Ground Floor ,Plot No. 1285, Sec- 6D, Near GH- 3 ,Opp. Civil Hospital, Gandhinagar",
+      "ipr_address": "Ground Floor, Plot No. 1285, Sec-6D, Near GH-3, Opp. Civil Hospital"
+    },
+    {
+      "seed_id": "chss-row-303",
+      "name": "Ruhi Pharmacy",
+      "city": "Gandhinagar",
+      "score": 1.0,
+      "seed_address": "Shop no 10B, Ariane Casa, Adalaj-Gandhinagar",
+      "ipr_address": "Shop no 10B, Ariane Casa, Adalaj-Gandhinagar"
+    },
+    {
+      "seed_id": "chss-row-310",
+      "name": "Dr. Suresh Shah",
+      "city": "Gandhinagar",
+      "score": 1.0,
+      "seed_address": "„Shree‟, Plot No.800, Sector-21, Gandhinagar",
+      "ipr_address": "'Shree', Plot No.800, Sector-21, Gandhinagar"
+    },
+    {
+      "seed_id": "chss-row-312",
+      "name": "Dr. Vipul N. Thakkar",
+      "city": "Gandhinagar",
+      "score": 1.0,
+      "seed_address": "A-213 Swagat Rainforest, Koba-Gandhinagar Service Road Opp. Swaminarayan Dhaam Gandhinagarm",
+      "ipr_address": "A-213 Swagat Rainforest, Koba-Gandhinagar Service Road, Opp. Swaminarayan Dhaam, Gandhinagar"
+    },
+    {
+      "seed_id": "chss-row-316",
+      "name": "Dr. Archana U. Mane",
+      "city": "Gandhinagar",
+      "score": 1.0,
+      "seed_address": "E-5, Swagat Rainforest-1, Near Swagat-1 Cross Roads, Opp: Pratik Mall Airport Road, Kudasan, Gandhinagar",
+      "ipr_address": "E-5, Swagat Rainforest-1, Near Swagat-1 Cross Roads, Opp. Pratik Mall, Airport Road, Kudasan, Gandhinagar"
+    },
+    {
+      "seed_id": "chss-row-319",
+      "name": "Dr. Akshaysinh P. Vala",
+      "city": "Gandhinagar",
+      "score": 1.0,
+      "seed_address": "A-215, Pramukh Arcade, Reliance Cross Road, Above Furat Restaurent, Kudasan, Gandhinagar",
+      "ipr_address": "A-215, Pramukh Arcade, Reliance Cross Road, Above Furat Restaurent, Kudasan, Gandhinagar"
+    },
+    {
+      "seed_id": "chss-row-320",
+      "name": "Dr. Koshalraj T. Goyal",
+      "city": "Gandhinagar",
+      "score": 1.0,
+      "seed_address": "335/1, Sector - 22 Gandhinagar - 5 Corner, Gandhinagar - 22",
+      "ipr_address": "335/1, Sector-22, Gandhinagar - 5 Corner, Gandhinagar-22"
+    },
+    {
+      "seed_id": "chss-row-321",
+      "name": "Dr. Neha C. Shukla",
+      "city": "Gandhinagar",
+      "score": 1.0,
+      "seed_address": "Flat No. A-103, Siddhraj Zold, Near Atriya Mall, Sargasan Cross Road, Gandhinagar",
+      "ipr_address": "Flat No. A-103, Siddhraj Zold, Near Atriya Mall, Sargasan Cross Road, Gandhinagar"
+    },
+    {
+      "seed_id": "chss-row-322",
+      "name": "Dr. Bhavin N. Bhatt",
+      "city": "Gandhinagar",
+      "score": 1.0,
+      "seed_address": "Sector 16, Plot No.329, First Floor, Nr. Gh-4 Bus Stand, Shiv Complex, Gandhinagar",
+      "ipr_address": "Sector 16, Plot No.329, First Floor, Nr. Gh-4 Bus Stand, Shiv Complex, Gandhinagar"
+    },
+    {
+      "seed_id": "chss-row-323",
+      "name": "Dr. Darshan V. Pandya",
+      "city": "Gandhinagar",
+      "score": 1.0,
+      "seed_address": "166, Shopping Centre, Sector No. 21, Opp. Nigam Petrol Pump, Gandhinagar",
+      "ipr_address": "166, Shopping Centre, Sector No. 21, Opp. Nigam Petrol Pump, Gandhinagar"
+    },
+    {
+      "seed_id": "chss-row-325",
+      "name": "Dr. Jayesh D. Shah",
+      "city": "Gandhinagar",
+      "score": 1.0,
+      "seed_address": "Sharda Medical Nursing Home Plot 904/1, Sector No.7\"C\", Gandhinagar",
+      "ipr_address": "Sharda Medical Nursing Home, Plot 904/1, Sector No.7'C', Gandhinagar"
+    },
+    {
+      "seed_id": "chss-row-327",
+      "name": "Kadam Diagnostics (Dr Chintan Patel)",
+      "city": "Gandhinagar",
+      "score": 1.0,
+      "seed_address": "GF-Basement, Plot no 1522, Nr. Apna Bazar, Sector-6, Gandhinagar",
+      "ipr_address": "GF-Basement, Plot no 1522, Nr. Apna Bazar, Sector-6, Gandhinagar"
+    },
+    {
+      "seed_id": "chss-row-330",
+      "name": "Dr. Ketan Pathak",
+      "city": "Gandhinagar",
+      "score": 1.0,
+      "seed_address": "870, Vishwakarma Shopping Centre Above Raj Glass, Opp. Madhur Parlor Sector - 21 , Gandhinagar",
+      "ipr_address": "870, Vishwakarma Shopping Centre, Above Raj Glass, Opp. Madhur Parlor, Sector-21, Gandhinagar"
+    },
+    {
+      "seed_id": "chss-row-332",
+      "name": "Tej Eye Hospital (Dr Tejal Dalal)",
+      "city": "Gandhinagar",
+      "score": 1.0,
+      "seed_address": "Plot no 1554, Apna Bazar, Sector-6, Gandhinagar",
+      "ipr_address": "Plot no 1554, Apna Bazar, Sector-6, Gandhinagar"
+    },
+    {
+      "seed_id": "chss-row-339",
+      "name": "Dr. Ami S Shah",
+      "city": "Gandhinagar",
+      "score": 1.0,
+      "seed_address": "Swar Maternity & Nursing home Plot No.-385, Sector 8-B, Gandhinagar",
+      "ipr_address": "Swar Maternity & Nursing home, Plot No.-385, Sector 8-B, Gandhinagar"
+    },
+    {
+      "seed_id": "chss-row-341",
+      "name": "Dr. Vidhya P. Chauhan",
+      "city": "Gandhinagar",
+      "score": 1.0,
+      "seed_address": "Jekuba Maternity, Swagat Rainforest 1, D Block, Second Floor, Near Swaminarayan Dham, Kudasan, Gandhinagar",
+      "ipr_address": "Jekuba Maternity, Swagat Rainforest 1, D Block, Second Floor, Near Swaminarayan Dham, Kudasan, Gandhinagar"
+    },
+    {
+      "seed_id": "chss-row-343",
+      "name": "Dr. Anil N. Ved",
+      "city": "Gandhinagar",
+      "score": 1.0,
+      "seed_address": "IInd Floor, Ajanta Complex, Plot No.327-328, Near GH-4, Sector-16, Gandhinagar",
+      "ipr_address": "Abhinav Nursing Home, IInd Floor, Ajanta Complex, Plot No.327-328, Near GH-4, Sector-16, Gandhinagar"
+    },
+    {
+      "seed_id": "chss-row-344",
+      "name": "Dr. Gunjan P. Jain",
+      "city": "Gandhinagar",
+      "score": 1.0,
+      "seed_address": "167, 1st Floor, Shopping Centre, Nr. Petrol Pump, Sector No.21, Gandhinagar",
+      "ipr_address": "Shaishav Children Hospital, 167, 1st Floor, Shopping Centre, Nr. Petrol Pump, Sector No.21, Gandhinagar"
+    },
+    {
+      "seed_id": "chss-row-345",
+      "name": "Dr. Uday D. Mankad",
+      "city": "Gandhinagar",
+      "score": 1.0,
+      "seed_address": "Miran Pathology Laboratory, Shopping Centre, Sector No.17, Gandhinadgar",
+      "ipr_address": "Miran Pathology Laboratory, Shopping Centre, Sector No.17, Gandhinagar"
+    },
+    {
+      "seed_id": "chss-row-346",
+      "name": "Dr. Alpesh S. Patel",
+      "city": "Gandhinagar",
+      "score": 1.0,
+      "seed_address": "Sharda Pathology Laboratory & Research Unit, Plot No : 382, Ground Floor, Near Trupti Ice cream Parlour, Gandhinagar",
+      "ipr_address": "Sharda Pathology Laboratory & Research Unit, Plot No: 382, Ground Floor, Near Trupti Ice cream Parlour, Gandhinagar"
+    },
+    {
+      "seed_id": "chss-row-347",
+      "name": "Green Cross Pathology",
+      "city": "Gandhinagar",
+      "score": 1.0,
+      "seed_address": "Plot no-910/1, Sector-7 C, Near GH-3 Circle, Civil Hospital, Gandhinagar",
+      "ipr_address": "Plot no-910/1, Sector-7 C, Near GH-3 Circle, Civil hospital, Gandhinagar"
+    },
+    {
+      "seed_id": "chss-row-348",
+      "name": "Green Cross Pathology",
+      "city": "Gandhinagar",
+      "score": 1.0,
+      "seed_address": "Sector-16, Plot no-317, Shraddha Complex, Behind ICICI Bank, Near Gandhinagar-4 Circle, Gandhinagar",
+      "ipr_address": "Sector-16, Plot no-317, Shraddha complex, Behind ICICI Bank, Near Gandhinagar-4 Circle, Gandhinagar"
+    },
+    {
+      "seed_id": "chss-row-351",
+      "name": "Dr. Shah Pathology lab Collection Centre",
+      "city": "Gandhinagar",
+      "score": 1.0,
+      "seed_address": "D-132, Krushnakunj Complex, Kudasan, Gandhinagar",
+      "ipr_address": "D-132, Krushnakunj Complex, Kudasan, Gandhinagar"
+    },
+    {
+      "seed_id": "chss-row-352",
+      "name": "Rotary Club of Gandhinagar",
+      "city": "Gandhinagar",
+      "score": 1.0,
+      "seed_address": "Opp. Panchdev Temple, Sector-22, Shopping Complex, Gandhinagar.",
+      "ipr_address": "Opp. Panchdev Temple, Sector-22, Shopping Complex, Gandhinagar"
+    },
+    {
+      "seed_id": "chss-row-354",
+      "name": "Arbuda Medical Store",
+      "city": "Gandhinagar",
+      "score": 1.0,
+      "seed_address": "B/4, Civil Hospital Compound, Sector-12, Gandhinagar",
+      "ipr_address": "'Arbuda Medical', B/4, Civil Hospital Compound, Sector-12, Gandhinagar"
+    },
+    {
+      "seed_id": "chss-row-355",
+      "name": "Arbuda Medical Store",
+      "city": "Gandhinagar",
+      "score": 1.0,
+      "seed_address": "Siddhivinayak Complex, Nr. Sector-7 Shopping Centre, Gandhinagar",
+      "ipr_address": "Siddhivinayak Complex, Nr. Sector-7 Shopping Centre, Gandhinagar"
+    },
+    {
+      "seed_id": "chss-row-357",
+      "name": "Apollo Pharmacy",
+      "city": "Gandhinagar",
+      "score": 1.0,
+      "seed_address": "Shop No. 15 G/F, Radhe Crystal, Opp. Shrifal Residency, Kudasan, Gandhinagar",
+      "ipr_address": "Shop No.-15 G/F, Radhe Crystal, Opp. Shrifal Residency, Kudasan, Gandhinagar"
+    },
+    {
+      "seed_id": "chss-row-358",
+      "name": "Apollo Pharmacy",
+      "city": "Gandhinagar",
+      "score": 1.0,
+      "seed_address": "Plot No. 317, Near ICICI Bank, Sector-16, Gandhinagar",
+      "ipr_address": "Plot No.-317, Near ICICI Bank, Sector-16, Gandhinagar"
+    },
+    {
+      "seed_id": "chss-row-145",
+      "name": "Dr. Paresh Gohel",
+      "city": "Ahmedabad",
+      "score": 0.933,
+      "seed_address": "301, Pushkar Icon, Above Croma, Nr. Shukan Cross Rd, Nikol-Naroda Rd, Ahmedabad – 382350",
+      "ipr_address": "Clinic 1: Harmony Hospital, 301, Pushkar Icon, Above Croma, Nr. Shukan Cross Rd, Nikol-Naroda Rd"
+    },
+    {
+      "seed_id": "chss-row-124",
+      "name": "Dr. Meena S. Sheth",
+      "city": "Ahmedabad",
+      "score": 0.919,
+      "seed_address": "1st Floor, Baronet Complex, Opp. Sabarmati Police Station, Nr. BRTS Bus stand, Sabarmati, Ahmedabad 380005",
+      "ipr_address": "Roshni Eye Clinic, 1st Floor, Baronet Complex, Opp. Sabarmati Police Station, Nr. BRTS Bus stand, Sabarmati"
+    },
+    {
+      "seed_id": "chss-row-125",
+      "name": "Dr. Meena S. Sheth",
+      "city": "Ahmedabad",
+      "score": 0.905,
+      "seed_address": "6/B, Devang Park Society, Panjrapole Char Rasta, Near Topaz Restaurant, Ambawadi, Ahmedabad -15",
+      "ipr_address": "Amdavad Eye Laser Hospitals, 6/B, Devang Park Society, Panjrapole Char Rasta, Near Topaz Restaurant, Ambawadi"
+    },
+    {
+      "seed_id": "chss-row-342",
+      "name": "Dr. Vipul R. Chauhan",
+      "city": "Gandhinagar",
+      "score": 0.894,
+      "seed_address": "949/1, Sector-7 C, Opp. S.T. Depot, Gandhinagar - 382007",
+      "ipr_address": "Kalp childern Hospital, 949/1, Sector-7 C, Opp. S.T. Depot, Gandhinagar"
+    },
+    {
+      "seed_id": "chss-row-91",
+      "name": "Dr. Shital N. Shah",
+      "city": "Ahmedabad",
+      "score": 0.891,
+      "seed_address": "55 Vasantkunj Society, New Sharda Mandir Road, Paldi, Ahmedabad - 380007",
+      "ipr_address": "Shah Maternity & Nursing Home, 55 Vasantkunj Society, New Sharda Mandir Road, Paldi, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-324",
+      "name": "Dr. Darshan V. Pandya",
+      "city": "Gandhinagar",
+      "score": 0.882,
+      "seed_address": "217 Siddhraj Zori Bldg., Above B-Mart, Sargasan Cross Roads, Gandhinagar",
+      "ipr_address": "217 Siddhraj Zori Bldg., Above B-Mart, Sargarsan Cross Roads, Gandhinagar"
+    },
+    {
+      "seed_id": "chss-row-29",
+      "name": "Dr. Jignesh Patel",
+      "city": "Ahmedabad",
+      "score": 0.873,
+      "seed_address": "6 Vrundavan Residency, Nr. St. Marry School, Naroda, Ahmedabad-382330",
+      "ipr_address": "Shashwat Clinic, 6 Vrundavan Residency, Nr. St. Marry School, Naroda, Ahmedabad"
+    },
+    {
+      "seed_id": "chss-row-174",
+      "name": "Dr Sujal Dave / Dr Anshuman Varshney - OM Paediatric Hospital",
+      "city": "Ahmedabad",
+      "score": 0.858,
+      "seed_address": "3rd floor, Urja Avenue, B/S Tanishq Jwellers, Nr. Visat Circle, Motera, Ahmedabad",
+      "ipr_address": "OM Paediatric Hospital, 3rd floor, Urja Avenue, B/S Tanishq Jewellers, Nr. Visat Circle, Motera"
+    },
+    {
+      "seed_id": "chss-row-349",
+      "name": "Green Cross Pathology",
+      "city": "Gandhinagar",
+      "score": 0.773,
+      "seed_address": "Swagat-II, Swagat Rainforest-II, Kudasan, Gandhinagar",
+      "ipr_address": "Swagat-II, Swagat Rainforest-II, Kudadsan, Gandhinagar"
+    }
+  ],
+  "merged_into_existing": 66,
+  "added_new": [
+    {
+      "name": "Civil Hospital, Sola, Ahmedabad",
+      "specialty": "Public Hospitals",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "S C L General Hospital",
+      "specialty": "Public Hospitals",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Nagari Eye Hospital",
+      "specialty": "Public Hospitals",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Akhandanand Ayurvedic Hospital",
+      "specialty": "Public Hospitals",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "GULAB-BAI GENERAL HOSPITAL",
+      "specialty": "Public Hospitals",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "M/s. Shalby Hospitals Ltd. (Krishna Shalby)",
+      "specialty": "Private Hospitals",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "HCG Medisurge Hospitals PVt. Ltd.",
+      "specialty": "Private Hospitals",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Kanoria Hospital",
+      "specialty": "Private Hospitals",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Yogeshwar Health Care Ltd. / Krishna Shalby Hospital (Divn. of Shalby Hospital)",
+      "specialty": "Private Hospitals",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Krishna Hospital",
+      "specialty": "Private Hospitals",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Rajasthan Hospitals / The Gujarat Research & Medical Institute",
+      "specialty": "Private Hospitals",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "SHRI PUKHRAJ GENERAL HOSPITAL",
+      "specialty": "Private Hospitals",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Samved Hospital/Samved Medicare",
+      "specialty": "Private Hospitals",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Apex Heart Institute",
+      "specialty": "Private Hospitals",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Laxmi Hospital & Diagnostic Centre",
+      "specialty": "Private Hospitals",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Tej Hospital",
+      "specialty": "Private Hospitals",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Care and Cure Multispeciality Hospital",
+      "specialty": "Private Hospitals",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "VIMS Multispeciality Hospital",
+      "specialty": "Private Hospitals",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Narayan Varma AMO-IPR",
+      "specialty": "Allopathy",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr.(Mrs.) Santosh J. Arora",
+      "specialty": "Allopathy",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Ramesh Udhani",
+      "specialty": "Allopathy",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Sapan J. Pandya",
+      "specialty": "Allopathy",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Chirag M. Oza",
+      "specialty": "Allopathy",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Amit K. Mehta",
+      "specialty": "Allopathy",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Anil Brahmbhatt",
+      "specialty": "Allopathy",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Charu C. Trivedi",
+      "specialty": "Ayurvedic",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Rajal Shukala",
+      "specialty": "Ayurvedic",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Shekhar Sharma",
+      "specialty": "Ayurvedic",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Varsha Dave",
+      "specialty": "Homeopathy",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Vipul Anjariya",
+      "specialty": "Homeopathy",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr.Nishith V. Shah",
+      "specialty": "Arthroscopist",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Tushar J. Shah",
+      "specialty": "CARDIOLOGISTS",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. V.G. Agrawal",
+      "specialty": "CARDIOLOGISTS",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. (Mrs.) Panna M. Shah",
+      "specialty": "DERMATOLOGISTS",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Sudhir B. Pujara",
+      "specialty": "DERMATOLOGISTS",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Neha Joshi",
+      "specialty": "DERMATOLOGISTS",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Shital C. Boghani",
+      "specialty": "DENTIST",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Amit Bhattacharya",
+      "specialty": "DENTIST",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Lopa Shah",
+      "specialty": "DENTIST",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Hemant M. Kale",
+      "specialty": "DENTIST",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Darshna A. Gajjar",
+      "specialty": "DENTIST",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Dorik Patel",
+      "specialty": "DENTIST",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Pixel Plus Diagnostic Centre",
+      "specialty": "DIAGNOSTIC CENTRES",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Vinod Shah",
+      "specialty": "E.N.T.",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Gautam Tamboliya",
+      "specialty": "GASTROENTEROLOGISTS",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Rupesh B. Mehta",
+      "specialty": "GASTROENTEROLOGIST SURGEON",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Parul Kapoor",
+      "specialty": "GYNAECOLOGISTS & OBSTRETICIANS",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Shailee Parikh",
+      "specialty": "GYNAECOLOGISTS & OBSTRETICIANS",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Nidhi Patel",
+      "specialty": "GYNAECOLOGISTS & OBSTRETICIANS",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Meeta Mankad",
+      "specialty": "GYNAEC CANCER SURGEON",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. P.R. Thakore",
+      "specialty": "Neuro Surgeon",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Amir A Sanghavi",
+      "specialty": "Orthopaedic Surgeon",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Vikky J. Parikh",
+      "specialty": "Orthopaedic Surgeon",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Hiren P. Maniar",
+      "specialty": "Orthopaedic Surgeon",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Sunil Agrawal",
+      "specialty": "Orthopaedic Surgeon",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Dinesh Agrawal",
+      "specialty": "Orthopaedic Surgeon",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Surendra P. Patel",
+      "specialty": "Ophthalmologist",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Nitin Shah",
+      "specialty": "Ophthalmologist",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Ruchika Agrawal",
+      "specialty": "Ophthalmologist",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Shaileen Parikh",
+      "specialty": "Ophthalmologist",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Manish Joshi",
+      "specialty": "Ophthalmologist",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Nilesh Kumar Patel",
+      "specialty": "Oral & Facio-Maxillary Surgeon",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Ramendu I. Mehta",
+      "specialty": "Physician",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Bharat M. Shah",
+      "specialty": "Physician",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Dipak Dantara",
+      "specialty": "Physician",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Jayesh N. Thakkar",
+      "specialty": "Physician",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Anant K. Yadav",
+      "specialty": "Physician",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Hitesh Patel",
+      "specialty": "Physician",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Smitesh Dutt",
+      "specialty": "Physician",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Amar A. Shah",
+      "specialty": "Paediatrician",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. (Mrs.) Hiral Nayak",
+      "specialty": "Paediatrician",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Jayprakash S. Vyas",
+      "specialty": "Paediatrician",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Dharmesh K. Chauhan - Param Children Hospital",
+      "specialty": "Paediatrician",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Rajesh C. Maniar - GIPS Psychiatric Clinic and De-addiction Center",
+      "specialty": "Psychiatrist",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Mrugesh Vaishnav - Samvedana Happiness Hospital",
+      "specialty": "Psychiatrist",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Shrikant Lagwankar - Abha Burns-Plastic Surgery Hospital",
+      "specialty": "Plastic & Reconstructive Surgeon",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. S.V. Vanikar",
+      "specialty": "Pathologist",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Taral B. Bakshi - Samir Pathology Laboratory",
+      "specialty": "Pathologist",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Green Cross Pathology and Molecular Laboratory",
+      "specialty": "Pathologist",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Sterling Accuris Pathology Laboratory, NRL",
+      "specialty": "Pathologist",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Aavkar Pathology Laboratory",
+      "specialty": "Pathologist",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Shailvi Physiotherapy Clinic (Dr. Bhavna Chauhan)",
+      "specialty": "Physiotherapy",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Mr. Ramesh C. Vora - Khyati Physio Clinic",
+      "specialty": "Physiotherapy",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Mr. Ramesh C. Vora - Khyati Phisio Clinic",
+      "specialty": "Physiotherapy",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Tanmay Shah - Total Rehab Physiotherapy Clinic",
+      "specialty": "Physiotherapy",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Ravi Patel - Hiraba Physiotherapy Center",
+      "specialty": "Physiotherapy",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr Arth Patel - Setu Child Development Centre",
+      "specialty": "Speech Therapist",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Premal V. Naik - Children's Orthopaedic Centre",
+      "specialty": "Paediatric Orthopaedic Surgeon",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Sapan C. Pandya - Rheumatic Disease Clinic",
+      "specialty": "Rheumatologist",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Gujarat MRI Centre Pvt. Ltd.",
+      "specialty": "Radiology/Sonology",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Maninagar Imaging Centre",
+      "specialty": "Radiology/Sonology",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Accu-view Diagnostics Pvt. Ltd. / Usmanpura Imaging Centre",
+      "specialty": "Radiology/Sonology",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Vikram K. Shah - Naranpura X-Ray & Sonography Clinic",
+      "specialty": "Radiology/Sonology",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Satish J. Desai - Swati Digital X-ray and Sonography Clinic",
+      "specialty": "Radiology/Sonology",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr Hiren Patel - M/s Pancham Imaging Center",
+      "specialty": "Radiology/Sonology",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Suryakant M. Patel - Arogyadham",
+      "specialty": "General Surgeon",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Kaumil Joshi - Shivam Surgical Hospital",
+      "specialty": "General Surgeon",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Bharat R. Dave - Stavya Spine Hospital",
+      "specialty": "Spine Surgeon",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Bhargav Maharaja - Shrey Hospital",
+      "specialty": "Surgical Oncologist (Cancer Surgeon)",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Shailesh Shah - Bodyline Hospitals",
+      "specialty": "Urologist",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Ketan B. Rajyaguru - Sidhhi Vinayak Hospital",
+      "specialty": "Urologist",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Dr. Kandarp Parikh - Shyam Speciality Hospital",
+      "specialty": "Urologist",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Deepak Medical and Provisions Stores",
+      "specialty": "Chemist",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Jaiveer Medicine",
+      "specialty": "Chemist",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Paras Medical Stores",
+      "specialty": "Chemist",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Akshar Pharmacy (Shri Mitul Katariya / Dr. Siddharth Shah - Akshar Hospital)",
+      "specialty": "Chemist",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Apollo Pharmacy",
+      "specialty": "Chemist",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Civil Hospital",
+      "specialty": "Public Hospitals",
+      "city": "Gandhinagar"
+    },
+    {
+      "name": "Apollo City Center",
+      "specialty": "Private Hospitals",
+      "city": "Ahmedabad"
+    },
+    {
+      "name": "Aashka Multispecialty Hospital",
+      "specialty": "Private Hospitals",
+      "city": "Gandhinagar"
+    },
+    {
+      "name": "Dr. Paras A. Shah",
+      "specialty": "AUTHORISED MEDICAL OFFICERS (AMOs) ALLOPATHY",
+      "city": "Gandhinagar"
+    },
+    {
+      "name": "Dr. Rajesh Patel",
+      "specialty": "AUTHORISED MEDICAL OFFICERS (AMOs) ALLOPATHY",
+      "city": "Gandhinagar"
+    },
+    {
+      "name": "Dr. P.A. Panchal",
+      "specialty": "AUTHORISED MEDICAL OFFICERS (AMOs) HOMEOPATHY",
+      "city": "Gandhinagar"
+    },
+    {
+      "name": "Dr. Asim V. Shah",
+      "specialty": "RADIOLOGY & SONOLOGY",
+      "city": "Gandhinagar"
+    },
+    {
+      "name": "Dr. Ashok Somani",
+      "specialty": "GENERAL SURGEON",
+      "city": "Gandhinagar"
+    },
+    {
+      "name": "Dr. Rita J. Shah",
+      "specialty": "OPTHALMOLOGY",
+      "city": "Gandhinagar"
+    },
+    {
+      "name": "Dr. Girish M. Shah",
+      "specialty": "E.N.T. SURGEON",
+      "city": "Gandhinagar"
+    },
+    {
+      "name": "Dr. Jignesh Rajvir",
+      "specialty": "E.N.T. SURGEON",
+      "city": "Gandhinagar"
+    },
+    {
+      "name": "Dr Nikunj Kotecha",
+      "specialty": "Cardiologist",
+      "city": "Gandhinagar"
+    },
+    {
+      "name": "Dr Vivek Joshi",
+      "specialty": "Gastroenterologist",
+      "city": "Gandhinagar"
+    },
+    {
+      "name": "Dr Rajendra Anand",
+      "specialty": "Psychiatrist",
+      "city": "Gandhinagar"
+    },
+    {
+      "name": "Dr. Vijay H. Upadhyay",
+      "specialty": "ORTHOPAEDIC SURGEON",
+      "city": "Gandhinagar"
+    },
+    {
+      "name": "Dr. Nishit Modi",
+      "specialty": "PHYSIOTHERAPY",
+      "city": "Gandhinagar"
+    },
+    {
+      "name": "P Manubhai Medical Stores",
+      "specialty": "CHEMISTS",
+      "city": "Gandhinagar"
+    }
+  ],
+  "branches_collapsed": 33,
+  "total_facilities": 1270,
+  "scheme_counts": {
+    "chss": 1018,
+    "cghs": 42,
+    "pmjay": 231,
+    "echs": 20,
+    "esic": 25
+  },
+  "multi_scheme": 53,
+  "name_missing_remaining": 11,
+  "name_missing_by_city": {
+    "Ahmedabad": 9,
+    "Gandhinagar": 2
+  },
+  "with_landline_phone": 385
+}

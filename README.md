@@ -7,7 +7,7 @@ employment-linked medical schemes, Ahmedabad/Gandhinagar core, expanding nationa
 
 | Scheme | Who | Source of truth | Status |
 |---|---|---|---|
-| CHSS (ISRO) | ISRO staff/families | Papa's 358-row list + SAC Ansh public list (sac.gov.in/Ansh/doctors.html, data v2026-2, 251 entries) | Imported 2026-12-17 → `data/processed/chss-ahmedabad.csv`; raw seed kept out of repo |
+| CHSS (ISRO) | ISRO staff/families | Papa's 358-row list + SAC Ansh public list (251) + IPR CHSS list (ipr.res.in/chss-info, updated 2026-06-16, 416 entries Ahmedabad+Gandhinagar) | Imported 2026-12-17 → `data/processed/chss-ahmedabad.csv`; raw seed kept out of repo |
 | CGHS | Central govt employees/pensioners | Official live directory, cghs.mohfw.gov.in (HEM 2.0), city-wise | Ahmedabad official CSV 2026-12-17 (42) via live browser — see `data/raw/cghs/SOURCE.md` |
 | ECHS | Ex-servicemen | echs.gov.in lists | Ahmedabad snapshot 2026-12-17 (20) via mirror; official list blank/down 2026-12-17 — see `data/raw/echs/SOURCE.md` |
 | GMDC | GMDC employees | No public directory found; internal tie-ups | Parked until a source appears |
@@ -66,3 +66,5 @@ blank/down that day (mirror retained); PM-JAY official HEM shows
 Ahmedabad 209 (61 gov + 148 private) vs mirror 184 — paginated HEM
 scrape deferred, see `data/raw/pmjay/SOURCE.md`. Rebuild union: restore base then
 `python3 scripts/build_union.py`. See `data/processed/union-report.json`.
+
+IPR CHSS list imported 2026-12-17: union now **1,270 facilities** (CHSS 1,018, multi-scheme 53), **193 seed names recovered** (11 name-missing remain), 124 new facilities, landlines on 385. Direct ipr.res.in fetch blocked from VM; extracted via crawler text. See `data/processed/ipr-import-report.json`, `scripts/import_ipr_chss.py`.

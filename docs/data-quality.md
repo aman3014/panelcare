@@ -47,3 +47,17 @@
   specialties/address text from the earlier station-list union
   (e.g. Bengaluru contact persons) are in facilities.jsonl; not from
   Ansh. Scrub in a follow-up.
+
+## IPR import 2026-12-17
+- IPR CHSS list (ipr.res.in/chss-info, PDF last updated 2026-06-16,
+  Ahmedabad + Gandhinagar): 418 entries extracted from crawler text
+  (direct VM fetch blocked — empty reply; PDF not in Wayback),
+  416 after exact dedupe. Mobiles/emails stripped, landlines only
+  (verified 0 mobile patterns in snapshot/report).
+- Union 1,146 -> 1,270 facilities (CHSS 888 -> 1,018, multi-scheme
+  48 -> 53): **193 seed names recovered** (204 -> 11 name-missing;
+  seed addresses match IPR PDF near-verbatim, lowest score 0.77),
+  66 merged into existing, 33 branch rows collapsed, 124 new.
+  Details: `data/processed/ipr-import-report.json`.
+- Excluded tail of PDF: TIFR Bangalore link + 6 Heavy Water Plant
+  Baroda hospital names (no addresses) — not imported.
