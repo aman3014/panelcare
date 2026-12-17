@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-17",
+  "identified": [
+    {
+      "seed_id": "chss-row-108",
+      "address": "25, Palm Spring Office Complex, Nr. Parimal Garden, Ahmedabad",
+      "name": "PHC Hearing Health Care",
+      "confidence": "high",
+      "evidence": "Practo + Lybrate + Bajaj Finserv: '25, 26 Palm Spring Office Complex, Near Parimal Garden' = PHC Hearing Health Care (Dr B. Mallikarjun, audiologist)",
+      "merged_into": null
+    },
+    {
+      "seed_id": "chss-row-168",
+      "address": "Opp. A D C Bank Ramnagar, Sabarmati Ahmedabad – 380005",
+      "name": "Dr. Jayprakash S. Vyas",
+      "confidence": "high",
+      "evidence": "Medindia + HealthFinder + Infohind: Mahalaxmi Apts, Opp ADC Bank Ramnagar Sabarmati 380005 = Dr Jaiprakash Vyas / Ameep Maternity Home; already in dataset at same address",
+      "merged_into": "dr-jayprakash-s-vyas"
+    },
+    {
+      "seed_id": "chss-row-253",
+      "address": "45/B Swastik Society Opp. Vipul Dudhiya, Stadium-Commerce Six Roads Navrangpura Ahmedabad",
+      "name": "Infocus Diagnostics",
+      "confidence": "high",
+      "evidence": "Lybrate + Bajaj Finserv + Medindia: '45/B Swastik Society, Opp Vipul Dudhiya, Stadium-Commerce Six Roads' = Infocus Diagnostics; identical to seed row 219",
+      "merged_into": "chss-row-219"
+    },
+    {
+      "seed_id": "chss-row-81",
+      "address": "5-10, Pushkar Icon, Above croma, Nikol – Naroda Road, Nikol Ahmedabad-382350",
+      "name": "Harmony Hospital",
+      "confidence": "high",
+      "evidence": "harmonyhospital.in: '301-401, Pushkar Icon, Above Chroma, Nikol-Naroda Road 382350' = Harmony Hospital; seed '5-10 Pushkar Icon Above croma' same building/pin, already in dataset",
+      "merged_into": "harmony"
+    },
+    {
+      "seed_id": "chss-row-61",
+      "address": "201, 2nd floor, MEDICO HOUSE, Sangath IPL, Near Visat Circle, Visat Gandhinagar Highway, Sabarmati, Ahmedabad",
+      "name": "Chandkheda Dental Clinic and Implant Center",
+      "confidence": "high",
+      "evidence": "MCA/ZaubaCorp: CHANDKHEDA DENTAL CLINIC AND IMPLANT CENTER LLP registered at '201, MEDICO HOUSE, Visat Gandhinagar Highway, Sabarmati 380005' — exact unit match",
+      "merged_into": null
+    }
+  ],
+  "unidentified": [
+    {
+      "seed_id": "chss-row-185",
+      "address": "8/9, Narayan Chambers, Nehru Bridge, Ashram Road, Ahmedabad",
+      "confidence": "unidentified",
+      "reason": "8/9 Narayan Chambers: unit 8 = Gupta Clinic (Dr M N Gupta / Dr Bhargavi Gupta), unit 10 = Dr Puransingh Thakur — 8/9 span ambiguous"
+    },
+    {
+      "seed_id": "chss-row-292",
+      "address": "Opp. Sardar Patel Stadium, Navrangpura, Ahmedabad",
+      "confidence": "unidentified",
+      "reason": "Opp Sardar Patel Stadium Navrangpura: generic landmark, multiple clinics (Shailya, Suryam, dentists) — no unit"
+    },
+    {
+      "seed_id": "chss-row-57",
+      "address": "1st Floor, Ellisbridge Shopping Centre, Opp. Town Hall, Ahmedabad",
+      "confidence": "unidentified",
+      "reason": "1st Floor Ellisbridge Shopping Centre Opp Town Hall: no unit; Manseta ENT (125, 1st Fl) and Dumra (110-112, 1st Fl) both fit"
+    },
+    {
+      "seed_id": "chss-row-64",
+      "address": "16/A Line 11, Sector-6, Satyagrah Chavni, B/h. Satellite Police Station, Jodhpur, Ahmedabad",
+      "confidence": "unidentified",
+      "reason": "16/A Line 11 Sector-6 Satyagrah Chavni: residential address, no web match"
+    },
+    {
+      "seed_id": "chss-row-69",
+      "address": "Shop No. 11 & 12, First Floor, Swagat Status-1, New C.G. Road, Chandkheda, Ahmedabad",
+      "confidence": "unidentified",
+      "reason": "Shop 11-12, 1st Floor Swagat Status-1 Chandkheda: building has Aaravya (3rd Fl) and Shree Maternity (4th Fl); no 1st-floor shop 11-12 match"
+    },
+    {
+      "seed_id": "chss-row-356",
+      "address": "C – 5, Shopping Centre, Sector 21, Gandhinagar",
+      "confidence": "unidentified",
+      "reason": "C-5 Shopping Centre Sector 21 Gandhinagar: no match (District Shopping Centre, many units)"
+    }
+  ],
+  "union_total": 1267,
+  "name_missing_remaining": 6
+}

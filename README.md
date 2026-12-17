@@ -68,3 +68,11 @@ scrape deferred, see `data/raw/pmjay/SOURCE.md`. Rebuild union: restore base the
 `python3 scripts/build_union.py`. See `data/processed/union-report.json`.
 
 IPR CHSS list imported 2026-12-17: union now **1,270 facilities** (CHSS 1,018, multi-scheme 53), **193 seed names recovered** (11 name-missing remain), 124 new facilities, landlines on 385. Direct ipr.res.in fetch blocked from VM; extracted via crawler text. See `data/processed/ipr-import-report.json`, `scripts/import_ipr_chss.py`.
+
+Manual identification 2026-12-17 of last 11 name-missing seed rows:
+5 identified high-confidence (PHC Hearing Health Care, Chandkheda Dental
+Clinic; duplicates merged: Jayprakash Vyas, Infocus Diagnostics 45/B,
+Harmony Hospital), 6 left unidentified (ambiguous unit/landmark).
+Union now **1,267 facilities**, 6 name-missing remain.
+See `data/processed/manual-identify-report.json`,
+`scripts/manual_identify_seed.py`.
