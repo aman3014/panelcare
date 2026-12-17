@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Panelcare — empanelled doctors & hospitals near you</title>
-<meta name="description" content="Map-first directory of empanelled doctors and hospitals across CHSS, CGHS, ECHS, PM-JAY and ESIC.">
+<title>Panelcare — CHSS doctors & hospitals</title>
+<meta name="description" content="CHSS empanelled doctors and hospitals — Ahmedabad, Gandhinagar and other CHSS stations. Confirm empanelment before treatment.">
 <link rel="stylesheet" href="vendor/leaflet.css">
 <link rel="stylesheet" href="vendor/MarkerCluster.css">
 <link rel="stylesheet" href="vendor/MarkerCluster.Default.css">
@@ -10,7 +10,6 @@
 :root{
  --ink:#14231d;--mut:#5d6f66;--acc:#0b6e4f;--acc2:#0a5c42;--line:rgba(20,35,29,.12);
  --glass:rgba(255,255,255,.94);--shadow:0 10px 34px rgba(10,40,28,.22);--r:18px;
- --chss:#0b6e4f;--cghs:#1d5fae;--echs:#7a4fa3;--pmjay:#c2610a;--esic:#b03a5b;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
@@ -43,15 +42,15 @@ button,select,input{font:inherit}
 .chip small{font-weight:500;color:var(--mut);margin-left:3px}
 .chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .chip.on small{color:rgba(255,255,255,.85)}
-.chip[data-s="cghs"].on{background:var(--cghs);border-color:var(--cghs)}
-.chip[data-s="echs"].on{background:var(--echs);border-color:var(--echs)}
-.chip[data-s="pmjay"].on{background:var(--pmjay);border-color:var(--pmjay)}
-.chip[data-s="esic"].on{background:var(--esic);border-color:var(--esic)}
 .spec-label{display:flex;align-items:center;gap:8px;margin:8px 4px 0;color:var(--mut);font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
 .spec-label::after{content:"";flex:1;height:1px;background:var(--line)}
 #specChips .chip{font-size:13.5px;padding:6px 12px;background:#f2f7f4}
 #specChips .chip.on{background:#e07b24;border-color:#e07b24}
 .filters{display:flex;gap:7px;margin-top:10px}
+.ghost{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:9px 12px;font-weight:700;cursor:pointer;font-size:14px}
+.legend{margin:8px 4px 0;color:var(--mut);font-size:12.5px}.lg{display:inline-flex;width:18px;height:18px;border-radius:50%;color:#fff;font-size:10px;font-weight:800;align-items:center;justify-content:center;vertical-align:-4px}
+.rs{background:#fff3e0;border:1px solid #e0a458;color:#7a4a08;border-radius:10px;padding:7px 10px;font-size:13.5px;font-weight:700;margin:7px 0 0}
+.warn{background:#fdecec;border:1px solid #e08a8a;color:#7a1f1f;border-radius:10px;padding:7px 10px;font-size:13px;margin:7px 0 0}
 .filters select{flex:1;min-width:0;padding:9px 8px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:14px;color:var(--ink)}
 #nearBtn{flex:none;border:none;background:var(--acc);color:#fff;border-radius:12px;padding:9px 14px;font-weight:700;cursor:pointer;font-size:14px}
 #nearBtn:active{background:var(--acc2)}
@@ -73,14 +72,12 @@ button,select,input{font:inherit}
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 15px;margin:9px 0;cursor:pointer}
 .card:active{border-color:var(--acc)}
 .card.sel{border-color:var(--acc);box-shadow:0 0 0 2px rgba(11,110,79,.25)}
-.card h2{margin:0 0 5px;font-size:16.5px;line-height:1.3;letter-spacing:-.01em}
+.card h2{margin:0 0 5px;font-size:17.5px;line-height:1.3;letter-spacing:-.01em}
 .meta{color:var(--mut);font-size:13px}
 .badge{display:inline-block;color:#fff;border-radius:6px;padding:1px 7px;font-size:11px;font-weight:800;letter-spacing:.04em;margin:0 5px 4px 0;vertical-align:1px}
-.b-chss{background:var(--chss)}.b-cghs{background:var(--cghs)}.b-echs{background:var(--echs)}
-.b-pmjay{background:var(--pmjay)}.b-esic{background:var(--esic)}
 .dist{font-weight:800;color:var(--acc2)}
 .spec{color:#43564c;font-size:13.5px;margin:5px 0 0}
-.addr{color:var(--mut);font-size:13.5px;margin:5px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.addr{color:var(--mut);font-size:14.5px;margin:5px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #more{width:100%;padding:13px;margin:6px 0 2px;border:1.5px solid var(--line);border-radius:14px;background:#fff;font-weight:700;cursor:pointer}
 .empty{text-align:center;color:var(--mut);padding:34px 18px}
 .empty b{color:var(--ink);display:block;font-size:17px;margin-bottom:5px}
@@ -107,11 +104,13 @@ button,select,input{font:inherit}
 .pin{width:26px;height:26px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);
  border:2.5px solid #fff;box-shadow:0 3px 9px rgba(10,40,28,.4);display:flex;align-items:center;justify-content:center}
 .pin i{transform:rotate(45deg);color:#fff;font:800 11px/1 system-ui;font-style:normal}
+.pin.approx{opacity:.75;border-style:dashed}
+.card:focus-visible,.chip:focus-visible,button:focus-visible{outline:3px solid #e07b24;outline-offset:2px}
 .pin.sel{width:34px;height:34px;border-color:#14231d;z-index:1000}
 .marker-cluster{background:rgba(11,110,79,.28)!important}
 .marker-cluster div{background:var(--acc)!important;color:#fff!important;font:700 13px system-ui!important}
 .me-dot{width:18px;height:18px;border-radius:50%;background:#1d6fe0;border:3.5px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.4)}
-#toast{position:absolute;z-index:1200;left:50%;transform:translateX(-50%);bottom:82px;
+#toast{position:fixed;z-index:1300;left:50%;transform:translateX(-50%);bottom:82px;
  background:#14231d;color:#fff;border-radius:999px;padding:9px 17px;font-size:14px;box-shadow:var(--shadow);
  opacity:0;pointer-events:none;transition:opacity .25s;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
 #toast.show{opacity:1}
@@ -137,19 +136,20 @@ button,select,input{font:inherit}
  #toast{bottom:26px}
  .leaflet-control-zoom{margin-top:16px!important;margin-right:16px!important}
 }
+.sr{position:absolute;left:-9999px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <div id="map" aria-label="Map of empanelled facilities"></div>
 
 <header class="top" id="topPanel">
  <div class="brand"><div class="logo">Panel<span>care</span></div>
-  <p>Empanelled doctors &amp; hospitals on your card</p></div>
+  <p>CHSS doctors &amp; hospitals · confirm before treatment</p></div>
  <div class="search">
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-  <input id="q" type="search" autocomplete="off" placeholder="Search doctor, hospital, area… try “heart”">
+  <label class="sr" for="q">Search CHSS facilities</label><input id="q" enterkeyhint="search" type="search" autocomplete="off" placeholder="Search doctor, hospital, area… try “heart”">
   <button id="clearQ" aria-label="Clear search">✕</button>
  </div>
- <nav class="chips" id="schemeChips" aria-label="Filter by scheme"></nav>
- <div class="spec-label">Specialisation</div>
+ <div class="spec-label">Popular specialisations</div>
  <nav class="chips" id="specChips" aria-label="Filter by specialisation"></nav>
  <div class="filters">
   <select id="city" aria-label="City"><option value="">All cities</option></select>
@@ -159,6 +159,8 @@ button,select,input{font:inherit}
   <select id="specSel" aria-label="All specialisations"><option value="">All specialisations</option></select>
   <button id="nearBtn">◎ Near me</button>
  </div>
+ <div class="filters"><select id="sort" aria-label="Sort"><option value="">Sort: best match</option><option value="name">Name A–Z</option><option value="near">Nearest (needs location)</option></select><button id="clearAll" class="ghost">Clear all</button><button id="resetView" class="ghost">Reset map</button></div>
+ <p class="legend"><b>CHSS · Dec 2026 · Confirm empanelment before treatment.</b><br><span class="lg" style="background:#7a1f2b">H</span> Hospital <span class="lg" style="background:#0b6e4f">+</span> Clinic/doctor <span class="lg" style="background:#1d5fae">L</span> Lab <span class="lg" style="background:#c2610a">Rx</span> Pharmacy · CHSS only</p>
 </header>
 
 <section class="sheet" id="sheet" aria-label="Results list">
@@ -177,21 +179,19 @@ button,select,input{font:inherit}
 <script src="vendor/leaflet.markercluster.js"></script>
 <script>
 "use strict";
-let DATA=[],scheme="",spec="",shown=50,me=null,selected=null,markers=new Map(),userMarker=null,fitTimer=null;
+let DATA=[],spec="",shown=50,me=null,selected=null,markers=new Map(),userMarker=null,deb=null;
 const $=id=>document.getElementById(id);
-const SCH={chss:"CHSS",cghs:"CGHS",echs:"ECHS",pmjay:"PM-JAY",esic:"ESIC"};
-const SCHCOL={chss:"#0b6e4f",cghs:"#1d5fae",echs:"#7a4fa3",pmjay:"#c2610a",esic:"#b03a5b"};
-const TYPE={hospital:"Hospital",clinic:"Clinic / doctor",lab:"Lab",pharmacy:"Pharmacy",doctor:"Doctor"};
-
-/* Canonical specialisations: raw lists use 330 spellings; map to clean categories. */
+const TYPE={hospital:"Hospital",clinic:"Clinic / doctor",lab:"Lab",pharmacy:"Pharmacy"};
+const TYPECOL={hospital:"#7a1f2b",clinic:"#0b6e4f",lab:"#1d5fae",pharmacy:"#c2610a"};
 const SPEC_RULES=[
- ["Cardiology",/cardio|\bheart\b/],["Orthopaedics",/orthop|bone|joint replacement/],
+ ["Cardiology",/cardio|\bheart\b|hruday/],["Orthopaedics",/orthop|bone|joint replacement/],
  ["General Medicine",/general medicine|physician|internal medicine/],
  ["General Surgery",/general surgery|general procedure|abdomen|gi surgery/],
  ["Urology",/urolog/],["Paediatrics",/paediatr|pediatr|child specialist|neo-?natal|neonat/],
  ["Gynaecology & Obstetrics",/gyn|obstet|maternity/],["ENT",/otorhinolaryng|\bent\b|\bear\b|\bnose\b|throat/],
  ["Ophthalmology (Eye)",/ophthalm|\beye\b/],["Dentistry",/\bdent|oral and maxillofacial/],
- ["Neurology & Neurosurgery",/neuro/],["Oncology (Cancer)",/oncolog|cancer|chemotherap|radiation/],
+ ["Neurology",/neurolog(?!.*surg)|neuro physician/],["Neurosurgery",/neurosurg|neuro-?surgery|neuro surgeon/],
+ ["Oncology (Cancer)",/oncolog|cancer|chemotherap|radiation/],
  ["Pathology & Lab",/patholog|laborator|diagnostic|blood bank/],
  ["Radiology & Imaging",/radiolog|sonolog|imaging|x-?ray/],
  ["Physiotherapy",/physiotherap/],["Dermatology (Skin)",/dermat|skin/],
@@ -204,178 +204,248 @@ const SPEC_RULES=[
  ["General Physician (AMO)",/amo|allopathy|general practitioner|\bgp\b/],
  ["Pharmacy",/chemist|pharmacy|medical store/],["Health Check-up",/health check/],
 ];
-const SYN={heart:"cardiology",kidney:"nephrology urology",liver:"gastroenterology",lung:"pulmonology",
- lungs:"pulmonology",eye:"ophthalmology",eyes:"ophthalmology",teeth:"dentistry dental",tooth:"dentistry",
- bone:"orthopaedics",bones:"orthopaedics",child:"paediatrics",children:"paediatrics",baby:"paediatrics",
- women:"gynaecology",skin:"dermatology",brain:"neurology",cancer:"oncology",stomach:"gastroenterology",
- blood:"pathology",xray:"radiology","x-ray":"radiology",scan:"radiology",physio:"physiotherapy"};
-
+const SYN={heart:["cardiology"],cardiologist:["cardiology"],kidney:["nephrology","urology"],liver:["gastroenterology"],
+ lung:["pulmonology"],lungs:["pulmonology"],eye:["ophthalmology"],eyes:["ophthalmology"],
+ teeth:["dentistry","dental"],tooth:["dentistry"],bone:["orthopaedics"],bones:["orthopaedics"],
+ child:["paediatrics"],children:["paediatrics"],baby:["paediatrics"],women:["gynaecology"],
+ skin:["dermatology"],brain:["neurology","neurosurgery"],cancer:["oncology"],stomach:["gastroenterology"],
+ blood:["pathology"],xray:["radiology"],"x-ray":["radiology"],scan:["radiology"],physio:["physiotherapy"],
+ chemist:["pharmacy"],medicine:["pharmacy"]};
 function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function distKm(a,b,c,d){const R=6371,p=Math.PI/180,x=(c-a)*p,y=(d-b)*p;
  const h=Math.sin(x/2)**2+Math.cos(a*p)*Math.cos(c*p)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
-function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");
- clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600)}
+function toast(msg,ms=4200){const t=$("toast");t.textContent=msg;t.classList.add("show");
+ clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),ms)}
 function cleanSpec(s){return s.replace(/^\s*\(?[ivx]+\.?\)?\s*/i,"").replace(/\s*:\s*$/,"").trim()}
 const JUNK=/^(private|public|zonal|recognised|recognized|government) hospitals?|facility=|unspecified|consultation$|ward charges|implants$|hospitals?$/i;
 function displaySpecs(f){const seen=new Set(),out=[];
- for(const raw of f.sp){const s=cleanSpec(raw);const k=s.toLowerCase();
+ for(const raw of f.sp){const s=cleanSpec(raw),k=s.toLowerCase();
   if(!s||seen.has(k)||JUNK.test(s))continue;seen.add(k);out.push(s)}return out}
+function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;const d=[...Array(b.length+1).keys()];
+ for(let i=1;i<=a.length;i++){let prev=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];
+  d[j]=Math.min(d[j]+1,d[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));prev=t}}return d[b.length]}
 
-/* ---------------- map ---------------- */
 const map=L.map("map",{zoomControl:false,attributionControl:false}).setView([23.03,72.56],12);
 L.control.zoom({position:"topright"}).addTo(map);
 L.control.attribution({position:"topright",prefix:false}).addTo(map);
-L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{
- maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,
+ attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
 const cluster=L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:55,chunkedLoading:true});
 map.addLayer(cluster);
-function pinIcon(f,sel){const c=SCHCOL[f.s[0]]||"#0b6e4f";
- const letter={hospital:"H",clinic:"+",lab:"L",pharmacy:"Rx",doctor:"+"}[f.t]||"+";
+function pinIcon(f,sel){const c=TYPECOL[f.t]||"#0b6e4f";
+ const letter={hospital:"H",clinic:"+",lab:"L",pharmacy:"Rx"}[f.t]||"+";
  return L.divIcon({className:"",iconSize:sel?[34,34]:[26,26],iconAnchor:sel?[17,32]:[13,24],
-  html:`<div class="pin${sel?" sel":""}" style="background:${c}"><i>${letter}</i></div>`})}
+  html:`<div class="pin${sel?" sel":""}${f.ml!=="exact"?" approx":""}" style="background:${c}"><i>${letter}</i></div>`})}
 
-/* ---------------- filtering ---------------- */
+function queryTerms(){
+ let q=$("q").value.toLowerCase().replace(/(\d{3})\s(\d{3})/g,"$1$2");
+ return q.split(/\s+/).filter(Boolean);
+}
+function termMatch(f,t){
+ if(f._h.includes(t))return true;
+ if(SYN[t]&&SYN[t].some(s=>f._spec.join(" ").toLowerCase().includes(s)))return true;
+ if(SYN[t]&&f.ms)return true; /* multispeciality hospital may cover it — labelled in card */
+ if(t.length>=5)return f._tokens.some(w=>w.length>=5&&lev(t,w)<=1);
+ return false;
+}
+function baseFilter(except){
+ const city=$("city").value,type=$("type").value,terms=queryTerms();
+ return DATA.filter(f=>(except==="spec"||!spec||f._spec.includes(spec)||(f.ms&&spec!=="Pharmacy"))
+  &&(except==="city"||!city||f.city===city)
+  &&(except==="type"||!type||f.t===type)
+  &&terms.every(t=>termMatch(f,t)));
+}
 function results(){
- const terms=$("q").value.toLowerCase().split(/\s+/).filter(Boolean)
-  .flatMap(t=>[t,...(SYN[t]?SYN[t].split(" "):[])]);
- const city=$("city").value,type=$("type").value;
- let r=DATA.filter(f=>(!scheme||f.s.includes(scheme))&&(!spec||f._spec.includes(spec))
-  &&(!city||f.city===city)&&(!type||f.t===type)
-  &&terms.every(t=>f._h.includes(t)));
- if(me)r.sort((a,b)=>(a._d??1e9)-(b._d??1e9)||a.n.localeCompare(b.n));
- else if(terms.length)r.sort((a,b)=>b._score(terms)-a._score(terms)||a.n.localeCompare(b.n));
- else r.sort((a,b)=>(a.city==="Ahmedabad"?0:1)-(b.city==="Ahmedabad"?0:1)
-  ||(b.s.length-a.s.length)||((a.t==="hospital")-(b.t==="hospital"))*-1||a.n.localeCompare(b.n));
+ let r=baseFilter();
+ const terms=queryTerms(),sort=$("sort").value;
+ if(sort==="name")r.sort((a,b)=>a.n.localeCompare(b.n));
+ else if(me&&(sort==="near"||!terms.length))r.sort((a,b)=>(a._d??1e9)-(b._d??1e9)||a.n.localeCompare(b.n));
+ else if(terms.length)r.sort((a,b)=>b._score(terms)-a._score(terms)||(b.ms||0)-(a.ms||0)||a.n.localeCompare(b.n));
+ else r.sort((a,b)=>((b.t==="hospital")-(a.t==="hospital"))||a.n.localeCompare(b.n));
  return r;
 }
-function mapsUrl(f){const q=f.lat?f.lat+","+f.lng:f.n+" "+(f.addr||"")+" "+(f.city||"");
+function mapsUrl(f){const q=(f.lat&&f.ml==="exact")?f.lat+","+f.lng
+  :f.n.replace(/\(.*?\)/g,"")+" "+(f.addr||"")+" "+(f.city||"");
  return "https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(q)}
-function badges(f){return f.s.map(s=>`<span class="badge b-${s}">${SCH[s]||esc(s)}</span>`).join("")}
-function metaLine(f){return [TYPE[f.t]||f.t,f.area,f.city,(f.ml==="area"||f.ml==="street"||f.ml==="sector"||f.ml==="city")?"approx. pin":null].filter(Boolean).map(esc).join(" · ")
+function metaLine(f){const approx=f.ml==="unverified"?"⚠ pin unverified"
+  :(f.ml&&f.ml!=="exact")?"approx. pin":null;
+ return [TYPE[f.t]||f.t,f.area,f.city,approx,f.ms?"multispeciality":null,f.yr?"CHSS list "+f.yr:null].filter(Boolean).map(esc).join(" · ")
  +(f._d!=null?` · <span class="dist">${f._d<1?Math.round(f._d*1000)+" m":f._d.toFixed(1)+" km"}</span>`:"")
  +(f.lat?"":" · no map pin")}
-
-function render(fit=true){
- const r=results(),onMap=r.filter(f=>f.lat&&f.lng);
- $("count").textContent=r.length.toLocaleString()+" facilit"+(r.length===1?"y":"ies");
- $("countSub").textContent=(me?"nearest first · ":"")+onMap.length.toLocaleString()+" on map"
-  +(spec?" · "+spec:"")+(scheme?" · "+SCH[scheme]:"");
- /* markers */
+function syncURL(){
+ const p=new URLSearchParams();
+ if($("q").value)p.set("q",$("q").value);
+ if($("city").value)p.set("city",$("city").value);
+ if($("type").value)p.set("type",$("type").value);
+ if(spec)p.set("spec",spec);
+ if(selected)p.set("f",selected.id);
+ history.replaceState(null,"",location.pathname+(p.toString()?"?"+p:""));
+}
+function facetCounts(){
+ /* city counts within current spec/type/search; type within city/spec; spec within city/type */
+ const byCity={},byType={},bySpec={};
+ baseFilter("city").forEach(f=>byCity[f.city]=(byCity[f.city]||0)+1);
+ baseFilter("type").forEach(f=>byType[f.t]=(byType[f.t]||0)+1);
+ baseFilter("spec").forEach(f=>f._spec.forEach(s=>bySpec[s]=(bySpec[s]||0)+1));
+ const city=$("city").value,type=$("type").value;
+ $("city").innerHTML=`<option value="">All cities (${baseFilter("city").length})</option>`+
+  [...new Set(DATA.map(f=>f.city).filter(Boolean))].sort((a,b)=>
+   a==="Ahmedabad"?-1:b==="Ahmedabad"?1:a.localeCompare(b))
+   .map(c=>`<option value="${esc(c)}"${c===city?" selected":""}>${esc(c)} (${byCity[c]||0})</option>`).join("");
+ $("type").innerHTML=`<option value="">All types</option>`+
+  Object.entries(TYPE).map(([v,l])=>`<option value="${v}"${v===type?" selected":""}>${l} (${byType[v]||0})</option>`).join("");
+ const sorted=Object.entries(bySpec).sort((a,b)=>b[1]-a[1]);
+ $("specSel").innerHTML=`<option value="">All specialisations</option>`+
+  sorted.map(([s,n])=>`<option value="${esc(s)}"${s===spec?" selected":""}>${esc(s)} (${n})</option>`).join("");
+ chipRow($("specChips"),sorted.slice(0,14).map(([s,n])=>[s,s.replace(/ \(.*\)/,""),n]),spec,
+  v=>{spec=v;shown=50;render(true)});
+}
+function chipRow(el,items,current,onPick){
+ el.innerHTML=items.map(([v,label,n])=>
+  `<button class="chip${v===current?" on":""}" aria-pressed="${v===current}" data-v="${esc(v)}">${esc(label)}<small>${n}</small></button>`).join("");
+ el.querySelectorAll(".chip").forEach(b=>b.onclick=()=>onPick(b.dataset.v===current?"":b.dataset.v));
+}
+function fitMap(onMap){
+ if(!onMap.length)return;
+ map.invalidateSize();
+ const mob=window.innerWidth<900;
+ const padTL=[12,mob?$("topPanel").offsetHeight+22:16];
+ const padBR=[12,mob?$("sheet").offsetHeight+16:16];
+ const b=L.latLngBounds(onMap.map(f=>[f.lat,f.lng]));
+ /* never strand user at all-India: if spread huge, stay on selected city / Ahmedabad */
+ if(b.getNorth()-b.getSouth()>2.5||b.getEast()-b.getWest()>2.5){
+   const city=$("city").value||"Ahmedabad";
+   const local=onMap.filter(f=>f.city===city);
+   if(local.length){map.fitBounds(L.latLngBounds(local.map(f=>[f.lat,f.lng])).pad(0.05),
+     {maxZoom:13,paddingTopLeft:padTL,paddingBottomRight:padBR});return}
+ }
+ if(onMap.length===1)map.setView([onMap[0].lat,onMap[0].lng],15);
+ else map.fitBounds(b.pad(0.04),{maxZoom:14,paddingTopLeft:padTL,paddingBottomRight:padBR});
+}
+function render(fit=false){
+ const r=results();
+ if(selected&&!r.includes(selected)){selected=null;$("detail").classList.remove("open")}
+ const onMap=r.filter(f=>f.lat&&f.lng);
+ const city=$("city").value,type=$("type").value;
+ $("count").textContent=r.length.toLocaleString()+" CHSS facilit"+(r.length===1?"y":"ies");
+ $("countSub").textContent=[me?"nearest first":null,onMap.length+" on map",city||"all cities",
+  type?TYPE[type]:null,spec||null,$("q").value?`“${$("q").value}”`:null].filter(Boolean).join(" · ");
  cluster.clearLayers();markers.clear();
  for(const f of onMap){const m=L.marker([f.lat,f.lng],{icon:pinIcon(f,f===selected),title:f.n});
   m.on("click",()=>select(f,false));markers.set(f,m);cluster.addLayer(m)}
- if(fit&&onMap.length){clearTimeout(fitTimer);fitTimer=setTimeout(()=>{
-   map.invalidateSize();
-   const mob=window.innerWidth<900;
-   const padTL=[12,mob?$("topPanel").offsetHeight+22:16];
-   const padBR=[12,mob?$("sheet").offsetHeight+16:16];
-   let pts=onMap;
-   if(!window._fitted){window._fitted=true;
-     const local=onMap.filter(f=>["Ahmedabad","Gandhinagar"].includes(f.city));
-     if(local.length>20)pts=local;}
-   if(pts.length===1)map.setView([pts[0].lat,pts[0].lng],15);
-   else map.fitBounds(L.latLngBounds(pts.map(f=>[f.lat,f.lng])).pad(0.04),
-     {maxZoom:14,paddingTopLeft:padTL,paddingBottomRight:padBR});
-  },250)}
- /* list */
+ if(fit)fitMap(onMap);
+ $("list").scrollTop=0;
  $("list").innerHTML=(r.length?r.slice(0,shown).map(f=>{
-  const sp=f._spec.slice(0,3).join(" · ");
-  return `<article class="card${f===selected?" sel":""}" data-i="${f._i}" tabindex="0">
-   <h2>${esc(f.n)}</h2><div>${badges(f)}<span class="meta">${metaLine(f)}</span></div>
+  const sp=f._spec.slice(0,3).join(" · ")+(f._spec.length>3?` +${f._spec.length-3} more`:"");
+  return `<article class="card${f===selected?" sel":""}" data-i="${f._i}" tabindex="0" role="button" aria-label="${esc(f.n)}">
+   <h2>${esc(f.n)}</h2><div class="meta">${metaLine(f)}</div>
+   ${f.rs?`<p class="rs">CHSS: ${esc(f.rs.join("; "))}</p>`:""}
+   ${f.warn?`<p class="warn">⚠ ${esc(f.warn)}</p>`:""}
    ${sp?`<p class="spec">${esc(sp)}</p>`:""}<p class="addr">${esc(f.addr)}</p></article>`}).join("")
-  + (r.length>shown?`<button id="more">Show more (${(r.length-shown).toLocaleString()} more)</button>`:"")
-  :`<div class="empty"><b>No matches</b>Try fewer words, or clear a filter above.</div>`)
-  +`<p class="foot">Public empanelled lists, Dec 2026 · ${DATA.length.toLocaleString()} facilities.<br>Confirm empanelment with the facility before treatment.</p>`;
+  +(r.length>shown?`<button id="more">Show more (${(r.length-shown).toLocaleString()} more)</button>`:"")
+  :`<div class="empty"><b>No matches</b>Try fewer words, check spelling, or tap Clear all.</div><button id="more" onclick="document.getElementById('clearAll').click()">Clear all filters</button>`)
+  +`<p class="foot">CHSS public lists (SAC Ansh, IPR, SAC station lists), Dec 2026 · ${DATA.length.toLocaleString()} facilities.<br>
+    Confirm CHSS empanelment &amp; referral/AMO rules before treatment. Pins marked approx./unverified may be off — check address.</p>`;
  document.querySelectorAll(".card").forEach(c=>{
   const open=()=>select(DATA[+c.dataset.i],true);
   c.addEventListener("click",open);
-  c.addEventListener("keydown",e=>{if(e.key==="Enter")open()})});
+  c.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}})});
  const more=$("more");if(more)more.onclick=()=>{shown+=60;render(false)};
+ facetCounts();syncURL();syncTopH();
 }
 function select(f,pan){
+ if(selected&&markers.get(selected))markers.get(selected).setIcon(pinIcon(selected,false));
  selected=f;
  document.querySelectorAll(".card").forEach(c=>c.classList.toggle("sel",+c.dataset.i===f._i));
+ const selCard=document.querySelector(".card.sel");
+ if(selCard)selCard.scrollIntoView({block:"nearest"});
  const m=markers.get(f);
- if(m){m.setIcon(pinIcon(f,true));if(pan)cluster.zoomToShowLayer(m,()=>map.setView([f.lat,f.lng],Math.max(map.getZoom(),14)))}
- else if(pan)toast("No map pin for this facility — use Directions");
- const orig=displaySpecs(f),tm=typeof f.tm==="string"?f.tm:(f.tm?Object.values(f.tm).join(" · "):"");
+ if(m){m.setIcon(pinIcon(f,true));
+  if(pan)cluster.zoomToShowLayer(m,()=>map.setView([f.lat,f.lng],Math.max(map.getZoom(),14)))}
+ else if(pan)toast("No map pin — use Directions (address search)");
+ const orig=displaySpecs(f);
  $("detail").innerHTML=`<button class="close" aria-label="Close">✕</button>
-  <h2>${esc(f.n)}</h2><div>${badges(f)}<span class="meta">${metaLine(f)}</span></div>
+  <h2>${esc(f.n)}</h2><div class="meta">${metaLine(f)}</div>
+  ${f.rs?`<p class="rs">CHSS restriction: ${esc(f.rs.join("; "))}</p>`:""}
+  ${f.warn?`<p class="warn">⚠ ${esc(f.warn)}</p>`:""}
+  ${f.ml==="unverified"?`<p class="warn">⚠ Map pin unverified — trust the address, not the pin.</p>`:""}
   ${f._spec.length?`<div class="canon">${f._spec.map(s=>`<span>${esc(s)}</span>`).join("")}</div>`:""}
   <p class="full-addr">${esc(f.addr)}${f.pin?" — "+esc(f.pin):""}</p>
-  ${tm?`<p class="tm">🕐 ${esc(tm)}</p>`:""}
-  ${orig.length?`<p class="orig">Listed as: ${esc(orig.slice(0,14).join(" · "))}${orig.length>14?" …":""}</p>`:""}
-  <div class="actions">${f.ph.length?`<a class="call" href="tel:${esc(f.ph[0])}">📞 ${esc(f.ph[0])}</a>`:""}
-  <a class="dir" target="_blank" rel="noopener" href="${mapsUrl(f)}">Directions ↗</a></div>`;
+  ${f.tm?`<p class="tm">🕐 ${esc(f.tm)}</p>`:""}
+  ${orig.length?`<p class="orig">Listed as: ${esc(orig.join(" · "))}</p>`:""}
+  <p class="tm">Confirm CHSS empanelment before treatment.</p><div class="actions">${f.ph.length?f.ph.map(ph=>`<a class="call" href="tel:${esc(ph)}">📞 ${esc(ph)}</a>`).join(""):`<span class="call" style="flex:1;text-align:center;padding:12px 8px">No phone in list</span>`}
+  <a class="dir" target="_blank" rel="noopener" href="${mapsUrl(f)}">Directions ↗</a>
+  <a class="call" href="#" id="shareBtn">Copy link</a></div>`;
  $("detail").classList.add("open");
  $("detail").querySelector(".close").onclick=closeDetail;
- if(window.innerWidth<900)$("sheet").classList.add("min"),$("toggleSheet").textContent="List";
+ $("shareBtn").onclick=e=>{e.preventDefault();syncURL();
+   navigator.clipboard?.writeText(location.href).then(()=>toast("Link copied"),()=>toast(location.href,6000))};
+ syncURL();
+ if(window.innerWidth<900){$("sheet").classList.add("min");$("toggleSheet").textContent="List"}
 }
 function closeDetail(){selected=null;$("detail").classList.remove("open");
  document.querySelectorAll(".card.sel").forEach(c=>c.classList.remove("sel"));
- markers.forEach((m,f)=>m.setIcon(pinIcon(f,false)));
- if(window.innerWidth<900)$("sheet").classList.remove("min"),$("toggleSheet").textContent="Expand"}
+ markers.forEach((m,f)=>m.setIcon(pinIcon(f,false)));syncURL();
+ if(window.innerWidth<900){$("sheet").classList.remove("min");$("toggleSheet").textContent="Expand"}}
 map.on("click",()=>{if(selected)closeDetail()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDetail()});
 
-/* ---------------- controls ---------------- */
-function chipRow(el,items,current,onPick){
- el.innerHTML=items.map(([v,label,n])=>
-  `<button class="chip${v===current?" on":""}" data-v="${esc(v)}">${esc(label)}<small>${n.toLocaleString()}</small></button>`).join("");
- el.querySelectorAll(".chip").forEach(b=>b.onclick=()=>onPick(b.dataset.v===current?"":b.dataset.v));
-}
-function buildChips(){
- const sc={};DATA.forEach(f=>f.s.forEach(s=>sc[s]=(sc[s]||0)+1));
- chipRow($("schemeChips"),[["","All schemes",DATA.length],
-  ...Object.keys(SCH).filter(s=>sc[s]).map(s=>[s,SCH[s],sc[s]])],scheme,
-  v=>{scheme=v;shown=50;buildChips();render()});
- $("schemeChips").querySelectorAll(".chip").forEach(c=>c.dataset.s=c.dataset.v);
- const pc={};DATA.forEach(f=>f._spec.forEach(s=>pc[s]=(pc[s]||0)+1));
- const sorted=Object.entries(pc).sort((a,b)=>b[1]-a[1]);
- chipRow($("specChips"),sorted.slice(0,14).map(([s,n])=>[s,s,n]),spec,
-  v=>{spec=v;$("specSel").value=v;shown=50;buildChips();render()});
- $("specSel").innerHTML=`<option value="">All specialisations (${sorted.length})</option>`
-  +sorted.map(([s,n])=>`<option value="${esc(s)}"${s===spec?" selected":""}>${esc(s)} (${n})</option>`).join("");
-}
 function syncTopH(){document.documentElement.style.setProperty("--topH",$("topPanel").offsetHeight+"px")}
-$("q").addEventListener("input",()=>{shown=50;$("clearQ").style.display=$("q").value?"block":"none";render()});
-$("clearQ").onclick=()=>{$("q").value="";$("clearQ").style.display="none";shown=50;render();$("q").focus()};
-["city","type"].forEach(id=>$(id).addEventListener("change",()=>{shown=50;render()}));
-$("specSel").addEventListener("change",e=>{spec=e.target.value;shown=50;buildChips();render()});
+$("q").addEventListener("input",()=>{
+ $("clearQ").style.display=$("q").value?"block":"none";
+ clearTimeout(deb);deb=setTimeout(()=>{shown=50;render(false)},280)});
+$("clearQ").onclick=()=>{$("q").value="";$("clearQ").style.display="none";shown=50;render(true);$("q").focus()};
+["city","type","sort"].forEach(id=>$(id).addEventListener("change",()=>{shown=50;render(true)}));
+$("specSel").addEventListener("change",e=>{spec=e.target.value;shown=50;render(true)});
+$("clearAll").onclick=()=>{$("q").value="";$("clearQ").style.display="none";spec="";
+ $("city").value="Ahmedabad";$("type").value="";$("sort").value="";shown=50;closeDetail();render(true)};
+$("resetView").onclick=()=>{closeDetail();render(true)};
 $("toggleSheet").onclick=e=>{e.stopPropagation();const s=$("sheet");
  const exp=!s.classList.contains("expanded");
  s.classList.toggle("expanded",exp);s.classList.remove("min");
  e.target.textContent=exp?"Map":"Expand";setTimeout(()=>map.invalidateSize(),300)};
-$("handle").addEventListener("click",()=>{if(window.innerWidth<900)$("toggleSheet").click()});
+$("handle").addEventListener("click",e=>{if(window.innerWidth<900&&e.target.id!=="toggleSheet")$("toggleSheet").click()});
 $("nearBtn").onclick=()=>{
- if(!navigator.geolocation)return toast("Location not available on this device");
+ if(me){me=null;DATA.forEach(f=>f._d=null);if(userMarker)userMarker.remove();$("nearBtn").textContent="◎ Near me";$("sort").value="";render(true);return}
+ if(!navigator.geolocation)return toast("Location not available — search your area or PIN instead",6000);
  $("nearBtn").textContent="◎ Locating…";
  navigator.geolocation.getCurrentPosition(p=>{
   me=[p.coords.latitude,p.coords.longitude];
-  DATA.forEach(f=>f._d=(f.lat&&f.lng)?distKm(me[0],me[1],f.lat,f.lng):null);
+  DATA.forEach(f=>f._d=(f.lat&&f.lng&&f.ml!=="unverified")?distKm(me[0],me[1],f.lat,f.lng):null);
   if(userMarker)userMarker.remove();
   userMarker=L.marker(me,{icon:L.divIcon({className:"",html:'<div class="me-dot"></div>',iconSize:[18,18],iconAnchor:[9,9]}),zIndexOffset:2000})
    .addTo(map).bindTooltip("You are here");
-  $("nearBtn").textContent="◎ Nearest ✓";shown=50;render(false);
-  map.setView(me,13);toast("Showing nearest first");
- },()=>{$("nearBtn").textContent="◎ Near me";toast("Location permission denied")},
+  $("nearBtn").textContent="◎ Nearest ✓";$("sort").value="near";shown=50;render(false);
+  map.setView(me,13);toast("Showing nearest first (unverified pins excluded from distance)");
+ },()=>{$("nearBtn").textContent="◎ Near me";
+   toast("Location blocked. Allow location in browser settings, or search area/PIN (e.g. Bopal, 380058)",7000)},
  {enableHighAccuracy:true,timeout:10000})};
 window.addEventListener("resize",()=>{syncTopH();map.invalidateSize()});
 
 async function init(){
  try{DATA=window.PANELCARE_DATA||await (await fetch("data.json")).json()}
- catch(e){$("count").textContent="Could not load data";return}
- DATA.forEach((f,i)=>{f._i=i;
-  const raw=(f.sp.join(" ")+" "+f.t).toLowerCase();
+ catch(e){$("count").textContent="Could not load data";$("list").innerHTML='<div class="empty"><b>Could not load CHSS data</b>Check connection.</div><button id="more" onclick="location.reload()">Retry</button>';return}
+ DATA.forEach((f,i)=>{f._i=i;f.sp??=[];f.ph??=[];f.addr??="";f.area??="";
+  const raw=(f.sp.join(" ")+" "+f.n).toLowerCase();
   f._spec=SPEC_RULES.filter(([,re])=>re.test(raw)).map(([s])=>s);
-  f._h=(f.n+" "+f.sp.join(" ")+" "+f._spec.join(" ")+" "+(f.area||"")+" "+(f.city||"")+" "+f.addr).toLowerCase();
+  if(f.t==="pharmacy"&&!f._spec.includes("Pharmacy"))f._spec.push("Pharmacy");
+  f._h=(f.n+" "+f.sp.join(" ")+" "+f._spec.join(" ")+" "+(f.area||"")+" "+(f.city||"")+" "+f.addr+" "+(f.pin||"")).toLowerCase().replace(/(\d{3})\s(\d{3})/g,"$1$2");
+  f._tokens=[...new Set(f._h.split(/[^a-z]+/).filter(w=>w.length>=4))];
   f._score=terms=>terms.reduce((a,t)=>a+(f.n.toLowerCase().includes(t)?3:0)
-   +(f._spec.join(" ").toLowerCase().includes(t)?2:0),0);
+   +(f._spec.join(" ").toLowerCase().includes(t)?2:0)
+   +(SYN[t]&&SYN[t].some(s=>f._spec.join(" ").toLowerCase().includes(s))?2:0),0);
  });
- [...new Set(DATA.map(f=>f.city).filter(Boolean))].sort((a,b)=>
-  (a==="Ahmedabad"?-1:b==="Ahmedabad"?1:a.localeCompare(b)))
-  .forEach(c=>$("city").insertAdjacentHTML("beforeend",
-   `<option value="${esc(c)}">${esc(c)} (${DATA.filter(f=>f.city===c).length})</option>`));
- buildChips();syncTopH();render();
+ const p=new URLSearchParams(location.search);
+ /* default: CHSS Ahmedabad (Papa) unless URL says otherwise */
+ $("city").innerHTML=`<option value="">All cities</option>`+
+  [...new Set(DATA.map(f=>f.city).filter(Boolean))].map(c=>`<option>${esc(c)}</option>`).join("");
+ $("city").value=p.get("city")||"Ahmedabad";
+ if(p.get("q")){$("q").value=p.get("q");$("clearQ").style.display="block"}
+ if(p.get("type"))$("type").value=p.get("type");
+ spec=p.get("spec")||"";
+ syncTopH();render(true);
+ const fid=p.get("f");
+ if(fid){const f=DATA.find(x=>x.id===fid);if(f)select(f,true)}
 }
 init();
 window.addEventListener("load",()=>setTimeout(()=>map.invalidateSize(),100));
