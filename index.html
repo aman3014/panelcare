@@ -3,9 +3,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Panelcare — empanelled doctors & hospitals near you</title>
 <meta name="description" content="Map-first directory of empanelled doctors and hospitals across CHSS, CGHS, ECHS, PM-JAY and ESIC.">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
-<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="vendor/MarkerCluster.css">
+<link rel="stylesheet" href="vendor/MarkerCluster.Default.css">
 <style>
 :root{
  --ink:#14231d;--mut:#5d6f66;--acc:#0b6e4f;--acc2:#0a5c42;--line:rgba(20,35,29,.12);
@@ -16,14 +16,14 @@
 html,body{height:100%}
 body{margin:0;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;color:var(--ink);overflow:hidden;background:#dfe8e2}
 button,select,input{font:inherit}
-#map{position:absolute;inset:0;z-index:0;background:#dfe8e2}
+#map{position:fixed;inset:0;width:100%;height:100dvh;z-index:0;background:#dfe8e2}
 .leaflet-container{font:inherit}
 .leaflet-control-attribution{font-size:10px!important;background:rgba(255,255,255,.75)!important}
 .leaflet-bar{border:none!important;box-shadow:0 4px 16px rgba(10,40,28,.25)!important;border-radius:12px!important;overflow:hidden}
 .leaflet-bar a{width:38px!important;height:38px!important;line-height:38px!important;color:var(--ink)!important}
 
 /* ---------- top floating search panel ---------- */
-.top{position:absolute;z-index:1000;top:calc(10px + env(safe-area-inset-top));left:10px;right:10px;
+.top{position:fixed;z-index:1000;top:calc(10px + env(safe-area-inset-top));left:10px;right:10px;
  max-width:640px;margin:0 auto;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
  border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:12px 12px 10px}
 .brand{display:flex;align-items:baseline;gap:9px;padding:0 4px 8px}
@@ -57,7 +57,7 @@ button,select,input{font:inherit}
 #nearBtn:active{background:var(--acc2)}
 
 /* ---------- list sheet / panel ---------- */
-.sheet{position:absolute;z-index:900;left:0;right:0;bottom:0;height:36dvh;display:flex;flex-direction:column;
+.sheet{position:fixed;z-index:900;left:0;right:0;bottom:0;height:26dvh;display:flex;flex-direction:column;
  background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
  border-top:1px solid var(--line);border-radius:22px 22px 0 0;box-shadow:0 -8px 30px rgba(10,40,28,.20);
  transition:height .28s ease}
@@ -87,7 +87,7 @@ button,select,input{font:inherit}
 .foot{color:var(--mut);font-size:12px;text-align:center;padding:12px 10px 4px}
 
 /* ---------- detail card ---------- */
-.detail{position:absolute;z-index:1100;left:10px;right:10px;bottom:76px;max-height:56dvh;overflow-y:auto;
+.detail{position:fixed;z-index:1100;left:10px;right:10px;bottom:76px;max-height:56dvh;overflow-y:auto;
  background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:17px 18px 15px;display:none}
 .detail.open{display:block}
 .detail h2{margin:0 34px 6px 0;font-size:20px;line-height:1.25;letter-spacing:-.01em}
@@ -117,6 +117,11 @@ button,select,input{font:inherit}
 #toast.show{opacity:1}
 
 @media(max-width:899px){
+ .spec-label,#specChips{display:none}
+ .brand p{display:none}
+ .brand{padding-bottom:4px}
+ .top{padding:10px 10px 8px}
+ .chips{padding-top:8px}
  .leaflet-control-zoom{margin-top:calc(var(--topH,340px) + 24px)!important;margin-right:10px!important}
  .leaflet-control-attribution{margin-right:10px!important;border-radius:6px}
 }
@@ -168,8 +173,8 @@ button,select,input{font:inherit}
 <article class="detail" id="detail" aria-live="polite"></article>
 <div id="toast" role="status"></div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<script src="vendor/leaflet.js"></script>
+<script src="vendor/leaflet.markercluster.js"></script>
 <script>
 "use strict";
 let DATA=[],scheme="",spec="",shown=50,me=null,selected=null,markers=new Map(),userMarker=null,fitTimer=null;
@@ -260,8 +265,17 @@ function render(fit=true){
  for(const f of onMap){const m=L.marker([f.lat,f.lng],{icon:pinIcon(f,f===selected),title:f.n});
   m.on("click",()=>select(f,false));markers.set(f,m);cluster.addLayer(m)}
  if(fit&&onMap.length){clearTimeout(fitTimer);fitTimer=setTimeout(()=>{
-   if(onMap.length===1)map.setView([onMap[0].lat,onMap[0].lng],15);
-   else map.fitBounds(L.latLngBounds(onMap.map(f=>[f.lat,f.lng])).pad(0.06),{maxZoom:14});
+   map.invalidateSize();
+   const mob=window.innerWidth<900;
+   const padTL=[12,mob?$("topPanel").offsetHeight+22:16];
+   const padBR=[12,mob?$("sheet").offsetHeight+16:16];
+   let pts=onMap;
+   if(!window._fitted){window._fitted=true;
+     const local=onMap.filter(f=>["Ahmedabad","Gandhinagar"].includes(f.city));
+     if(local.length>20)pts=local;}
+   if(pts.length===1)map.setView([pts[0].lat,pts[0].lng],15);
+   else map.fitBounds(L.latLngBounds(pts.map(f=>[f.lat,f.lng])).pad(0.04),
+     {maxZoom:14,paddingTopLeft:padTL,paddingBottomRight:padBR});
   },250)}
  /* list */
  $("list").innerHTML=(r.length?r.slice(0,shown).map(f=>{
@@ -364,4 +378,6 @@ async function init(){
  buildChips();syncTopH();render();
 }
 init();
+window.addEventListener("load",()=>setTimeout(()=>map.invalidateSize(),100));
+setTimeout(()=>map.invalidateSize(),600);
 </script></body></html>
