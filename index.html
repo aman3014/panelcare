@@ -46,12 +46,12 @@ button,select,input{font:inherit}
 .spec-label::after{content:"";flex:1;height:1px;background:var(--line)}
 #specChips .chip{font-size:13.5px;padding:6px 12px;background:#f2f7f4}
 #specChips .chip.on{background:#e07b24;border-color:#e07b24}
-.filters{display:flex;gap:7px;margin-top:10px}
+.filters{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
 .ghost{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:9px 12px;font-weight:700;cursor:pointer;font-size:14px}
 .legend{margin:8px 4px 0;color:var(--mut);font-size:12.5px}.lg{display:inline-flex;width:18px;height:18px;border-radius:50%;color:#fff;font-size:10px;font-weight:800;align-items:center;justify-content:center;vertical-align:-4px}
 .rs{background:#fff3e0;border:1px solid #e0a458;color:#7a4a08;border-radius:10px;padding:7px 10px;font-size:13.5px;font-weight:700;margin:7px 0 0}
 .warn{background:#fdecec;border:1px solid #e08a8a;color:#7a1f1f;border-radius:10px;padding:7px 10px;font-size:13px;margin:7px 0 0}
-.filters select{flex:1;min-width:0;padding:9px 8px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:14px;color:var(--ink)}
+.filters select{flex:1 1 150px;min-width:0;text-overflow:ellipsis;padding:9px 8px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:14px;color:var(--ink)}
 #nearBtn{flex:none;border:none;background:var(--acc);color:#fff;border-radius:12px;padding:9px 14px;font-weight:700;cursor:pointer;font-size:14px}
 #nearBtn:active{background:var(--acc2)}
 
@@ -67,7 +67,7 @@ button,select,input{font:inherit}
 .handle .row{display:flex;align-items:center;gap:8px}
 #count{font-weight:700;font-size:15px}
 #countSub{color:var(--mut);font-size:13px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#toggleSheet{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;cursor:pointer}
+#toggleSheet{flex:none;position:relative;z-index:2;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;cursor:pointer}
 #list{flex:1;overflow-y:auto;padding:4px 12px calc(14px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 15px;margin:9px 0;cursor:pointer}
 .card:active{border-color:var(--acc)}
@@ -84,7 +84,7 @@ button,select,input{font:inherit}
 .foot{color:var(--mut);font-size:12px;text-align:center;padding:12px 10px 4px}
 
 /* ---------- detail card ---------- */
-.detail{position:fixed;z-index:1100;left:10px;right:10px;bottom:76px;max-height:56dvh;overflow-y:auto;
+.detail{position:fixed;z-index:1100;left:10px;right:10px;bottom:calc(76px + env(safe-area-inset-bottom));max-height:56dvh;overflow-y:auto;
  background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:17px 18px 15px;display:none}
 .detail.open{display:block}
 .detail h2{margin:0 34px 6px 0;font-size:20px;line-height:1.25;letter-spacing:-.01em}
@@ -95,7 +95,7 @@ button,select,input{font:inherit}
 .detail .canon{margin:11px 0 0;display:flex;flex-wrap:wrap;gap:6px}
 .detail .canon span{background:#fdf0e2;color:#9a5208;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:700}
 .detail .orig{color:var(--mut);font-size:13px;margin:10px 0 0}
-.actions{display:flex;gap:9px;margin-top:15px}
+.actions{display:flex;gap:9px;margin-top:15px;flex-wrap:wrap}.actions a{flex:1 1 130px;overflow-wrap:anywhere}
 .actions a{flex:1;text-align:center;text-decoration:none;font-weight:700;border-radius:13px;padding:12px 8px;font-size:15px}
 .actions .call{background:#e6f3ee;color:var(--acc2)}
 .actions .dir{background:var(--acc);color:#fff}
@@ -123,6 +123,8 @@ button,select,input{font:inherit}
  .chips{padding-top:8px}
  .leaflet-control-zoom{margin-top:calc(var(--topH,340px) + 24px)!important;margin-right:10px!important}
  .leaflet-control-attribution{margin-right:10px!important;border-radius:6px}
+ #toast{bottom:auto;top:calc(var(--topH,340px) + 18px)}
+ .brand .logo{font-size:20px}
 }
 /* ---------- desktop: list as left overlay panel ---------- */
 @media(min-width:900px){
@@ -183,10 +185,10 @@ const $=id=>document.getElementById(id);
 const TYPE={hospital:"Hospital",clinic:"Clinic / doctor",lab:"Lab",pharmacy:"Pharmacy"};
 const TYPECOL={hospital:"#7a1f2b",clinic:"#0b6e4f",lab:"#1d5fae",pharmacy:"#c2610a"};
 const SPEC_RULES=[
- ["Cardiology",/cardio|\bheart\b|hruday/],["Orthopaedics",/orthop|bone|joint replacement/],
+ ["Cardiology",/cardio|\bheart\b|hruday/],["Orthopaedics",/orthop|bone|joint replacement|spine/],
  ["General Medicine",/general medicine|physician|internal medicine/],
  ["General Surgery",/general surgery|general procedure|abdomen|gi surgery/],
- ["Urology",/urolog/],["Paediatrics",/paediatr|pediatr|child specialist|neo-?natal|neonat/],
+ ["Urology",/urolog/],["Paediatrics",/paediatr|pediatr|child specialist|neo-?natal|neonat|children/],
  ["Gynaecology & Obstetrics",/gyn|obstet|maternity/],["ENT",/otorhinolaryng|\bent\b|\bear\b|\bnose\b|throat/],
  ["Ophthalmology (Eye)",/ophthalm|\beye\b/],["Dentistry",/\bdent|oral and maxillofacial/],
  ["Neurology",/neurolog(?!.*surg)|neuro physician/],["Neurosurgery",/neurosurg|neuro-?surgery|neuro surgeon/],
@@ -203,13 +205,26 @@ const SPEC_RULES=[
  ["General Physician (AMO)",/amo|allopathy|general practitioner|\bgp\b/],
  ["Pharmacy",/chemist|pharmacy|medical store/],["Health Check-up",/health check/],
 ];
-const SYN={heart:["cardiology"],cardiologist:["cardiology"],kidney:["nephrology","urology"],liver:["gastroenterology"],
- lung:["pulmonology"],lungs:["pulmonology"],eye:["ophthalmology"],eyes:["ophthalmology"],
- teeth:["dentistry","dental"],tooth:["dentistry"],bone:["orthopaedics"],bones:["orthopaedics"],
- child:["paediatrics"],children:["paediatrics"],baby:["paediatrics"],women:["gynaecology"],
+const SYN={heart:["cardiology"],cardiologist:["cardiology"],cardiac:["cardiology"],
+ kidney:["nephrology","urology"],liver:["gastroenterology"],lung:["pulmonology"],lungs:["pulmonology"],
+ eye:["ophthalmology"],eyes:["ophthalmology"],teeth:["dentistry"],tooth:["dentistry"],dental:["dentistry"],dentist:["dentistry"],
+ bone:["orthopaedics"],bones:["orthopaedics"],orthopedic:["orthopaedics"],orthopaedic:["orthopaedics"],
+ child:["paediatrics"],children:["paediatrics"],baby:["paediatrics"],pediatric:["paediatrics"],paediatric:["paediatrics"],kids:["paediatrics"],
+ women:["gynaecology"],gynecology:["gynaecology"],gynecologist:["gynaecology"],gynaecologist:["gynaecology"],
  skin:["dermatology"],brain:["neurology","neurosurgery"],cancer:["oncology"],stomach:["gastroenterology"],
  blood:["pathology"],xray:["radiology"],"x-ray":["radiology"],scan:["radiology"],physio:["physiotherapy"],
- chemist:["pharmacy"],medicine:["pharmacy"]};
+ chemist:["pharmacy"],ophthalmologist:["ophthalmology"],urologist:["urology"]};
+/* multispeciality hospitals plausibly cover core specs only — never dentistry/pharmacy/etc. */
+const MS_CORE=new Set(["Cardiology","General Medicine","General Surgery","Orthopaedics","Paediatrics",
+ "Gynaecology & Obstetrics","ENT","Ophthalmology (Eye)","Emergency & Trauma","Critical Care / ICU",
+ "Pathology & Lab","Radiology & Imaging","Urology","Gastroenterology","Pulmonology (Chest)","Neurology"]);
+const EXCL_RULES=[[/dental|dentist/,"Dentistry"],[/pediatric|paediatric|child/,"Paediatrics"],
+ [/oncolog|cancer/,"Oncology (Cancer)"],[/ophthalm|\beye\b/,"Ophthalmology (Eye)"],
+ [/orthop/,"Orthopaedics"],[/cardio|heart/,"Cardiology"],[/gyn|obstet/,"Gynaecology & Obstetrics"]];
+function excludedSpecs(f){const out=new Set();
+ for(const rs of f.rs||[]){const m=rs.toLowerCase().match(/except\s+(.+)/);
+  if(m)for(const[re,sp]of EXCL_RULES)if(re.test(m[1]))out.add(sp)}return out}
+function specCovered(f,s){return !f._excl.has(s)&&(f._spec.includes(s)||(f.ms&&MS_CORE.has(s)))}
 function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function distKm(a,b,c,d){const R=6371,p=Math.PI/180,x=(c-a)*p,y=(d-b)*p;
  const h=Math.sin(x/2)**2+Math.cos(a*p)*Math.cos(c*p)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
@@ -240,18 +255,29 @@ function queryTerms(){
  let q=$("q").value.toLowerCase().replace(/(\d{3})\s(\d{3})/g,"$1$2");
  return q.split(/\s+/).filter(Boolean);
 }
-function termMatch(f,t){
- if(f._h.includes(t))return true;
- if(SYN[t]&&SYN[t].some(s=>f._spec.join(" ").toLowerCase().includes(s)))return true;
- if(SYN[t]&&f.ms)return true; /* multispeciality hospital may cover it — labelled in card */
- if(t.length>=5)return f._tokens.some(w=>w.length>=5&&lev(t,w)<=1);
+let AREA_TERMS=new Set();
+function termMatch(f,t,strict=false){
+ const digits=t.replace(/\D/g,"");
+ if(digits.length>=4&&digits.length===t.length) /* phone / PIN search */
+  return f._phones.some(ph=>ph.includes(digits)||ph.replace(/^0/,"").includes(digits.replace(/^0/,"")))
+   ||(f.pin||"").includes(digits);
+ if(SYN[t]){ /* synonym: explicit spec, or multispeciality core cover; exclusions win */
+  const hit=SPEC_RULES.map(([s])=>s).filter(s=>SYN[t].some(x=>s.toLowerCase().includes(x)));
+  if(hit.some(s=>specCovered(f,s)))return true;
+  if(hit.length&&hit.every(s=>f._excl.has(s)))return false;
+ }
+ if(AREA_TERMS.has(t))return (f.area||"").toLowerCase().split(/[^a-z]+/).includes(t)
+   ||f.n.toLowerCase().includes(t); /* area word: no address-mention false positives */
+ if(SYN[t]?new RegExp("\\b"+t+"\\b").test(f._h):f._h.includes(t))return true;
+ if(strict)return false; /* combined queries: no loose fuzzy on extra terms */
+ if(t.length>=5)return f._nameTokens.some(w=>w.length>=5&&lev(t,w)<=(t.length>=6?2:1));
  return false;
 }
 function baseFilter(except){
  const type=$("type").value,terms=queryTerms();
- return DATA.filter(f=>(except==="spec"||!spec||f._spec.includes(spec)||(f.ms&&spec!=="Pharmacy"))
+ return DATA.filter(f=>(except==="spec"||!spec||specCovered(f,spec))
   &&(except==="type"||!type||f.t===type)
-  &&terms.every(t=>termMatch(f,t)));
+  &&terms.every((t,i)=>termMatch(f,t,terms.length>1&&i>0)));
 }
 function results(){
  let r=baseFilter();
@@ -275,13 +301,14 @@ function syncURL(){
  if($("q").value)p.set("q",$("q").value);
  if($("type").value)p.set("type",$("type").value);
  if(spec)p.set("spec",spec);
+ if($("sort").value)p.set("sort",$("sort").value);
  if(selected)p.set("f",selected.id);
  history.replaceState(null,"",location.pathname+(p.toString()?"?"+p:""));
 }
 function facetCounts(){
  const byType={},bySpec={};
  baseFilter("type").forEach(f=>byType[f.t]=(byType[f.t]||0)+1);
- baseFilter("spec").forEach(f=>f._spec.forEach(s=>bySpec[s]=(bySpec[s]||0)+1));
+ baseFilter("spec").forEach(f=>SPEC_RULES.forEach(([s])=>{if(specCovered(f,s))bySpec[s]=(bySpec[s]||0)+1}));
  const type=$("type").value;
  $("type").innerHTML=`<option value="">All types</option>`+
   Object.entries(TYPE).map(([v,l])=>`<option value="${v}"${v===type?" selected":""}>${l} (${byType[v]||0})</option>`).join("");
@@ -414,15 +441,23 @@ async function init(){
   f._spec=SPEC_RULES.filter(([,re])=>re.test(raw)).map(([s])=>s);
   if(f.t==="pharmacy"&&!f._spec.includes("Pharmacy"))f._spec.push("Pharmacy");
   f._h=(f.n+" "+f.sp.join(" ")+" "+f._spec.join(" ")+" "+(f.area||"")+" "+(f.city||"")+" "+f.addr+" "+(f.pin||"")).toLowerCase().replace(/(\d{3})\s(\d{3})/g,"$1$2");
-  f._tokens=[...new Set(f._h.split(/[^a-z]+/).filter(w=>w.length>=4))];
+  f._excl=excludedSpecs(f);
+  f._spec=f._spec.filter(s=>!f._excl.has(s));
+  f._phones=(f.ph||[]).map(x=>String(x).replace(/\D/g,""));
+  f._nameTokens=[...new Set((f.n+" "+(f.area||"")).toLowerCase().split(/[^a-z]+/).filter(w=>w.length>=4))];
   f._score=terms=>terms.reduce((a,t)=>a+(f.n.toLowerCase().includes(t)?3:0)
    +(f._spec.join(" ").toLowerCase().includes(t)?2:0)
    +(SYN[t]&&SYN[t].some(s=>f._spec.join(" ").toLowerCase().includes(s))?2:0),0);
  });
+ AREA_TERMS=new Set(DATA.flatMap(f=>(f.area||"").toLowerCase().split(/[^a-z]+/)).filter(w=>w.length>=4&&!["road","sector","circle","nagar","ahmedabad","gandhinagar"].includes(w)));
  const p=new URLSearchParams(location.search);
  if(p.get("q")){$("q").value=p.get("q");$("clearQ").style.display="block"}
- if(p.get("type"))$("type").value=p.get("type");
+ if(p.get("type")&&TYPE[p.get("type")])$("type").value=p.get("type");
+ else if(p.get("type"))setTimeout(()=>toast("Unknown type filter ignored"),400);
  spec=p.get("spec")||"";
+ if(spec&&!SPEC_RULES.some(([s])=>s===spec)){spec="";setTimeout(()=>toast("Unknown specialisation ignored"),400)}
+ if(["name","near"].includes(p.get("sort")))$("sort").value=p.get("sort");
+ else if(p.get("sort"))setTimeout(()=>toast("Unknown sort ignored"),400);
  syncTopH();render(true);
  const fid=p.get("f");
  if(fid){const f=DATA.find(x=>x.id===fid);if(f)select(f,true)}
