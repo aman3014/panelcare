@@ -1,7 +1,7 @@
 # Empanelled Care Directory
 
 One searchable directory of empanelled doctors/hospitals across Indian
-employment-linked medical schemes, starting with Ahmedabad/Gandhinagar.
+employment-linked medical schemes, Ahmedabad/Gandhinagar core, expanding nationally.
 
 ## Schemes
 
@@ -40,3 +40,18 @@ a simple filter.
 4. Geocode with PIN-first strategy; flag match level per row, never
    present sector/city-centre pins as exact clinic locations.
 5. Simple search UI (name / specialty / area / scheme) over the JSONL.
+
+## Union dataset (2026-12-17 expansion)
+
+`data/processed/facilities.jsonl`: **1,126 deduped facilities** (union, one row
+per facility, scheme memberships merged): CHSS 864, PM-JAY 231, CGHS 42,
+ESIC 25, ECHS 20; 45 multi-scheme. Sources: PM-JAY Ahmedabad 184 +
+Gandhinagar 50 (mirror of NHA HEM, checked 2026-11-13), ESIC Gujarat 12+13
+(official PDFs transcribed), CHSS station lists 682 rows (SAC Ahmedabad
+2022/2017, Bengaluru URSC/RRI, Mumbai BARC, Hyderabad NFC; sanitized in
+`data/raw/chss-public/`, personal mobiles stripped). 32 CHSS seed names
+recovered by address match (>=0.85); 220 still name-missing.
+Official CGHS/ECHS/ESIC/PM-JAY portals unreachable from build VM
+(documented in `data/raw/*-official/SOURCE.md` + each SOURCE.md) — retry
+from Indian network/browser. Rebuild union: restore base then
+`python3 scripts/build_union.py`. See `data/processed/union-report.json`.

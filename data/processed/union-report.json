@@ -1,0 +1,1396 @@
+{
+  "base": 406,
+  "added": {
+    "pmjay": 209,
+    "esic": 14,
+    "chss": 497
+  },
+  "merged_into_existing": {
+    "pmjay": 25,
+    "esic": 11,
+    "chss": 238
+  },
+  "chss_names_recovered": 32,
+  "fuzzy_merges": [
+    [
+      "GCS Medical College Hospital and Research Centre",
+      "pmjay",
+      "Gcs Medical College Hospital And Research Centre"
+    ],
+    [
+      "SMT SMS Multispeciality Hospital",
+      "pmjay",
+      "Smt Sms Multispeciality Hospital"
+    ],
+    [
+      "Aarna Superspeciality Hospital Paldi",
+      "pmjay",
+      "Aarna Superspeciality Hospital Paldi"
+    ],
+    [
+      "Aartham Multisuper Speciality Hospital",
+      "pmjay",
+      "Aartham Multisuper Speciality Hospital"
+    ],
+    [
+      "Ahmedabad Institute of Medical Services",
+      "pmjay",
+      "Ahmedabad Institute Of Medical Services"
+    ],
+    [
+      "Akshar Hospital",
+      "pmjay",
+      "Akshar Hospital"
+    ],
+    [
+      "Apollo Cvhf Heart Institute",
+      "pmjay",
+      "Apollo CVHF Heart Institute"
+    ],
+    [
+      "BAPS Yogiji Maharaj Hospital",
+      "pmjay",
+      "Baps Yogiji Maharaj Hospital"
+    ],
+    [
+      "Bodyline Hospitals",
+      "pmjay",
+      "Bodyline Hospitals"
+    ],
+    [
+      "Care and Cure Multi Speciality Hospital",
+      "pmjay",
+      "Care And Cure Multi Speciality Hospital"
+    ],
+    [
+      "Health1 Super Speciality Hospital",
+      "pmjay",
+      "Health1 Super Specilaity Hospital"
+    ],
+    [
+      "Health1 Super Specilaity Hospital",
+      "pmjay",
+      "Health1 Super Specilaity Hospital"
+    ],
+    [
+      "Jaydeep Hospital",
+      "pmjay",
+      "Jaydeep Hospital"
+    ],
+    [
+      "Krishna Shalby Hospital",
+      "pmjay",
+      "KRISHNA SHALBY HOSPITAL"
+    ],
+    [
+      "Marengo Asia Healthcare Private Limited",
+      "pmjay",
+      "Marengo Asia Healthcare Private Limited"
+    ],
+    [
+      "Matis Multispeciality Hospital",
+      "pmjay",
+      "Matis Multispeciality Hospital"
+    ],
+    [
+      "Nidhi Hospital",
+      "pmjay",
+      "Nidhi Hospital"
+    ],
+    [
+      "Parth Hospital",
+      "pmjay",
+      "Parth Hospital"
+    ],
+    [
+      "SAL Hospital",
+      "pmjay",
+      "Sal Hospital"
+    ],
+    [
+      "Sanjivani Super Speciality Hospita Pvt. Ltd.",
+      "pmjay",
+      "Sanjivani Super Speciality Hospita Pvt Ltd"
+    ],
+    [
+      "Shaishav Neonatal and Children Hospital",
+      "pmjay",
+      "Shaishav Children Hospital& Neonatal Centre Old Rly. (Daxini) Crossing"
+    ],
+    [
+      "Shalby Hospital Naroda",
+      "pmjay",
+      "Shalby Hospital Naroda"
+    ],
+    [
+      "Silver Touch Hospitals Pvt.Ltd.",
+      "pmjay",
+      "Silver Touch Hospitals Private Limited"
+    ],
+    [
+      "Trisha Multispeciality Hospital",
+      "pmjay",
+      "Trisha Multispeciality Hospital"
+    ],
+    [
+      "Vims Hospital Managed by Visat Institute of Medical Sciences and Hospitals Private Limited",
+      "pmjay",
+      "VIMS HOSPITAL managed by Visat Institute of Medical Sciences and Hospitals Private Limited"
+    ],
+    [
+      "U N Mehta Institute of Cardiology & Research Centre",
+      "esic",
+      "U.N.Mehta Institute of Cardiology Research Centre"
+    ],
+    [
+      "The Gujarat Cancer Research Institute (GCRI)",
+      "esic",
+      "The Gujarat Cancer and Research Institute"
+    ],
+    [
+      "GMERS Medical College attached General Hospital, Gandhinagar",
+      "esic",
+      "GMERS General Hospital Gandhinagar"
+    ],
+    [
+      "Invitro Speciality Lab Pvt Ltd",
+      "esic",
+      "Invitro Specialitylab Private Limited"
+    ],
+    [
+      "Suryam Imaging Centre",
+      "esic",
+      "Suryam Imaging Centre"
+    ],
+    [
+      "Central United Hospital (A unit of Shubh Upchar Pvt. Ltd.)",
+      "esic",
+      "Central United Hospital"
+    ],
+    [
+      "Jaydeep Hospital",
+      "esic",
+      "Jaydeep Hospital"
+    ],
+    [
+      "Kanba Hospital (Unit of Lakhani Hospitals Pvt Ltd)",
+      "esic",
+      "Kanba Hospital"
+    ],
+    [
+      "GCS Medical College, Hospital & Research Center",
+      "esic",
+      "Gcs Medical College Hospital And Research Centre"
+    ],
+    [
+      "Tej Eye Centre",
+      "esic",
+      "Tej Eye Center"
+    ],
+    [
+      "Narayana Multispeciality Hospital (A unit of Narayana Hrudayalaya Ltd)",
+      "esic",
+      "NARAYANA MULTISPECIALITY HOSPITAL"
+    ],
+    [
+      "JHANKARIA IMAGING - SRL (MAMMOGRAPHY/BONE DENSITOMETRY/ULTRASOUND & CBCT)",
+      "chss",
+      "JHANKARIA IMAGING - SRL (CARDIAC & ULTRA-FAST CT)"
+    ],
+    [
+      "JHANKARIA IMAGING - SRL (PET/CT, 3T-fMRI & HIFU Ablation)",
+      "chss",
+      "JHANKARIA IMAGING - SRL (CARDIAC & ULTRA-FAST CT)"
+    ],
+    [
+      "SRL DIAGNOSTICS - GURMEET - CHEMBUR (SONOGRAPHY)",
+      "chss",
+      "SRL DIAGNOSTICS - GURMEET - CHEMBUR (CT SCAN & MRI SCAN)"
+    ],
+    [
+      "BHAGWAN MAHAVEER JAIN HOSPITAL_2",
+      "chss",
+      "BHAGWAN MAHAVEER JAIN HOSPITAL"
+    ],
+    [
+      "Omni Hospital",
+      "chss",
+      "Omni Hospital"
+    ],
+    [
+      "Virinchi Hospital (Bristlestone Hospital)",
+      "chss",
+      "Virinchi Hospital"
+    ],
+    [
+      "Aster CMI Hospital",
+      "chss",
+      "ASTER CMI HOSPITAL"
+    ],
+    [
+      "Aster Hospital Whitefield",
+      "chss",
+      "ASTER WHITEFIELD HOSPITAL"
+    ],
+    [
+      "NU Hospitals",
+      "chss",
+      "NU HOSPITALS PVT LTD"
+    ],
+    [
+      "Hosmat Hospital",
+      "chss",
+      "HOSMAT HOSPITAL"
+    ],
+    [
+      "Apollo Hospitals",
+      "chss",
+      "APOLLO HOSPITALS"
+    ],
+    [
+      "Dr. Ashish Joshi",
+      "chss",
+      "Dr. Ashish Joshi Clinic"
+    ],
+    [
+      "Dr. Arvind T. Panchal",
+      "chss",
+      "Dr. Arvind T Panchal"
+    ],
+    [
+      "Dr. Rakesh Parikh",
+      "chss",
+      "Dr. Rakesh Parikh"
+    ],
+    [
+      "Dr. R N Udhani",
+      "chss",
+      "Dr. R N Udhani"
+    ],
+    [
+      "Dr. Suresh K. Patel",
+      "chss",
+      "Dr. Suresh K Patel"
+    ],
+    [
+      "L.G. General Hospital",
+      "chss",
+      "Sheth L G Municipal General Hospital"
+    ],
+    [
+      "Nagri Eye Hospital",
+      "chss",
+      "Nagri Eye Hospital"
+    ],
+    [
+      "SAL Hospital & Medical Institute",
+      "chss",
+      "SAL Hospital and Medical Institute"
+    ],
+    [
+      "Sanjivani Super Speciality Hospital",
+      "chss",
+      "Sanjivani Super Speciality Hospita Pvt Ltd"
+    ],
+    [
+      "Life Care Institute of Medical Sciences & Research",
+      "chss",
+      "Life Care Institute of Medical Sciences and Research"
+    ],
+    [
+      "Shalby Hospitals",
+      "chss",
+      "Shalby Hospital"
+    ],
+    [
+      "Care Institute of Medical Sciences (CIMS) Hospital",
+      "chss",
+      "Life Care Institute of Medical Sciences and Research"
+    ],
+    [
+      "GCS Medical College Hospital",
+      "chss",
+      "Gcs Medical College Hospital And Research Centre"
+    ],
+    [
+      "HCG Cancer Centre",
+      "chss",
+      "HCG CANCER CENTRE"
+    ],
+    [
+      "BAPS Yogiji Maharaj Hospital",
+      "chss",
+      "Baps Yogiji Maharaj Hospital"
+    ],
+    [
+      "HCG Hospital",
+      "chss",
+      "HCG HOSPITALS (A UNIT OF HEALTHCARE GLOBAL ENTERPRISES LIMITED)"
+    ],
+    [
+      "SAVIOUR HOSPITAL",
+      "chss",
+      "Saviour Hospital"
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr. (Mrs)",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr. Divyang R. Shah",
+      "chss",
+      "Dr. Divyang R. Shah"
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr. Deepak K Raval",
+      "chss",
+      "Dr. Deepak K Raval"
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr. (Mrs.)",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr. (Mrs.)",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr. (Mrs.)",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr. (Mrs.)",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr. V",
+      "chss",
+      "Dr. V"
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Indian Red Cross Society",
+      "chss",
+      "Indian Red Cross Society"
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr. Mohammed Akil U.",
+      "chss",
+      "Dr. Mohammed Akil U."
+    ],
+    [
+      "Dr. P S Iyengar",
+      "chss",
+      "Dr. P S Iyengar"
+    ],
+    [
+      "Apang Manav",
+      "chss",
+      "Apang Manav"
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.(Mrs.)",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr.",
+      "chss",
+      "Dr."
+    ],
+    [
+      "Dr. K R Reji",
+      "chss",
+      "Dr. K R Reji S"
+    ],
+    [
+      "Dr. K R Reji",
+      "chss",
+      "Dr. K R Reji S"
+    ],
+    [
+      "Dr. Ajay B Dave",
+      "chss",
+      "Dr Ajay B. Dave"
+    ],
+    [
+      "Dr. Ashish Joshi",
+      "chss",
+      "Dr. Ashish Joshi Clinic"
+    ],
+    [
+      "Dr. B A Shah",
+      "chss",
+      "Dr. B A Shah"
+    ],
+    [
+      "Dr. K R Reji",
+      "chss",
+      "Dr. K R Reji S"
+    ],
+    [
+      "Dr. L N Oza",
+      "chss",
+      "Dr. L N Oza"
+    ],
+    [
+      "Dr. (Mrs) A M Shah",
+      "chss",
+      "Dr. (Mrs) A M Shah"
+    ],
+    [
+      "Dr. Arvind T Panchal",
+      "chss",
+      "Dr. Arvind T Panchal"
+    ],
+    [
+      "Dr. Atul K Mehta",
+      "chss",
+      "Dr. Atul K Mehta"
+    ],
+    [
+      "Dr. B L Kabra",
+      "chss",
+      "Dr. B L Kabra"
+    ],
+    [
+      "Dr. B L Kabra",
+      "chss",
+      "Dr. B L Kabra"
+    ],
+    [
+      "Dr. Hiren P Shah",
+      "chss",
+      "Dr. Hiren P Shah"
+    ],
+    [
+      "Dr. J G Satani",
+      "chss",
+      "Dr. J G Satani"
+    ],
+    [
+      "Dr. K S Shukla",
+      "chss",
+      "Dr. K S Shukla"
+    ],
+    [
+      "Dr. N P Thakker",
+      "chss",
+      "Dr. N P Thakker"
+    ],
+    [
+      "Dr. R N Udhani",
+      "chss",
+      "Dr. R N Udhani"
+    ],
+    [
+      "Dr. G B Shah",
+      "chss",
+      "Dr. G B Shah"
+    ],
+    [
+      "Dr. J A Patel",
+      "chss",
+      "Dr. J A Patel"
+    ],
+    [
+      "Dr. Kirit G Patel",
+      "chss",
+      "Dr. Kirit G Patel"
+    ],
+    [
+      "Dr. R D Rajpal",
+      "chss",
+      "Dr. R D Rajpal"
+    ],
+    [
+      "Dr. Rajesh M Saihgal",
+      "chss",
+      "Dr. Rajesh M Saihgal"
+    ],
+    [
+      "Dr. Shailesh D Raval",
+      "chss",
+      "Dr. Shailesh D Raval"
+    ],
+    [
+      "Dr. Suresh K Patel",
+      "chss",
+      "Dr. Suresh K Patel"
+    ],
+    [
+      "Dr. Rakesh Parikh",
+      "chss",
+      "Dr. Rakesh Parikh"
+    ],
+    [
+      "Dr. Suresh G Patel",
+      "chss",
+      "Dr. Suresh G Patel"
+    ],
+    [
+      "Dr. Vijay Sharma",
+      "chss",
+      "Dr. Vijay Sharma"
+    ],
+    [
+      "Dr. B J Bhatt",
+      "chss",
+      "Dr. B J Bhatt"
+    ],
+    [
+      "Dr. D C Yagnik",
+      "chss",
+      "Dr. D C Yagnik AYURVEDA"
+    ],
+    [
+      "Akhandanand Ayurved Hospital",
+      "chss",
+      "Akhandanand Ayurved Hospital"
+    ],
+    [
+      "Dr. Keyur U Majmundar",
+      "chss",
+      "Dr. Keyur Majmundar"
+    ],
+    [
+      "Aarsh Children Orthopedic Hosp",
+      "chss",
+      "Aarsh Children Orthopedic Hosp"
+    ],
+    [
+      "Amena Khatun General Hospital",
+      "chss",
+      "Amena Khatun General Hospital"
+    ],
+    [
+      "Chandra-Mani Hospital",
+      "chss",
+      "Chandra-Mani Hospital"
+    ],
+    [
+      "Dental Hospital",
+      "chss",
+      "Dental Hospital ,"
+    ],
+    [
+      "Gcs Medical College",
+      "chss",
+      "Gcs Medical College Hospital And Research Centre"
+    ],
+    [
+      "Baps Yogiji Maharaj Hospital",
+      "chss",
+      "Baps Yogiji Maharaj Hospital"
+    ],
+    [
+      "Infectious Disease Hospital",
+      "chss",
+      "Infectious Disease Hospital"
+    ],
+    [
+      "Jubilee Hospital",
+      "chss",
+      "Jubilee Hospital"
+    ],
+    [
+      "Maniben Ayurvedic Hospital",
+      "chss",
+      "Maniben Ayurvedic Hospital"
+    ],
+    [
+      "Mental Hospital",
+      "chss",
+      "Mental Hospital"
+    ],
+    [
+      "M P Shah Cancer Hospital",
+      "chss",
+      "M. P. Shah Cancer Hospital"
+    ],
+    [
+      "Medilink Hospital",
+      "chss",
+      "Medilink Hospital"
+    ],
+    [
+      "Nagri Eye Hospital",
+      "chss",
+      "Nagri Eye Hospital"
+    ],
+    [
+      "Narayana Hospital",
+      "chss",
+      "Narayana Hospital"
+    ],
+    [
+      "Parekhs Hospital",
+      "chss",
+      "Parekhs Hospital"
+    ],
+    [
+      "Samved Hospital",
+      "chss",
+      "Samved Hospital"
+    ],
+    [
+      "Shalby Naroda",
+      "chss",
+      "Shalby Hospital Naroda"
+    ],
+    [
+      "New Civil Hospital",
+      "chss",
+      "New Civil Hospital ,"
+    ],
+    [
+      "Sal Hospital",
+      "chss",
+      "Sal Hospital"
+    ],
+    [
+      "Satyamev Hospital",
+      "chss",
+      "Satyamev Hospital Pvt. Ltd."
+    ],
+    [
+      "Shri Pukharaj General Hospital",
+      "chss",
+      "Shri Pukharaj General Hospital"
+    ],
+    [
+      "Sushri Jasumatiben S Surti",
+      "chss",
+      "Sushri Jasumatiben S. Surti Charitable"
+    ],
+    [
+      "V S General Hospital",
+      "chss",
+      "V. S. General Hospital"
+    ],
+    [
+      "Dr. Darshan P. Shah",
+      "chss",
+      "Dr. Darshan P Shah"
+    ],
+    [
+      "Siddhi Vinayak Hospital",
+      "chss",
+      "Siddhi Vinayak Hospital"
+    ],
+    [
+      "Zydus Hospitals",
+      "chss",
+      "Zydus Hospital"
+    ],
+    [
+      "Dr. Chirag Shah",
+      "chss",
+      "Dr Chirag Shah"
+    ],
+    [
+      "Dr. Ashok C Patel",
+      "chss",
+      "Dr. Ashok C Patel"
+    ],
+    [
+      "Dr. Shyamal N Padh",
+      "chss",
+      "Dr. Shyamal N Padh"
+    ],
+    [
+      "Dr. Sangita Dagia",
+      "chss",
+      "Dr. Sangita Dagia"
+    ],
+    [
+      "Arvind Agrawal",
+      "chss",
+      "Arvind Agrawal"
+    ],
+    [
+      "Dr. Divyang R Shah",
+      "chss",
+      "Dr. Divyang R. Shah"
+    ],
+    [
+      "Dr. Yogesh I Trivedi",
+      "chss",
+      "Dr. Yogesh I Trivedi"
+    ],
+    [
+      "Shalby Ltd (Dental)",
+      "chss",
+      "Shalby Hospital"
+    ],
+    [
+      "Dr. Atul H Kansara",
+      "chss",
+      "Dr. Atul H. Kansara"
+    ],
+    [
+      "Dr. Deepak K Raval",
+      "chss",
+      "Dr. Deepak K Raval"
+    ],
+    [
+      "Dr. (Mrs) Geeta A Agrawal",
+      "chss",
+      "Dr. (Mrs.) Geeta A."
+    ],
+    [
+      "Dr. (Mrs) P S Patel",
+      "chss",
+      "Dr. (Mrs.) P.S. Patel"
+    ],
+    [
+      "Dr. M K Pandya",
+      "chss",
+      "Dr. M K Pandya"
+    ],
+    [
+      "Dr. Ashwin P Patel",
+      "chss",
+      "Dr Ashwin P. Patel."
+    ],
+    [
+      "Gujarat Kidney Foundation",
+      "chss",
+      "Gujarat Kidney Foundation"
+    ],
+    [
+      "Dr. Sudhir V Shah",
+      "chss",
+      "Dr. Sudhir V. Shah"
+    ],
+    [
+      "Dr. Pragnesh J Shah",
+      "chss",
+      "Dr. Pragnesh J. Shah"
+    ],
+    [
+      "Dr. M P Patel",
+      "chss",
+      "Dr. M. P. Patel"
+    ],
+    [
+      "Dr. Alpesh R Shah",
+      "chss",
+      "Dr. Alpesh R. Shah"
+    ],
+    [
+      "Dr. Chhabra Sanjay",
+      "chss",
+      "Dr. Chhabra Sanjay"
+    ],
+    [
+      "Dr. Sanjay R Gandhi",
+      "chss",
+      "Dr. Sanjay R. Gandhi"
+    ],
+    [
+      "Dr. Parimal Desai",
+      "chss",
+      "Dr.Parimal Desai"
+    ],
+    [
+      "Dr. S P Patel",
+      "chss",
+      "Dr. (Mrs.) P.S. Patel"
+    ],
+    [
+      "Dr. Rohit D Patel",
+      "chss",
+      "Dr Rohit D Patel"
+    ],
+    [
+      "Dr. Dipak B Patel",
+      "chss",
+      "Dr. B. B. Patel"
+    ],
+    [
+      "Dr. Mukesh S Shah",
+      "chss",
+      "Dr. Mukesh S. Shah including Joint"
+    ],
+    [
+      "Dr. Yogesh R Parikh",
+      "chss",
+      "Dr. Yogesh Parikh"
+    ],
+    [
+      "Dr. Bb Patel,Aavkar Path Lab.",
+      "chss",
+      "Dr. Bb Patel,Aavkar Path Lab."
+    ],
+    [
+      "Green Cross Vol Blood Bank",
+      "chss",
+      "Green Cross Vol Blood Bank"
+    ],
+    [
+      "Green Cross Vol Blood Bank",
+      "chss",
+      "Green Cross Vol Blood Bank"
+    ],
+    [
+      "Indian Red Cross Society",
+      "chss",
+      "Indian Red Cross Society"
+    ],
+    [
+      "Supratech Micropath Pvt Ltd",
+      "chss",
+      "Supratech Micropath Pvt Ltd"
+    ],
+    [
+      "Dr. Jayul R Kamdar",
+      "chss",
+      "Dr Jayul R. Kamdar ( For Consultation only)"
+    ],
+    [
+      "Green Cross Vol Blood Bank",
+      "chss",
+      "Green Cross Vol Blood Bank"
+    ],
+    [
+      "Indian Red Cross",
+      "chss",
+      "Indian Red Cross Society"
+    ],
+    [
+      "Salvus Bio Research",
+      "chss",
+      "Salvus Bio Research"
+    ],
+    [
+      "Dr. C B",
+      "chss",
+      "Dr. C. B. Kathiria"
+    ],
+    [
+      "Dr. Haresh M Udani",
+      "chss",
+      "Dr. Haresh M. Udani"
+    ],
+    [
+      "Dr. Jagdish Patel",
+      "chss",
+      "Dr. Jagdish Patel"
+    ],
+    [
+      "Dr. Mohammed Akil U. Patni",
+      "chss",
+      "Dr. Mohammed Akil U."
+    ],
+    [
+      "Dr. P.S.",
+      "chss",
+      "Dr. P S Iyengar"
+    ],
+    [
+      "Dr. Ilesh Mehta",
+      "chss",
+      "Dr. Ilesh Mehta"
+    ],
+    [
+      "Dr. V M Brahmbhatt",
+      "chss",
+      "Dr. V . M. Brahmbhatt"
+    ],
+    [
+      "Dr. Hiral Goswami",
+      "chss",
+      "Dr. Hiral Goswami,"
+    ],
+    [
+      "Dr. S Y Chikhalkar",
+      "chss",
+      "Dr. S Y Chikhalkar"
+    ],
+    [
+      "Dr. Udayan Gajjar",
+      "chss",
+      "Dr. Udayan Gajjar"
+    ],
+    [
+      "Dr. Bhavna Malaviya",
+      "chss",
+      "Dr. Bhavna Malaviya"
+    ],
+    [
+      "Dr. Pinkesh Barot",
+      "chss",
+      "Dr. Pinkesh Barot"
+    ],
+    [
+      "Dr. Smita M Rathod",
+      "chss",
+      "Dr Smita M Rathod"
+    ],
+    [
+      "Sainath Hospital",
+      "chss",
+      "Sainath Hospital"
+    ],
+    [
+      "Dr. Ramesh Vora",
+      "chss",
+      "Dr. Ramesh Vora"
+    ],
+    [
+      "Dr. Veena P Ramnani",
+      "chss",
+      "Dr. Veena P. Ramnani"
+    ],
+    [
+      "Mission Health Physi",
+      "chss",
+      "Mission Health Physi"
+    ],
+    [
+      "Dr. Rajesh Parikh",
+      "chss",
+      "Dr. Rajesh Parikh (Ortho)"
+    ],
+    [
+      "Hari Sonography",
+      "chss",
+      "Hari Sonography"
+    ],
+    [
+      "Sumiran Aso (Infocus",
+      "chss",
+      "Sumiran Aso (Infocus"
+    ],
+    [
+      "Pixel Dignostics",
+      "chss",
+      "Pixel Dignostics"
+    ],
+    [
+      "Swati X-Ray",
+      "chss",
+      "Swati Digital X-ray and Sonography Clinic F"
+    ],
+    [
+      "Dr. Subodh J Shah",
+      "chss",
+      "Dr. Subodh J. Shah"
+    ],
+    [
+      "Dr. Amit Jhala",
+      "chss",
+      "Dr Amit Jhala"
+    ],
+    [
+      "Dr. Praful Jarmarwala",
+      "chss",
+      "Dr. Praful Jarmarwala"
+    ],
+    [
+      "Indian Red Cross Society",
+      "chss",
+      "Indian Red Cross Society"
+    ],
+    [
+      "Scientific Diagnostic Centre",
+      "chss",
+      "Scientific Diagnostic Centre"
+    ],
+    [
+      "Supratech Micropath Pvt Ltd",
+      "chss",
+      "Supratech Micropath Pvt Ltd"
+    ],
+    [
+      "Symmers Pathcare",
+      "chss",
+      "Symmers Pathcare"
+    ],
+    [
+      "Tirupati Medical Store",
+      "chss",
+      "Tirupati Medical Store"
+    ],
+    [
+      "Mitesh Medical Store",
+      "chss",
+      "Mitesh Medical Store"
+    ]
+  ],
+  "total_facilities": 1126,
+  "scheme_counts": {
+    "cghs": 42,
+    "pmjay": 231,
+    "echs": 20,
+    "chss": 864,
+    "esic": 25
+  },
+  "multi_scheme": 45,
+  "name_missing_remaining": 220
+}
