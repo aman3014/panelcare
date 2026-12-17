@@ -1,0 +1,18 @@
+{
+  "source": "Doctor_Panel_Final.xlsx (Papa's final list)",
+  "rows": 358,
+  "cities": {
+    "Ahmedabad": 304,
+    "Gandhinagar": 54
+  },
+  "types": {
+    "lab": 86,
+    "pharmacy": 23,
+    "clinic": 240,
+    "hospital": 9
+  },
+  "with_landline": 211,
+  "with_timings": 342,
+  "approx_pins": 24,
+  "unique_doctor_ids": 341
+}

@@ -1,6 +1,6 @@
 # Panelcare — CHSS directory
 
-CHSS-only searchable directory of empanelled doctors/hospitals in Ahmedabad & Gandhinagar only (711 facilities, all pinned, all with specialities; 359 with phone). Other schemes were removed from the web app 2026-12-17 at Aman's direction; their raw snapshots remain in `data/raw/` for reference but are not shown.
+CHSS-only searchable directory in Ahmedabad & Gandhinagar only. **Dataset is now exactly Papa's final list** (`Doctor_Panel_Final.xlsx`, uploaded 2026-12-17: 358 rows, one per doctor per clinic, Ahmedabad 304 + Gandhinagar 54, all named/pinned/with speciality, 211 with landline, 342 with timings) — Papa asked to keep our list, replacing the expanded 711-facility CHSS union. Rebuild: `python3 scripts/import_papa_final.py` (raw workbook stays out of this public repo; personal mobiles/emails stripped, landlines only). Earlier expanded-union history below is retained for reference; other schemes' raw snapshots remain in `data/raw/` but are not shown.
 
 ## Schemes
 

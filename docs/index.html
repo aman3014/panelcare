@@ -355,7 +355,7 @@ function render(fit=false){
    ${sp?`<p class="spec">${esc(sp)}</p>`:""}<p class="addr">${esc(f.addr)}</p></article>`}).join("")
   +(r.length>shown?`<button id="more">Show more (${(r.length-shown).toLocaleString()} more)</button>`:"")
   :`<div class="empty"><b>No matches</b>Try fewer words, check spelling, or tap Clear all.</div><button id="more" onclick="document.getElementById('clearAll').click()">Clear all filters</button>`)
-  +`<p class="foot">CHSS public lists (SAC Ansh, IPR, SAC station lists), Dec 2026 · ${DATA.length.toLocaleString()} facilities.<br>
+  +`<p class="foot">Papa's final CHSS list (Doctor_Panel_Final), Dec 2026 · ${DATA.length.toLocaleString()} facilities.<br>
     Confirm CHSS empanelment &amp; referral/AMO rules before treatment. Pins marked approx./unverified may be off — check address.</p>`;
  document.querySelectorAll(".card").forEach(c=>{
   const open=()=>select(DATA[+c.dataset.i],true);
