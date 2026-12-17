@@ -7,9 +7,9 @@ employment-linked medical schemes, starting with Ahmedabad/Gandhinagar.
 
 | Scheme | Who | Source of truth | Status |
 |---|---|---|---|
-| CHSS (ISRO) | ISRO staff/families | Papa's 358-row list (301 Ahmedabad, 57 Gandhinagar); no live public directory, only old station PDFs | Seed data exists locally, geocoding quality poor — see `docs/data-quality.md` |
-| CGHS | Central govt employees/pensioners | Official live directory, cghs.mohfw.gov.in (HEM 2.0), city-wise | To pull: Ahmedabad first |
-| ECHS | Ex-servicemen | echs.gov.in lists (~19 facilities in Ahmedabad) | To pull: Ahmedabad first |
+| CHSS (ISRO) | ISRO staff/families | Papa's 358-row list (304 Ahmedabad, 54 Gandhinagar per v5 City column); no live public directory, only old station PDFs | Imported 2026-12-17 → `data/processed/chss-ahmedabad.csv`; raw seed kept out of repo |
+| CGHS | Central govt employees/pensioners | Official live directory, cghs.mohfw.gov.in (HEM 2.0), city-wise | Ahmedabad snapshot 2026-12-09 (42) via mirror — see `data/raw/cghs/SOURCE.md` |
+| ECHS | Ex-servicemen | echs.gov.in lists | Ahmedabad snapshot 2026-12-17 (20) via mirror — see `data/raw/echs/SOURCE.md` |
 | GMDC | GMDC employees | No public directory found; internal tie-ups | Parked until a source appears |
 
 ## Idea
@@ -30,9 +30,13 @@ a simple filter.
 
 ## First milestones
 
-1. Import Papa's 358 CHSS rows into the unified schema (no geocoding yet).
-2. Pull CGHS Ahmedabad + ECHS Ahmedabad from official sources, snapshot raw.
-3. Dedupe across schemes (name + PIN + phone), report overlap vs CHSS 358.
+1. ~~Import Papa's 358 CHSS rows~~ done 2026-12-17 (v5 geocodes included,
+   match_level per row; 252/358 rows have no facility name in the seed).
+2. ~~Pull CGHS + ECHS Ahmedabad~~ done via dated mirrors; official-portal
+   pull still TODO (mirrors disagree on CGHS count).
+3. ~~Dedupe across schemes~~ done: 420 rows → 406 facilities; 9 CGHS∩ECHS,
+   1 CGHS∩CHSS + 1 ECHS∩CHSS exact, plus fuzzy CHSS matches — see
+   `data/processed/overlap-report.json`. Rebuild: `python3 scripts/build_dataset.py <chss-xlsx>`.
 4. Geocode with PIN-first strategy; flag match level per row, never
    present sector/city-centre pins as exact clinic locations.
 5. Simple search UI (name / specialty / area / scheme) over the JSONL.

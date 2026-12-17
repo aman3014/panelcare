@@ -16,3 +16,15 @@ def test_dedupe_collides_across_schemes():
     a = {"name": "Apollo Hospital", "address": {"pin": "382428", "city": "Ahmedabad"}}
     b = {"name": "APOLLO HOSPITALS", "address": {"pin": "382428", "city": "Ahmedabad"}}
     assert dedupe_key(a) == dedupe_key(b)
+
+
+def test_scheme_name_variants_collide():
+    pairs = [
+        ("Amdavad Eye Laser Hospitals Pvt Ltd", "AMDAVAD EYE LASER HOSPITALS PRIVATE LIMITED"),
+        ("Dr Agarwals Eye Hospital", "DR AGARWAL EYE HOSPITAL"),
+        ("Health1 Super Specilaity Hospital", "HEALTH 1 SUPER SPECIALITY HOSPITAL"),
+        ("Shalby Hospital Naroda", "SHALBY HOSPITAL NARODA (UNIT OF SHALBY LTD)"),
+        ("Aashu Dental and Multispeciality clinic", "AASHU DENTAL & MULTISPECILITY CLINIC"),
+    ]
+    for a, b in pairs:
+        assert normalise_name(a) == normalise_name(b), (a, b)

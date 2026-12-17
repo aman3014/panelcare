@@ -1,0 +1,102 @@
+{
+  "fetched": "2026-12-17",
+  "cghs_rows": 42,
+  "echs_rows": 20,
+  "chss_rows": 358,
+  "merged_facilities": 406,
+  "exact_collisions": [
+    [
+      "Aashu Dental and Multispeciality clinic",
+      "AASHU DENTAL & MULTISPECILITY CLINIC",
+      "['echs']"
+    ],
+    [
+      "Amdavad Eye Laser Hospitals Pvt Ltd",
+      "AMDAVAD EYE LASER HOSPITALS PRIVATE LIMITED",
+      "['echs']"
+    ],
+    [
+      "Diva Eye Institute",
+      "DIVA EYE INSTITUTE",
+      "['echs']"
+    ],
+    [
+      "Dr Agarwals Eye Hospital",
+      "DR AGARWAL EYE HOSPITAL",
+      "['echs']"
+    ],
+    [
+      "Health1 Super Specilaity Hospital",
+      "HEALTH 1 SUPER SPECIALITY HOSPITAL",
+      "['echs']"
+    ],
+    [
+      "Invitro Specialitylab Private Limited",
+      "INVITRO SPECIALITY LAB PVT LTD",
+      "['echs']"
+    ],
+    [
+      "Jardosh Dental Clinic",
+      "JARDOSH DENTAL CLINIC",
+      "['echs']"
+    ],
+    [
+      "Shalby Hospital Naroda",
+      "SHALBY HOSPITAL NARODA (UNIT OF SHALBY LTD)",
+      "['echs']"
+    ],
+    [
+      "Suryam Imaging Centre",
+      "SURYAM IMAGING CENTRE",
+      "['echs']"
+    ],
+    [
+      "Sal Hospital",
+      "SAL Hospital",
+      "['chss']"
+    ],
+    [
+      "EYE CARE HOSPITAL PVT LTD",
+      "Eye Care Hospital",
+      "['chss']"
+    ],
+    [
+      "EYE CARE HOSPITAL PVT LTD",
+      "Eye Care Hospital Pvt. Ltd",
+      "['chss']"
+    ],
+    [
+      "Sharda Eye Hospital",
+      "Sharda Eye Hospital",
+      "['chss']"
+    ],
+    [
+      "Namo\u201fstute Multispeciality Hospital Sector 6-D",
+      "Namo\u201fstute Multispeciality Hospital Sector 6-D",
+      "['chss']"
+    ]
+  ],
+  "fuzzy_chss_matches": [
+    [
+      "Ahmedabad Institute Of Medical Services",
+      "cghs",
+      [
+        "chss-row-250"
+      ]
+    ],
+    [
+      "Diva Eye Institute",
+      "cghs",
+      [
+        "chss-row-128"
+      ]
+    ],
+    [
+      "DIVA EYE INSTITUTE",
+      "echs",
+      [
+        "chss-row-128"
+      ]
+    ]
+  ]
+}

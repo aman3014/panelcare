@@ -16,3 +16,17 @@
   through the year — snapshot with fetch date, re-pull periodically.
 - ECHS: official lists + mirrors; verify against echs.gov.in before use.
 - GMDC: no public directory found.
+
+## Import 2026-12-17
+- CHSS v5: 358 rows, confidence High 314 / Medium 32 / Unresolved 12.
+  252 rows have no facility name (seed is addresses only) — flagged
+  `name_missing`, so CHSS overlap with other schemes is undercounted.
+- Privacy: one personal mobile embedded in a CHSS address was stripped;
+  CGHS phones kept (facility contacts published on the panel list).
+  Raw CHSS seed stays out of this public repo (`data/raw/chss/` gitignored).
+- CGHS Ahmedabad 42 (mirror of cghs.mohfw.gov.in, checked 2026-12-09);
+  ECHS Ahmedabad 20 (HexaHealth mirror, fetched 2026-12-17).
+- Dedupe: 420 rows → 406 facilities. Exact merges: 9 CGHS∩ECHS,
+  Sal Hospital CGHS∩CHSS, Eye Care Hospital ECHS∩CHSS (2 CHSS rows),
+  2 CHSS-internal duplicates. Fuzzy name-in-address: AIMS + Diva Eye
+  also appear in CHSS addresses. Details: `data/processed/overlap-report.json`.
