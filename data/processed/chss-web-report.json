@@ -1,0 +1,26 @@
+{
+ "chss_named_in": 975,
+ "web_out": 885,
+ "cities": {
+  "Ahmedabad": 646,
+  "Bengaluru": 89,
+  "Gandhinagar": 66,
+  "Hyderabad": 16,
+  "Mumbai": 67,
+  "Pune": 1
+ },
+ "types": {
+  "hospital": 247,
+  "clinic": 529,
+  "pharmacy": 31,
+  "lab": 78
+ },
+ "pinned": 847,
+ "unverified_pins": 17,
+ "with_phone": 350,
+ "with_timings": 427,
+ "with_restriction": 21,
+ "multispeciality": 48,
+ "warned": 12,
+ "no_specialties": 132
+}

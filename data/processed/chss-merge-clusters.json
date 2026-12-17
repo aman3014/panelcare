@@ -1,0 +1,459 @@
+{
+ "merges": [
+  {
+   "ids": [
+    "apollo-international-2",
+    "apollo-hosp-int-382428-2",
+    "apollo-international"
+   ],
+   "name": "Apollo Hospitals International Limited (Bhat, Gandhinagar)"
+  },
+  {
+   "ids": [
+    "apollo-city",
+    "apollo-hrt-380006"
+   ],
+   "name": "Apollo City Center (Ellisbridge)"
+  },
+  {
+   "ids": [
+    "shalby-382325",
+    "shalby-naroda"
+   ],
+   "name": "Shalby Hospital Naroda"
+  },
+  {
+   "ids": [
+    "m-s-shalby-380015",
+    "shalby-hospi-380015"
+   ],
+   "name": "Shalby Hospital (SG Highway)"
+  },
+  {
+   "ids": [
+    "shalby-krishna-hospi-380058",
+    "yogeshwar-health-care-krishna-shalby"
+   ],
+   "name": "Krishna Shalby Hospital (Ghuma, Bopal)"
+  },
+  {
+   "ids": [
+    "hc-global-ent-380060",
+    "hcg-cancer"
+   ],
+   "name": "HCG Cancer Centre (Sola)"
+  },
+  {
+   "ids": [
+    "hcg-a-healthcare-global-enterprises",
+    "hcg-medi-surge-hos-380006",
+    "hcg-medisurge-380006"
+   ],
+   "name": "HCG Medisurge Hospitals (Mithakhali)"
+  },
+  {
+   "ids": [
+    "pixel-dignostics-380015",
+    "chss-row-256"
+   ],
+   "name": "Pixel Diagnostics (Satellite)"
+  },
+  {
+   "ids": [
+    "accu-view-diagnostics-usmanpura-imaging",
+    "chss-row-254"
+   ],
+   "name": "Usmanpura Imaging Centre (Usmanpura)"
+  },
+  {
+   "ids": [
+    "chss-row-219",
+    "sumiran-aso-infocus-380009"
+   ],
+   "name": "Infocus Diagnostics (Navrangpura)"
+  },
+  {
+   "ids": [
+    "neuberg-diagnostics",
+    "chss-row-179"
+   ],
+   "name": "Neuberg Diagnostics (Ellisbridge)"
+  },
+  {
+   "ids": [
+    "civil",
+    "new-civil"
+   ],
+   "name": "Civil Hospital (Asarwa)"
+  },
+  {
+   "ids": [
+    "k-382421",
+    "k-d-382421"
+   ],
+   "name": "K. D. Hospital"
+  },
+  {
+   "ids": [
+    "nimhans-560029",
+    "national-institute-mental-health-neuro-science"
+   ],
+   "name": "NIMHANS (Bengaluru)"
+  },
+  {
+   "ids": [
+    "aster-rv",
+    "aster-rv-jp-nagar"
+   ],
+   "name": "Aster RV Hospital, JP Nagar"
+  },
+  {
+   "ids": [
+    "narayana-hrudayalaya-562158",
+    "narayana-hrudayalaya-health-city"
+   ],
+   "name": "Narayana Hrudayalaya Health City (Bommasandra)"
+  },
+  {
+   "ids": [
+    "narayana",
+    "narayana-hrudayalaya"
+   ],
+   "name": "Narayana Hospital (Rakhiyal)"
+  },
+  {
+   "ids": [
+    "sagar-apollo-560078",
+    "sagar-1-560078",
+    "sagar-2-560041"
+   ],
+   "name": null
+  },
+  {
+   "ids": [
+    "bodyline",
+    "chss-row-287"
+   ],
+   "name": "Bodyline Hospitals (Paldi)"
+  },
+  {
+   "ids": [
+    "chss-row-102",
+    "chss-row-289"
+   ],
+   "name": "Shyam Speciality Hospital (Memnagar)"
+  },
+  {
+   "ids": [
+    "sanjivani-super-speciality-hos-380015",
+    "sanjivani-super-speciality-hospita"
+   ],
+   "name": "Sanjivani Super Speciality Hospital (Vastrapur)"
+  },
+  {
+   "ids": [
+    "amardeep-children-llp-380006",
+    "chss-row-247",
+    "amar-anirudh-shah-ho-380006"
+   ],
+   "name": "Amardeep Multispeciality Children Hospital (Ellisbridge)"
+  },
+  {
+   "ids": [
+    "samved",
+    "samved-samved-medicare",
+    "chss-row-251"
+   ],
+   "name": "Samved Hospital (Navrangpura)"
+  },
+  {
+   "ids": [
+    "rotary-380008",
+    "rotary-physio-rotary-club-kankaria",
+    "rotary-physio-380008"
+   ],
+   "name": "Rotary Physio Centre, Rotary Club of Kankaria (Maninagar)"
+  },
+  {
+   "ids": [
+    "v-s-general",
+    "v-s"
+   ],
+   "name": "V. S. General Hospital (Ellisbridge)"
+  },
+  {
+   "ids": [
+    "b-m-institute-medical-health",
+    "b-m-inst-380009"
+   ],
+   "name": "B. M. Institute of Mental Health (Ashram Road)"
+  },
+  {
+   "ids": [
+    "apang-manav-mandal-380052",
+    "chss-row-235"
+   ],
+   "name": "Apang Manav Mandal"
+  },
+  {
+   "ids": [
+    "vastrapur-dispensary-380015",
+    "vastrapur-dispensary-dr-sachin-mehta"
+   ],
+   "name": "Vastrapur Dispensary"
+  },
+  {
+   "ids": [
+    "vikramnagar-dispensary-380058",
+    "vikramnagar-dispensary-dr-leena-mendhe"
+   ],
+   "name": "Vikramnagar Dispensary"
+  },
+  {
+   "ids": [
+    "prl-dispensary-380015",
+    "prl-dispensary-dr-shital-patel"
+   ],
+   "name": "PRL Dispensary"
+  },
+  {
+   "ids": [
+    "chss-row-46",
+    "tk-polio-physio-ins-380006"
+   ],
+   "name": "T.K. Polio Clinic and Physiotherapy Institute"
+  },
+  {
+   "ids": [
+    "apex-heart-institute",
+    "tcvs-apex-heart-ins-380054"
+   ],
+   "name": "Apex Heart Institute (Thaltej)"
+  },
+  {
+   "ids": [
+    "sushri-jasumatiben-s-surti-charitable",
+    "thackersey-cht-trust-380015"
+   ],
+   "name": "Thackersey Charitable Trust / Sushri Jasumatiben S. Surti General Hospital (Satellite Road)"
+  },
+  {
+   "ids": [
+    "aavkar-pathology-laboratory",
+    "chss-row-223",
+    "dr-b-b-patel"
+   ],
+   "name": "Aavkar Pathology Laboratory (Drive-in Road) + Dr B. B. Patel as person alias"
+  },
+  {
+   "ids": [
+    "dr-bs-shah-shah-path-lab-380006",
+    "chss-row-183"
+   ],
+   "name": "Dr Shah's Pathology Laboratory (Medicare, Ellisbridge)"
+  },
+  {
+   "ids": [
+    "sharadaben-general-380018",
+    "shardaben-general"
+   ],
+   "name": "Shardaben General Hospital (Saraspur)"
+  },
+  {
+   "ids": [
+    "dr-prakashvir-parikh-380006",
+    "dr-prakasvir-parikh"
+   ],
+   "name": "Dr Prakashvir Parikh"
+  },
+  {
+   "ids": [
+    "malige-560001",
+    "mallige-medical-560001"
+   ],
+   "name": "Mallige Medical Centre (Crescent Road)"
+  },
+  {
+   "ids": [
+    "prabha-eye",
+    "prabha-eye-research-560070"
+   ],
+   "name": "Prabha Eye Clinic & Research Center (Jayanagar)"
+  },
+  {
+   "ids": [
+    "cytecare-cancer-bangalore-560064",
+    "cytecare-560064"
+   ],
+   "name": "Cytecare Hospitals (Yelahanka)"
+  },
+  {
+   "ids": [
+    "chss-row-193",
+    "chss-row-157"
+   ],
+   "name": "Dr Mohammed Akhil U. Patni"
+  },
+  {
+   "ids": [
+    "chss-row-13",
+    "dr-ramesh-udhani-382340"
+   ],
+   "name": "Dr Ramesh N. Udhani"
+  },
+  {
+   "ids": [
+    "dr-ab-dave-abha-path-lab-380008",
+    "chss-row-190"
+   ],
+   "name": "Dr Anilkumar B. Dave - Abha Pathology Laboratory"
+  },
+  {
+   "ids": [
+    "dr-jayul-r-kamdar-380052",
+    "chss-row-248"
+   ],
+   "name": "Dr Jayul R. Kamdar"
+  },
+  {
+   "ids": [
+    "dr-monoo-n-gupta-380015",
+    "chss-row-101"
+   ],
+   "name": "Dr Monoo N. Gupta"
+  },
+  {
+   "ids": [
+    "dr-shaileen-parikh",
+    "parikh-shaileen-d-380054"
+   ],
+   "name": "Dr Shaileen Parikh"
+  },
+  {
+   "ids": [
+    "chaturbhuj-lajpatrai-gen-hosp-380004",
+    "chaturbhuj-lajpatrai-general"
+   ],
+   "name": "Chaturbhuj Lajpatrai General Hospital (Rajasthan Hospital, Shahibaug)"
+  },
+  {
+   "ids": [
+    "akhandanand-ayurved",
+    "akhandanand-ayurvedic"
+   ],
+   "name": null
+  },
+  {
+   "ids": [
+    "chss-row-280",
+    "dr-jivraj-mehta-smarak-health-foundation"
+   ],
+   "name": null
+  },
+  {
+   "ids": [
+    "dr-radheshyam",
+    "dr-radheshyam-kumawat-382424"
+   ],
+   "name": null
+  },
+  {
+   "ids": [
+    "chss-row-130",
+    "dr-surendra-p-patel-380004"
+   ],
+   "name": null
+  },
+  {
+   "ids": [
+    "dr-sharad-r-shah-380015",
+    "dr-s-r-shah-380015"
+   ],
+   "name": null
+  },
+  {
+   "ids": [
+    "dr-p-m-shah-380006",
+    "dr-panna-m-shah-380006"
+   ],
+   "name": null
+  },
+  {
+   "ids": [
+    "dr-geeta-a",
+    "chss-row-96"
+   ],
+   "name": null
+  },
+  {
+   "ids": [
+    "dr-chawla-jasmit-singh-380054",
+    "dr-jasmit"
+   ],
+   "name": null
+  },
+  {
+   "ids": [
+    "dr-d-m-desai-380006",
+    "chss-row-128"
+   ],
+   "name": null
+  },
+  {
+   "ids": [
+    "dr-harshad-shah-380015",
+    "chss-row-267"
+   ],
+   "name": null
+  },
+  {
+   "ids": [
+    "chss-row-90",
+    "kalpana-munshi-hospi-380007"
+   ],
+   "name": null
+  },
+  {
+   "ids": [
+    "dr-rajesh-m-saighal",
+    "dr-rajesh-m-saihgal-382424"
+   ],
+   "name": null
+  },
+  {
+   "ids": [
+    "dr-yogesh-pari",
+    "dr-yogesh-parikh-380058"
+   ],
+   "name": null
+  },
+  {
+   "ids": [
+    "shri-pukharaj-general",
+    "shri-pukhraj-general"
+   ],
+   "name": null
+  },
+  {
+   "ids": [
+    "vivekanand-poly-cli-380022",
+    "vivekanand-poly-nursing-home"
+   ],
+   "name": null
+  }
+ ],
+ "renames": {},
+ "drops": [
+  "green-cross-volun",
+  "bankimchandra-d-mank-380016",
+  "chss-row-133",
+  "dr-k-r-reji-s-380061",
+  "dr-narayan-varma-amo-ipr",
+  "chss-row-197",
+  "nagari-eye",
+  "s-c-l-general",
+  "civil-2",
+  "jhankaria-imaging-srl",
+  "metropolis-health-care"
+ ]
+}
